@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The owner: replace the address below with the Google account you sign in with.
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'YOUR-GOOGLE-EMAIL@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // The catalog, stored in a few blocks per kind. Everyone can read it; only the owner can change it.
+    // Import history is owner-only.
+    match /packs/{pack} {
+      allow read: if !pack.matches('imports-.*') || isOwner();
+      allow write: if isOwner();
+    }
+
+    // Home layout, live channels, network settings and uploaded artwork.
+    match /config/{name} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /art/{slot} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Each signed-in viewer's own watch list, progress and profile.
+    match /data/users/{uid}/{doc} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Owner-only: playback diagnostics, and the check the page uses to show the Admin area.
+    match /diag/{doc} {
+      allow read, write: if isOwner();
+    }
+    match /private/{doc} {
+      allow read: if isOwner();
+    }
+  }
+}
