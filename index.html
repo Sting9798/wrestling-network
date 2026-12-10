@@ -3781,7 +3781,7 @@ document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('
    Inside Claude the page uses Claude's database. Anywhere else, if FB_CFG is filled in, it uses Firebase:
    Firestore for the shared catalog and Google sign-in for the owner. Records are stored in a few "pack"
    documents per kind (one read each), so a visit costs about 30 reads instead of one per record. */
-const FB_CFG=/*FBCFG*/null/*END*/;
+const FB_CFG=/*FBCFG*/{apiKey:'AIzaSyBdeS_bV2kTXq6gSHy1WuGn2B3PbMjser4',authDomain:'wrestling-network-f9a91.firebaseapp.com',projectId:'wrestling-network-f9a91',storageBucket:'wrestling-network-f9a91.firebasestorage.app',messagingSenderId:'373150791073',appId:'1:373150791073:web:3d61132ba71314c00807e0'}/*END*/;
 const FB_VER='11.9.0';
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.async=false;sc.onload=()=>res();sc.onerror=()=>{sc.remove();rej(new Error('load '+src))};document.head.appendChild(sc)})}
 async function loadFirebase(){if(window.firebase&&window.firebase.firestore&&window.firebase.auth)return window.firebase;
