@@ -945,6 +945,20 @@ nav.main .navbtn:hover .nav-logo,nav.main .navbtn.on .nav-logo{filter:none;opaci
 details.rbsec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}details.rbsec>summary::-webkit-details-marker{display:none}details.rbsec>summary::before{content:'\25B8';color:var(--mute)}details.rbsec[open]>summary::before{content:'\25BE'}
 
 .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.linkbtn:hover{color:var(--red,#e3141b)}
+
+.hsign{display:inline-flex;align-items:center;gap:7px;background:var(--acc,#e3141b);color:#fff;border:0;border-radius:999px;padding:8px 14px 8px 11px;font:800 12px/1 var(--uf,inherit);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;margin-right:8px;white-space:nowrap}
+.hsign svg{width:16px;height:16px}.hsign:hover,.hsign:focus-visible{filter:brightness(1.12);outline:2px solid #fff;outline-offset:2px}.hsign[hidden]{display:none}
+@media(max-width:420px){.hsign span{display:none}.hsign{padding:8px}}
+.tvask{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;gap:10px;align-items:center;background:#15151a;border:1px solid #33333d;border-radius:16px;padding:12px 14px 12px 18px;box-shadow:0 18px 50px rgba(0,0,0,.6);font-weight:700}
+html.tv body{zoom:var(--tvz,1)}
+html.tv .tabbar,html.tv [data-act=scroll]{display:none!important}
+html.tv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tv :focus{outline:none}
+html.tv :focus-visible{outline:4px solid #fff!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(227,20,27,.6)!important;border-radius:10px;position:relative;z-index:6}
+html.tv .tile:focus-visible,html.tv .ep:focus-visible,html.tv .wb-pick:focus-visible{transform:scale(1.05);transition:transform .12s ease}
+html.tv .geno-btn{bottom:28px;right:28px}
+html.tv .tvask{display:none}
+@media (prefers-reduced-motion:reduce){html.tv .tile:focus-visible,html.tv .ep:focus-visible{transform:none}}
 </style>
 </head>
 <body data-era="current">
@@ -957,6 +971,7 @@ details.rbsec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align
     </a>
     <nav class="main" id="nav" aria-label="Primary"></nav>
     <div class="tools">
+      <button type="button" class="hsign" id="signBtn" data-act="fbsignin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="currentColor" opacity=".8" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="currentColor" opacity=".6" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9z"/><path fill="currentColor" opacity=".9" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg><span>Sign in</span></button>
       <a class="icon avatar" id="avatarBtn" href="#profile" aria-label="Your profile"></a>
       <button class="icon" data-act="go" data-to="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
     </div>
@@ -974,7 +989,7 @@ details.rbsec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer>
   <span><button class="linkbtn" data-act="tourstart">Take the tour</button> · <b>The Wrestling Network</b> is an independent fan-built wrestling streaming catalog. It is not affiliated with WWE or any promotion. Artwork shown is generated placeholder art unless an admin uploads real artwork.</span>
-  <span id="footMode"></span>
+  <span id="footMode"></span> <span id="footTv"></span>
 </footer>
 <script>
 /* ===================== FACTORY LIBRARY =====================
@@ -1205,6 +1220,7 @@ const SHOWS=[
  {id:'smackdown',name:'SmackDown',short:'SMACKDOWN',promo:'WWF',start:1999,end:null,night:'Friday',desc:'Weekly since August 1999.'},
  {id:'nxt',name:'NXT',short:'NXT',promo:'WWE',start:2010,end:null,night:'Tuesday',desc:'Weekly since February 2010.'},
  {id:'nitro',name:'WCW Monday Nitro',short:'NITRO',promo:'WCW',start:1995,end:2001,night:'Monday',desc:'WCW’s Monday night show, which went head-to-head with RAW from 1995 to 2001.'},
+ {id:'superstars',name:'WWF Superstars',short:'SUPERSTARS',promo:'WWF',start:1986,end:2001,night:'Saturday',desc:'The WWF’s weekly syndicated show, from Superstars of Wrestling in 1986 to WWF Superstars.'},
  {id:'thunder',name:'WCW Thunder',short:'THUNDER',promo:'WCW',start:1998,end:2001,night:'Thursday',desc:'WCW’s second prime-time show on TBS.'},
  {id:'hardcore-tv',name:'ECW Hardcore TV',short:'HARDCORE TV',promo:'ECW',start:1993,end:2000,night:'Weekly',desc:'ECW’s syndicated weekly show.'},
  {id:'ecw-tnn',name:'ECW on TNN',short:'ECW ON TNN',promo:'ECW',start:1999,end:2000,night:'Friday',desc:'ECW’s national cable show.'},
@@ -1779,6 +1795,30 @@ const S={mode:'local',db:null,user:null,assets:null,uid:null,canEdit:true,isOwne
 let CAT={content:[],byId:new Map(),stars:[],starById:new Map(),cols:[],colById:new Map(),tl:[],chans:[],home:L.home,showById:new Map(L.shows.map(s=>[s.id,s]))};
 const arr=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,200):[];
 const str=(v,n=4000)=>typeof v==='string'?v.slice(0,n):(v==null?'':String(v).slice(0,n));
+
+/* ---- episode naming: every weekly-show episode is titled "<Show> · <Month D, YYYY>" (plus "· Part N").
+   Applied when records load and when they're saved, so imports follow it automatically. A curated title,
+   like "Nitro #1: Mall of America", moves to the front of the description instead of being lost. ---- */
+const EP_NAME={smackdown:'SmackDown',nxt:'NXT',nitro:'Monday Nitro',thunder:'Thunder',superstars:'Superstars','hardcore-tv':'Hardcore TV','ecw-tnn':'ECW on TNN','tna-weekly':'TNA Weekly PPV',impact:'Impact'};
+const SHOW_RE=[['nitro',/\bnitro\b/i,'WCW'],['thunder',/\bthunder\b/i,'WCW'],['smackdown',/\bsmack ?down\b/i,'WWF'],['superstars',/\bsuperstars( of wrestling)?\b/i,'WWF'],['raw',/\braw\b/i,'WWF'],['nxt',/\bnxt\b/i,'WWF'],['ecw-tnn',/\becw on tnn\b/i,'ECW'],['hardcore-tv',/\bhardcore tv\b/i,'ECW'],['impact',/\bimpact\b/i,'TNA']];
+const EP_SKIP=/\b(highlights?|recap|preview|promo|trailer|countdown|top \d+|documentary|best of|compilation|review|reaction|interview|entrance|theme)\b/i;
+const MON_RX='(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)';
+const DATEWORD=new RegExp('\\b'+MON_RX+'\\.?\\s+\\d{1,2}(st|nd|rd|th)?,?\\s+(19|20)\\d\\d\\b','i');
+const junkTitle=t=>!t||/\bS\d{1,2}\s*E\d{1,3}\b|^\s*\d{1,4}\s*[.\-_)]\s|\.(mkv|mp4|avi|m4v|webm|mov)\b|\b\d{1,2}[\/.\-]\d{1,2}[\/.\-](19|20)?\d\d\b|\b(19|20)\d\d[\/.\-]\d{1,2}[\/.\-]\d{1,2}\b/i.test(t)||DATEWORD.test(t)||/^\s*(wwf|wwe|wcw|ecw|tna)?\s*(monday night |monday |saturday night )?(raw( is war)?|nitro|thunder|smack ?down!?|superstars( of wrestling)?|nxt|impact!?)\s*(#\s?\d+|episode \d+)?\s*$/i.test(t);
+const famOk=(fam,pr)=>!pr||pr==='Other'||(fam==='WWF'?pr==='WWF'||pr==='WWE':fam==='WCW'?pr==='WCW'||pr==='NWA':pr===fam);
+const longDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+function epName(r){if(!r||r.keepTitle)return r;const isD=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');const src=String(r.title||'')+' '+String(r.srcTitle||'');
+ let d=isD(r.date)?r.date:'';const tdate=()=>{if(d)return d;try{const g=guessMeta(String(r.srcTitle||r.title||''));if(isD(g.date))d=g.date}catch(e){}return d};
+ if(!r.show&&(!r.type||r.type==='episode'||r.type==='special')&&!EP_SKIP.test(src)){
+  for(const[id,re,fam]of SHOW_RE){if(!re.test(src)||!famOk(fam,r.promo))continue;if(id==='raw'&&/\braw (deal|power|footage)\b/i.test(src))continue;if(!tdate())break;
+   r.show=id;r.type='episode';if(!r.promo||r.promo==='Other')r.promo=fam==='WWF'?(d<'2002-05-06'?'WWF':'WWE'):fam;break}}
+ const sh=r.show;if(!sh||r.type!=='episode'||!(sh==='raw'||sh==='raw-is-war'||EP_NAME[sh]))return r;if(!tdate())return r;
+ const nm=sh==='raw'||sh==='raw-is-war'?(d>='1997-03-10'&&d<'2001-09-24'?'RAW IS WAR':'Monday Night RAW'):EP_NAME[sh];
+ const pm=src.match(/\bpart\s*(\d{1,2})\b/i)||String(r.title||'').match(/\((\d)\/\d\)/),nt=nm+' · '+longDate(d)+(pm?' · Part '+pm[1]:'');
+ if(nt!==r.title){const old=String(r.title||'').trim(),desc=String(r.description||'');
+  if(old&&!junkTitle(old)&&!desc.toLowerCase().includes(old.toLowerCase()))r.description=old+(desc?' — '+desc:'');
+  r.title=nt}
+ if(!r.date)r.date=d;r.year=+d.slice(0,4)||r.year;return r}
 function normContent(o){const r={...o};
  for(const k of['title','description','promo','date','type','category','show','event','series','edition','thumb','hero','provider','sourceUrl','embedUrl','playUrl','providerId','playlistId','compat','venue','era','theme','parent','importedAt','storyFrom','storyTo','approx','srcTitle','vcat'])r[k]=str(r[k],k==='description'?6000:k==='thumb'||k==='hero'?400000:1000);
  for(const k of['stars','titles','tags','feats','collections'])r[k]=arr(r[k]);
@@ -1787,6 +1827,7 @@ function normContent(o){const r={...o};
  r.published=r.published!==false;r.featured=!!r.featured;if(!TYPES[r.type])r.type='episode';
  if(r.ratings&&typeof r.ratings!=='object')r.ratings=null;
  if(!r.compat)r.compat=hasSource(r)?'untested':'none';
+ epName(r);
  return r}
 function normStar(o){const r={...o};for(const k of['name','active','bio','photo','era'])r[k]=str(r[k],k==='photo'?400000:4000);r.hof=r.hof==null||r.hof===''?null:str(r.hof,40);r.promos=arr(r.promos);r.rivals=arr(r.rivals);
  r.career=Array.isArray(r.career)?r.career.filter(x=>x&&typeof x==='object').map(x=>({year:+x.year||'',text:str(x.text,300)})):[];
@@ -1821,7 +1862,7 @@ async function dbCall(fn){try{return await fn()}catch(e){if(e&&e.code==='unavail
 function dbErr(e){const c=e&&e.code;if(c==='invalid_argument'){S.readOnly=true;toast('Your access level can’t change the shared catalog. Changes were not saved.')}else if(c==='daily_quota')toast('Today’s free database limit is used up, so this wasn’t saved. It resets tomorrow.');else if(c==='too_large')toast('This is too big for one storage block. Use a smaller image.');else if(c==='quota_exceeded')toast('The shared database is full. Delete unused records before adding more.');else toast('Couldn’t save to the shared catalog. Try again in a moment.');}
 function saveLocalKind(k){if(!Local.set('ov.'+k,S.ov[k]))toast('This browser’s storage is full. Large uploaded images take the most space.')}
 async function put(kind,rec){
- rec=clone(rec);delete rec._edited;rec.updatedAt=Date.now();
+ rec=clone(rec);delete rec._edited;if(kind==='content')epName(rec);rec.updatedAt=Date.now();
  const prev=S.ov[kind][rec.id];S.ov[kind][rec.id]=rec;rebuild();rerender();
  if(S.mode==='db'){const P=pend(kind);P[rec.id]=rec;try{await qwrite(kind+'/'+rec.id,()=>dbCall(()=>S.db.doc(kind+'/'+rec.id).set(rec)))}catch(e){if(S.ov[kind][rec.id]===rec){if(prev)S.ov[kind][rec.id]=prev;else delete S.ov[kind][rec.id]}rebuild();rerender();dbErr(e);throw e}finally{if(P[rec.id]===rec)delete P[rec.id]}}
  else saveLocalKind(kind);
@@ -2019,7 +2060,7 @@ const rerender=debounce(()=>{
  if(S.base==='live'&&TV.key&&TV.key===tvKey(curChan())&&$('#tvstage')){liveSoft();refreshSheet();return}
  if(S.base==='search'){runSearch();refreshSheet();return}
  const y=window.scrollY;renderView(false);window.scrollTo(0,y);refreshSheet()},160);
-function afterRender(v){
+function afterRender(v){if(TVM.on)setTimeout(tvFocusStart,60);
  if(v==='timeline'){const d=$('.rail-dot.on')||$('.rail-yr.on');const rl=$('.rail');if(d&&rl)rl.scrollLeft=Math.max(0,d.offsetLeft-rl.clientWidth/2)}
  if(v==='live'&&!$('#player').classList.contains('open'))tvMount();
  if(v==='search'){const i=$('#q');if(i&&!i.dataset.f){i.dataset.f=1}runSearch()}
@@ -2087,7 +2128,7 @@ VIEWS.profile=()=>{const P=prof(),q=(S.pq||'').trim().toLowerCase();
  const pool=CAT.stars.filter(st=>!S.me.stars.includes(st.id)&&(!q||st.name.toLowerCase().includes(q)||(st.aka||[]).some(a=>String(a).toLowerCase().includes(q)))).slice(0,q?40:24);
  const starChip=st=>{const on=S.me.stars.includes(st.id),ph=imgSrc(st.photo);return`<button class="pstar${on?' on':''}" data-act="pstar" data-id="${esc(st.id)}" aria-pressed="${on}"><span class="ps-av" style="${ph?`background-image:url('${ph}')`:''}">${ph?'':esc(initials(st.name))}</span><span>${esc(st.name)}</span>${on?'<b aria-hidden="true">✓</b>':''}</button>`};
  const radio=(k,v,label,sub)=>`<button class="popt${(P[k]||(k==='layout'?'cinematic':k==='spoilers'?'show':'eras'))===v?' on':''}" data-act="pset" data-k="${k}" data-v="${esc(v)}"><b>${esc(label)}</b><span>${esc(sub)}</span></button>`;
- return`<div class="page-h"><div class="grow"><h1>${hasProf()?'Your profile':'Make it yours'}</h1><p>Tell the network what you love and how you like to watch. ${esc(profStore())}</p></div></div>
+ return`<div class="page-h"><div class="grow"><h1>${hasProf()?'Your profile':'Make it yours'}</h1><p>Tell the network what you love and how you like to watch. ${esc(profStore())}</p>${S.host==='web'&&S.fb?(S.fbUser?`<p class="small">Signed in with Google as <b>${esc(S.fbUser.email||S.fbUser.displayName||'you')}</b> · <button class="linkbtn" data-act="fbsignout">Sign out</button></p>`:'<button class="btn red sm" data-act="fbsignin">Sign in with Google</button>'):''}<p class="small" style="margin-top:10px">Layout on this screen: <button class="chip ${TVM.on?'':'on'}" data-act="tvoff" aria-pressed="${!TVM.on}">Standard</button> <button class="chip ${TVM.on?'on':''}" data-act="tvon" aria-pressed="${TVM.on}">TV</button></p></div></div>
  <div class="pf">
  <section class="pf-sec"><h2>Who’s watching</h2><div class="pf-who"><span class="av big" style="--c:${PCOLORS.includes(P.color)?P.color:PCOLORS[0]}">${esc(profInitials()||'?')}</span><div class="grow"><label class="lab" for="pname">Your name</label><input id="pname" class="inp" data-on="pname" maxlength="30" value="${esc(P.name||'')}" placeholder="What should we call you?" autocomplete="nickname"><div class="swatches" role="group" aria-label="Profile color">${PCOLORS.map(c=>`<button class="sw${(P.color||PCOLORS[0])===c?' on':''}" style="--c:${c}" data-act="pcolor" data-c="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div></div></section>
  <section class="pf-sec"><h2>Favorite promotions</h2><div class="pchips">${FAMS.map(([v,l])=>chip('promos',v,l)).join('')}</div></section>
@@ -2126,7 +2167,7 @@ function wbFinish(){const p=$('#wb .wb-line');if(p&&p.dataset.typing){S.wbTy=(S.
 function tourSteps(){const n=(prof().name||'').trim().split(/\s+/)[0];return[
  {t:'',p:`Welcome to The Wrestling Network${n?', '+n:''}! I’ll be your guide tonight. Give me thirty seconds and I’ll show you where everything is.`},
  {t:'#erasBtn, #tabbar [data-tab=eras]',p:'Every era of WWE has its own home under Eras: the Golden Era, the New Generation, the Attitude Era, Ruthless Aggression and today\u2019s WWE. Companies takes you to WCW, ECW and TNA, and the Vault holds the archive and original shows. Each one lays out its shows year by year, in the order they aired.'},
- {t:'#nav a[href="#live"], #tabbar [data-tab=live]',p:'Want something on right now? Live runs four channels around the clock: The Wrestling Network, WWE, WCW and TNA. Tune in and you join the show already in progress, just like TV.'+(ENV.phone?' On a phone, open the network in your browser, signed in to Claude, so the videos play.':'')},
+ {t:'#nav a[href="#live"], #tabbar [data-tab=live]',p:'Want something on right now? Live runs four channels around the clock: The Wrestling Network, WWE, WCW and TNA. Tune in and you join the show already in progress, just like TV.'+(ENV.phone&&S.host!=='web'?' On a phone, open the network in your browser, signed in to Claude, so the videos play.':'')},
  {t:'.tools [data-to=search], #tabbar [data-tab=search]',p:'Looking for a match, a show or a superstar? Search finds it. Every title page has the date, the card and who was there, and every superstar page lists their matches.'},
  {t:'#nav a[href="#timeline"], #tabbar [data-tab=eras]',p:(matchMedia('(max-width:700px)').matches?'Under Eras you\u2019ll also find the Timeline: ':'The Timeline is ')+'wrestling history week by week, with RAW and Nitro side by side for the Monday Night War. Short on time? The Story Of videos cover a whole storyline in an hour or two.'},
  {t:'#avatarBtn',p:'Here’s how to get the most out of the network: set up your profile. Pick your favorite eras and superstars and Home fills with picks for you. You can even hide results until you’ve watched.'},
@@ -2139,7 +2180,7 @@ function tourRing(sel){let ring=$('#tourRing');const t=visEl(sel);const w=$('#wb
  const L0=Math.max(2,r.left-6),T0=Math.max(2,r.top-5);Object.assign(ring.style,{left:L0+'px',top:T0+'px',width:Math.min(innerWidth-2-L0,r.right+6-L0)+'px',height:(r.bottom+5-T0)+'px'})}
 function tourShow(i){const steps=tourSteps();i=Math.max(0,Math.min(steps.length-1,i));S.tour=i;const st=steps[i];
  let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
- el.setAttribute('aria-label','Tour of The Wrestling Network');el.classList.add('tourmode');
+ el.setAttribute('aria-label','Tour of The Wrestling Network');el.classList.remove('signprompt');el.classList.add('tourmode');
  el.innerHTML=`<div class="wb-box tour vn ${wbSide()}">${wbStage()}<div class="wb-talk"><button class="wb-x" data-act="tourend" aria-label="Close the tour">×</button>${wbName()}<p class="wb-line" data-full="${esc(st.p)}" data-act="tourtap">${esc(st.p)}</p>
   <div class="tour-dots" aria-label="Step ${i+1} of ${steps.length}">${steps.map((x,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>
   <div class="wb-foot"><span class="vn-links"><button class="vn-link" data-act="tourend">Skip the tour</button>${i>0?'<button class="vn-link" data-act="tourstep" data-d="-1">Back</button>':''}</span><span class="tour-nav">${st.final?'<button class="btn red" data-act="tourfinish" data-to="profile">Set up my profile</button><button class="vn-next" data-act="tourfinish">Start watching</button>':`<button class="vn-next btn red" data-act="tourstep" data-d="1">${i===0?'Show me around':'Next'}<i aria-hidden="true"></i></button>`}</span></div></div></div>`;
@@ -2147,7 +2188,19 @@ function tourShow(i){const steps=tourSteps();i=Math.max(0,Math.min(steps.length-
 function startTour(){window.scrollTo(0,0);wbMark();tourShow(0);return true}
 function tourEnd(){S.me.prefs.tourDone=true;saveMe();tourRing('');const el=$('#wb');if(el){el.classList.remove('tourmode','spot')}wbClose()}
 window.addEventListener('resize',()=>{const w=$('#wb.open.tourmode');if(w)tourRing(tourSteps()[S.tour||0].t)});
-function welcomeBack(force){if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
+
+/* ---- Mean Gene asks signed-out visitors to sign in with Google, once per visit (website only) ---- */
+function signPrompt(){if(S.host!=='web'||!S.fb||!S.fbReady||S.fbUser||S.base==='admin')return false;try{if(sessionStorage.getItem('twn-sp'))return false}catch(e){}
+ if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open')||$('#wb.open'))return false;
+ try{sessionStorage.setItem('twn-sp','1')}catch(e){}
+ const line='Welcome to The Wrestling Network! Before the opening bell, sign in with Google. It’s free, and your watch list, your progress and my picks for you will follow you to every screen you watch on.';
+ let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+ el.setAttribute('aria-label','Sign in');el.classList.remove('tourmode','spot');tourRing('');el.classList.add('signprompt');
+ el.innerHTML=`<div class="wb-box vn ${wbSide()}">${wbStage()}<div class="wb-talk"><button class="wb-x" data-act="spclose" aria-label="Close">×</button>${wbName()}<p class="wb-line" data-full="${esc(line)}" data-act="wbtap">${esc(line)}</p>
+  <div class="wb-foot"><span class="vn-links"><button class="vn-link" data-act="spclose">Not now</button></span><span class="tour-nav"><button class="btn red" data-act="spsign">Sign in with Google</button></span></div></div></div>`;
+ requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});setTimeout(()=>{const b=el.querySelector('[data-act=spsign]');if(b)b.focus({preventScroll:true})},80);return true}
+function spDone(){const el=$('#wb.signprompt');if(el){el.classList.remove('signprompt');wbClose();setTimeout(()=>welcomeBack(),700)}}
+function welcomeBack(force){if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
  const picks=wbPicks();if(!picks.length){if(force)toast('There’s nothing to recommend yet: link some videos first.');return false}
  wbMark();const img=artImg('announcer.photo'),name=((S.cfg.net||{}).announcer||'').trim(),line=wbLines(picks),logo=artImg('brand.logo');
  let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','wb-line');document.body.appendChild(el)}
@@ -2156,7 +2209,7 @@ function welcomeBack(force){if(!force){if(wbSeen()||S.base==='admin')return fals
   <div class="wb-talk"><button class="wb-x" data-act="wbclose" aria-label="Close">×</button>${wbName()}<p class="wb-line" id="wb-line" data-full="${esc(line)}" data-act="wbtap">${esc(line)}</p>
    <div class="wb-picks">${picks.map((x,i)=>`<a class="wb-pick" href="#t-${esc(x.r.id)}" data-act="wbgo" data-id="${esc(x.r.id)}"><span class="wb-th" style='background-image:${bgFor(x.r,'wide')}'${artAttr(x.r,'thumb')}><i>${i+1}</i></span><span class="wb-meta"><small>${esc(x.why)}</small><b>${esc(x.r.title)}</b><span>${esc(metaLine(x.r))}</span></span><span class="wb-play" aria-hidden="true">${ico.play}</span></a>`).join('')}</div>
    <div class="wb-foot"><span class="vn-links"><button class="btn line sm" data-act="wbclose">Not now</button>${genoOn()?'<button class="vn-link" data-act="wbgeno">Ask Geno for something else</button>':''}</span><label class="chk"><input type="checkbox" data-on="wbnever"> Don’t show this when I come back</label></div></div></div>`;
- el.classList.remove('tourmode','spot');tourRing('');requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});
+ el.classList.remove('tourmode','spot','signprompt');tourRing('');requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});
  setTimeout(()=>{const b=el.querySelector('.wb-pick');if(b)b.focus({preventScroll:true})},60);return true}
 function wbClose(){const el=$('#wb');if(el){el.classList.remove('open');setTimeout(()=>{if(!el.classList.contains('open'))el.innerHTML=''},250)}}
 
@@ -2897,6 +2950,50 @@ function renderPlayer(){const r=PL.rec,cur=PL.cur||r,p=hasSource(cur)?providerOf
 /* ---------- device + playback diagnostics ---------- */
 const ENV=(()=>{const ua=navigator.userAgent||'',touch=!!((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window)),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
  const inApp=(ios&&!/Safari\//.test(ua))||/; wv\)|\bwv\b|FBAN|FBAV|Instagram|Line\/|GSA\/|Claude/i.test(ua);return{touch,ios,android,inApp,claudeApp:/\bClaude\/[\d.]+/.test(ua),phone:touch&&(ios||android||innerWidth<900)}})();
+
+/* ===================== TV LAYOUT =====================
+   Smart TVs and consoles are detected by their browser's name; a big screen with no mouse gets an offer instead.
+   TV layout scales the page for viewing from the couch, shows a strong focus ring, moves focus with the
+   remote's arrow keys (nearest item in that direction), and makes Back close whatever is open. ?tv=1 or ?tv=0
+   in the address, or the switch in Profile and the footer, override it for this device. */
+const TVM={on:false};
+ENV.tvUA=/SMART-?TV|SmartTV|Tizen|Web0S|webOS|NetCast|BRAVIA|\bAFT[A-Z0-9]{1,6}\b|CrKey|GoogleTV|Google TV|Android ?TV|HbbTV|VIDAA|Opera TV|PhilipsTV|AppleTV|PlayStation|Xbox|Nintendo|Roku|SmartHub|Viera/i.test(navigator.userAgent||'');
+ENV.bigNoMouse=!!(window.matchMedia&&matchMedia('(min-width:1200px) and (hover:none)').matches);
+function tvPref(){try{const q=new URLSearchParams(location.search).get('tv');if(q==='1'||q==='0')Local.set('tvlay',q==='1'?'on':'off')}catch(e){}return Local.get('tvlay','')}
+function tvZoom(){const w=innerWidth,z=!TVM.on?1:w>=1800?1.4:w>=1500?1.25:w>=1200?1.12:1;document.documentElement.style.setProperty('--tvz',String(z))}
+function tvApply(on,save){TVM.on=!!on;if(save)Local.set('tvlay',TVM.on?'on':'off');document.documentElement.classList.toggle('tv',TVM.on);tvZoom();const a=$('#tvAsk');if(a)a.remove();if(typeof setFoot==='function')try{setFoot()}catch(e){}if(TVM.on)setTimeout(tvFocusStart,250)}
+const TV_FOC='a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select,textarea,[role=button],[tabindex]:not([tabindex="-1"])';
+function tvScope(){for(const sel of['#player.open','#modal.open','#wb.open','#geno.open','#sheet.open']){const e=$(sel);if(e)return e}return document}
+function tvCands(scope){return[...scope.querySelectorAll(TV_FOC)].filter(e=>{if(e.closest('[aria-hidden="true"],[hidden]'))return false;if(scope===document&&e.closest('#player,#modal,#wb,#geno,#sheet,#genoBtn,#tvAsk'))return false;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'})}
+function tvFocusStart(){if(!TVM.on)return;const a=document.activeElement,sc=tvScope();if(a&&a!==document.body&&sc.contains(a)&&a.getBoundingClientRect().width)return;
+ const c=tvCands(sc);const top=(($('.bar')||{}).getBoundingClientRect?$('.bar').getBoundingClientRect().bottom:0);
+ const pick=(sc===document?c.find(e=>e.closest('#app')&&e.matches('.btn.red, .hero .btn, .tile, .ep, [data-act=play]')&&e.getBoundingClientRect().top>=top):null)||c.find(e=>e.closest('#app'))||c[0];if(pick){pick.focus({preventScroll:true});tvReveal(pick)}}
+function tvReveal(el){const tr=el.closest('.track,.rail-in,.rail,.epg,.seg,.months,.chips,#nav,.slots');if(tr&&tr.scrollWidth>tr.clientWidth+4){const r=el.getBoundingClientRect(),p=tr.getBoundingClientRect();if(r.left<p.left+24||r.right>p.right-24)tr.scrollBy({left:(r.left+r.width/2)-(p.left+p.width/2),behavior:'smooth'})}
+ if(tvScope()!==document){el.scrollIntoView({block:'nearest',inline:'nearest'});return}
+ const r=el.getBoundingClientRect(),hb=$('.bar')?$('.bar').getBoundingClientRect().bottom:0;
+ if(r.top<hb+16)window.scrollBy({top:r.top-hb-24,behavior:'smooth'});else if(r.bottom>innerHeight-16)window.scrollBy({top:r.bottom-innerHeight+40,behavior:'smooth'})}
+function tvMove(dir){const sc=tvScope(),cur=document.activeElement;const c=tvCands(sc);if(!c.length)return;
+ if(!cur||cur===document.body||!sc.contains(cur)){tvFocusStart();return}
+ const A=cur.getBoundingClientRect(),ax=A.left+A.width/2,ay=A.top+A.height/2;let best=null,bs=Infinity;
+ for(const e of c){if(e===cur||e.contains(cur)||cur.contains(e))continue;const B=e.getBoundingClientRect(),bx=B.left+B.width/2,by=B.top+B.height/2;let pri,sec;
+  if(dir==='r'||dir==='l'){const ahead=dir==='r'?(B.left>=A.right-4||bx>ax+4):(B.right<=A.left+4||bx<ax-4);if(!ahead)continue;
+   const sameRow=B.bottom>A.top+4&&B.top<A.bottom-4;if(!sameRow&&Math.abs(by-ay)>Math.max(A.height,B.height)*.6)continue;
+   pri=Math.max(0,dir==='r'?B.left-A.right:A.left-B.right)+Math.abs(by-ay)*(sameRow?.3:2)}
+  else if(dir==='d'){if(B.top<A.bottom-4&&by<=ay+4)continue;pri=Math.max(0,B.top-A.bottom);sec=Math.max(0,Math.abs(bx-ax)-Math.min(A.width,B.width)/2);pri+=sec*.7}
+  else{if(B.bottom>A.top+4&&by>=ay-4)continue;pri=Math.max(0,A.top-B.bottom);sec=Math.max(0,Math.abs(bx-ax)-Math.min(A.width,B.width)/2);pri+=sec*.7}
+  if(pri<bs){bs=pri;best=e}}
+ if(best){best.focus({preventScroll:true});tvReveal(best)}}
+function tvBack(){if($('#player.open')){closePlayer(false);return true}if($('#modal.open')){closeModal();return true}
+ const w=$('#wb.open');if(w){if(w.classList.contains('signprompt'))spDone();else if(w.classList.contains('tourmode'))tourEnd();else wbClose();return true}
+ if(typeof GN!=='undefined'&&GN.open){genoClose();return true}if(S.sheet){closeSheet();return true}
+ if(location.hash&&location.hash!=='#home'){history.back();return true}return false}
+document.addEventListener('keydown',e=>{if(!TVM.on)return;const k=e.key,kc=e.keyCode,t=e.target,typing=t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
+ const dir={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',Left:'l',Right:'r',Up:'u',Down:'d'}[k]||({37:'l',38:'u',39:'r',40:'d'})[kc];
+ if(dir){if(typing&&(dir==='l'||dir==='r'))return;e.preventDefault();e.stopImmediatePropagation();tvMove(dir);return}
+ if(k==='Escape'||k==='GoBack'||k==='BrowserBack'||kc===10009||kc===461||(kc===8&&!typing)){if(tvBack()){e.preventDefault();e.stopImmediatePropagation()}}},true);
+window.addEventListener('resize',()=>{if(TVM.on)tvZoom()});
+function tvInit(){const pref=tvPref();tvApply(pref==='on'||(pref!=='off'&&ENV.tvUA),false);
+ if(!TVM.on&&!pref&&ENV.bigNoMouse){const a=document.createElement('div');a.id='tvAsk';a.className='tvask';a.innerHTML='<span>Watching on a TV?</span><button class="btn red sm" data-act="tvon">Use TV layout</button><button class="btn line sm" data-act="tvoff">No thanks</button>';document.body.appendChild(a)}}
 const YT_ERR={2:['The video link has a problem','YouTube rejected the video ID or a setting in the link. Copy the link from YouTube again and save it on this title.'],
  5:['This device couldn’t play it','YouTube’s player hit a playback error on this device. Try again, or watch it on YouTube.'],
  100:['The video is gone','It was removed or made private on YouTube. Attach a different copy.'],
@@ -3237,7 +3334,7 @@ function rowToRec(row,O,ts,iso,taken){const p=row.p||{},pick=(o,r)=>O.onlyBlank?
  const base=(src.provider==='archive'?'ia-':src.provider==='rumble'?'rb-':src.provider==='youtube'?'yt-':'v-')+(src.providerId||src.playlistId||slug(row.title)||'video');
  const rec=draftNew({id:uniqueId(base.slice(0,90),taken),title:row.title||src.providerId||'Untitled video',description:row.description||'',promo:pick(O.promo,row.promo)||'Other',era:pick(O.era,row.era)||'',year,date,show:pick(O.show,row.show)||'',event:pick(O.event,row.event)||'',series:row.series||'',type:pick(O.type,row.type)||'episode',category:pick(O.category,row.category)||'',stars:uniq([...(row.stars||[]),...O.stars]),titles:row.titles||[],tags:uniq(['imported',...(row.tags||[])]),runtime:+row.runtime||null,featured:row.featured||!!O.featured,published:row.published==null?O.publish!==false:row.published,venue:row.venue||'',importedAt:iso,addedAt:ts,...src});
  delete rec._new;rec.compat=hasSource(rec)?(srcPlan(rec).kind==='external'?'external':'untested'):'none';return rec}
-async function putMany(kind,recs,onp){const ok=[],fail=[],now=Date.now(),list=recs.map((r,i)=>{const c=clone(r);delete c._edited;c.updatedAt=now+i;return c}),prev={};
+async function putMany(kind,recs,onp){const ok=[],fail=[],now=Date.now(),list=recs.map((r,i)=>{const c=clone(r);delete c._edited;if(kind==='content')epName(c);c.updatedAt=now+i;return c}),prev={};
  const P=pend(kind);for(const c of list){prev[c.id]=S.ov[kind][c.id];S.ov[kind][c.id]=c;if(S.mode==='db')P[c.id]=c}rebuild();rerender();
  if(S.mode!=='db'){saveLocalKind(kind);ok.push(...list.map(c=>c.id));return{ok,fail}}
  const undo=c=>{if(P[c.id]===c)delete P[c.id];if(S.ov[kind][c.id]===c){if(prev[c.id])S.ov[kind][c.id]=prev[c.id];else delete S.ov[kind][c.id]}};
@@ -3301,7 +3398,7 @@ function gotoDate(era,date){Object.assign(S.tl,{era,year:+date.slice(0,4),month:
  setTimeout(()=>{const w=S.tl.openWeek&&document.getElementById('w-'+S.tl.openWeek);if(w)w.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 function gotoMoment(id){const e=CAT.tl.find(x=>x.id===id);if(!e)return;const er=entEras(e);gotoDate(er.includes('mnw')&&e.date>=MNW_A.slice(0,e.date.length)?'mnw':(er[0]||S.tl.era),e.date)}
 function strip(msg){const s=$('#strip');s.textContent=msg;s.classList.toggle('show',!!msg)}
-function setFoot(){const el=$('#footMode');if(!el)return;const t=S.mode==='db'?`Shared catalog · ${S.canEdit?(S.readOnly?'read-only':'you can edit'):'view only'}`:S.canEdit?'Local mode · changes stay in this browser':'';if(S.host==='web'&&S.fb){el.innerHTML=esc(t)+(S.fbUser?` · Signed in as ${esc(S.fbUser.email||S.fbUser.displayName||'you')} `:' · ')+signBtn()}else el.textContent=t}
+function setFoot(){const el=$('#footMode');if(!el)return;const t=S.mode==='db'?`Shared catalog · ${S.canEdit?(S.readOnly?'read-only':'you can edit'):'view only'}`:S.canEdit?'Local mode · changes stay in this browser':'';el.textContent=t;const sb=$('#signBtn');if(sb)sb.hidden=!(S.host==='web'&&S.fb&&S.fbReady&&!S.fbUser);const ft=$('#footTv');if(ft)ft.innerHTML=`<button class="linkbtn" data-act="tvtoggle">TV layout: ${TVM.on?'on':'off'}</button>`}
 
 
 /* ===================== YOUTUBE PLAYLIST MATCHER ===================== */
@@ -3680,7 +3777,7 @@ const ACT={
  ytread:()=>{const Y=S.adm.yt,t=$('#yttext');Y.text=t?t.value:Y.text;const lists=ytListsIn(Y.text),v=ytFromText(Y.text).filter(x=>!lists.length||x.title);if(v.length)ytAdd(v,'text');if(lists.length)ytReadLists(lists);else if(!v.length)ytAdd([],'text')},
  ytreadpl:()=>{const Y=S.adm.yt,el=$('#ytlist');const val=el?el.value:Y.listUrl;Y.listUrl=val;const lists=ytListsIn(val);if(!lists.length){toast('That doesn\u2019t look like a playlist link or embed code.');return}ytReadLists(lists)},
  ytfromed:()=>{const f=$('form[data-form=content]');const v=f?f.elements.sourceUrl.value:'';const lists=ytListsIn(v);S.adm.ed=null;S.adm.yt=ytNew();S.adm.yt.listUrl=v;goAdmin('import');if(lists.length)setTimeout(()=>ytReadLists(lists),50)},
- fbsignin:()=>fbSignIn(),fbsignout:()=>fbSignOut(),
+ fbsignin:()=>fbSignIn(),spsign:()=>{fbSignIn()},spclose:()=>spDone(),fbsignout:()=>fbSignOut(),
  bkprep:()=>{bkPrepare()},
  bkcopy:()=>{const B=S.adm.bk||{};const txt=B.txt||JSON.stringify(backupData());const t=$('#bkout');let pr=null;try{pr=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):null}catch(e){pr=null}
   const show=ok=>{if(t){t.value=txt;t.style.display='block';if(!ok){t.focus();t.select()}}toast(ok?`Backup copied (${Math.max(1,Math.round(txt.length/1024))} KB). Paste it into the Restore box on the new site.`:'Select all the text in the box below and copy it.')};
@@ -3692,6 +3789,7 @@ const ACT={
  bkcancel:()=>{const B=S.adm.bk||{};B.confirm=false;renderAdm()},
  bkrestore:()=>{const B=S.adm.bk||{};bkRestore(B.text||'')},
  gowk:el=>{const d=el.dataset.d;if(d)gotoDate('mnw',d)},
+ tvon:()=>{tvApply(true,true);rerender();toast('TV layout is on for this screen. Use the arrow keys or your remote to move around.')},tvoff:()=>{tvApply(false,true);rerender()},tvtoggle:()=>{tvApply(!TVM.on,true);rerender()},
  iabm:()=>{const show=()=>{const t=$('#iabmcode');if(t){t.style.display='block';t.focus();t.select()}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(IA_BM).then(()=>toast('Collector copied. Make a new bookmark and paste it in as the address.'),()=>{show();toast('Copy the collector from the box below.')});else show()},
  iamark:()=>toast('Drag this button to your bookmarks bar, then click the bookmark on archive.org.'),
  rbbm:()=>{const show=()=>{const t=$('#rbbmcode');if(t){t.style.display='block';t.focus();t.select()}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(RB_BM).then(()=>toast('Collector copied. Make a new bookmark and paste it in as the address.'),()=>{show();toast('Copy the collector from the box below.')});else show()},
@@ -3888,7 +3986,7 @@ async function fbConnect(){S.host='web';let fb;
  S.fb={fb,fs,auth:fb.auth()};const db=fbDb(fb,fs);S.mode='db';S.db=db;S.canEdit=false;S.uid=null;S.assets=webAssets();
  subscribe(db);setFoot();renderNav();rerender();
  S.fb.auth.onAuthStateChanged(u=>{fbAuth(u)})}
-async function fbAuth(u){S.fbUser=u||null;S.uid=u?u.uid:null;let can=false;
+async function fbAuth(u){const first=!S.fbReady;S.fbReady=true;S.fbUser=u||null;S.uid=u?u.uid:null;let can=false;if(u)spDone();else if(first)setTimeout(()=>welcomeBack(),900);
  if(u){try{await S.fb.fs.doc('private/owner').get();can=true}catch(e){can=false}}
  S.canEdit=can;S.readOnly=false;if(can&&S.listenKind)S.listenKind('imports');
  if(u){try{const sn=await S.db.doc('data/users/'+u.uid+'/state').get();if(sn.exists)mergeMe(sn.data());S.meDb=true;saveMe()}catch(e){S.meDb=false}}else S.meDb=false;
@@ -3959,7 +4057,7 @@ function tryConnect(n){if(window.claude&&typeof window.claude.use==='function'){
 function tick(){if(S.base==='live'&&!$('#player').classList.contains('open'))liveRefresh(false)}
 texStyles();rebuild();
 window.addEventListener('hashchange',route);
-route();setFoot();tryConnect(0);
+tvInit();route();setFoot();tryConnect(0);
 setInterval(tick,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#wb.open')){if($('#wb.tourmode'))tourEnd();else wbClose()}});
 document.addEventListener('click',e=>{const w=$('#wb.open');if(w&&e.target===w&&!w.classList.contains('tourmode'))wbClose()});
