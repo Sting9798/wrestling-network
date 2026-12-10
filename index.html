@@ -50,7 +50,7 @@ body[data-era=vault] .btn.red,body[data-era=wcw] .btn.red.gold{color:#0b0a08}
 .brand b{display:block;font:800 22px/1 var(--tf);letter-spacing:.02em}
 .brand i{display:block;font:600 8.5px/1 var(--uf);letter-spacing:.52em;color:var(--mute);font-style:normal;margin-top:3px}
 .brand i.pre{margin:0 0 2px;letter-spacing:.38em;color:var(--acc)}
-.brand .brand-logo{display:block;height:40px;width:auto;max-width:200px;object-fit:contain;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+.brand .brand-logo{display:block;height:40px;width:auto;max-width:200px;object-fit:contain;filter:var(--lgfx,drop-shadow(0 0 0 transparent))}
 @media (max-width:700px){.brand .brand-logo{height:32px;max-width:150px}}
 nav.main{position:relative;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 nav.main::-webkit-scrollbar{display:none}
@@ -61,7 +61,7 @@ nav.main a.adm{color:color-mix(in srgb,var(--acc2) 55%,#555)}nav.main a.adm:hove
 nav.main a .nav-logo{display:block;height:30px;width:auto;max-width:104px;object-fit:contain;filter:grayscale(1) brightness(.78) contrast(.9);opacity:.45;transition:filter .22s ease,opacity .22s ease,transform .22s ease;pointer-events:none}
 nav.main a.has-logo{padding:0 12px}
 nav.main a.has-logo .nav-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-nav.main a:hover .nav-logo,nav.main a:focus-visible .nav-logo,nav.main a:active .nav-logo,nav.main a.on .nav-logo{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 3px 10px rgba(0,0,0,.6));opacity:1;transform:translateY(-1px) scale(1.04)}
+nav.main a:hover .nav-logo,nav.main a:focus-visible .nav-logo,nav.main a:active .nav-logo,nav.main a.on .nav-logo{filter:var(--lgfx,drop-shadow(0 0 0 transparent)) drop-shadow(0 3px 10px rgba(0,0,0,.6));opacity:1;transform:translateY(-1px) scale(1.04)}
 nav.main a.on .nav-logo{transform:none}
 nav.main.fl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px);mask-image:linear-gradient(90deg,transparent 0,#000 36px)}
 nav.main.fr{-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 36px);mask-image:linear-gradient(270deg,transparent 0,#000 36px)}
@@ -480,7 +480,7 @@ fieldset legend{color:#fff}
 .ytways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0}
 .ytways .artsec{margin:0}.ytways h3{font-size:17px!important}
 .ytth{float:left;width:96px;aspect-ratio:16/9;margin:2px 10px 4px 0;background:#111 center/cover no-repeat;border-radius:2px}
-.hero-logo,.era-logo,.tile-logo,.plate-img img,.showlogo.img img,.logo img,.bug img,.epg-ch img{filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 3px 10px rgba(0,0,0,.65))}
+.hero-logo,.era-logo,.tile-logo,.plate-img img,.showlogo.img img,.logo img,.bug img,.epg-ch img{filter:var(--lgfx,drop-shadow(0 0 0 transparent)) drop-shadow(0 3px 10px rgba(0,0,0,.65))}
 .yearbox{display:grid;gap:12px}.yearbar{height:6px;background:rgba(255,255,255,.12)}.yearbar i{display:block;height:100%;background:var(--acc)}
 
 /* ---------- typography: one family, clean and readable ---------- */
@@ -690,7 +690,7 @@ body.compact .row{padding-top:18px}
 .ch .ch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;overflow:visible;white-space:normal}
 .ch .ch-top .flag{display:inline-block;width:auto;flex:none;font-size:10.5px;color:#fff}
 .ch .logo{background:none;box-shadow:none;padding:0;text-align:left;display:flex;align-items:center;min-width:0;overflow:visible}
-.ch .logo img{display:block;height:44px;width:auto;max-width:170px;object-fit:contain;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.ch .logo img{display:block;height:44px;width:auto;max-width:170px;object-fit:contain;filter:var(--lgfx,drop-shadow(0 0 0 transparent)) drop-shadow(0 3px 8px rgba(0,0,0,.6))}
 .ch .logo-t{font:900 26px/1 var(--tf);letter-spacing:.01em;color:#fff;text-transform:uppercase}
 .ch .ch-body{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;overflow:visible;white-space:normal}
 .ch .ch-th{position:relative;display:block;aspect-ratio:16/9;background:#1a1a20 center/cover no-repeat;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
@@ -967,6 +967,11 @@ html.tv .tvask{display:none}
 .mp-row b{display:block;font-weight:700}.mp-row.in{opacity:.55;cursor:default}.mp-row:hover:not(.in){background:rgba(255,255,255,.04)}.mp-row input{margin-top:3px}
 .vlib{margin:28px 0 8px}.vl-bar{margin:4px var(--pad) 6px}.vl-bar .inp[type=search]{flex:1 1 240px}.vl-bar select.inp{flex:0 1 170px}.vl-count{margin:8px var(--pad) 0}
 @media(max-width:700px){.vl-bar select.inp{flex:1 1 45%}}
+
+/* logo edge treatment: none by default; dark logos get a soft glow (chosen automatically or per logo in Artwork) */
+.lg-glow{--lgfx:drop-shadow(0 0 1px rgba(255,255,255,.85)) drop-shadow(0 0 6px rgba(255,255,255,.32))}
+.lg-stroke{--lgfx:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+.lg-pick{display:flex;gap:6px;align-items:center;margin-top:6px}.lg-pick select{max-width:200px;padding:6px 8px;font-size:13px}
 </style>
 </head>
 <body data-era="current">
@@ -2081,7 +2086,22 @@ const rerender=debounce(()=>{
  if(S.base==='live'&&TV.key&&TV.key===tvKey(curChan())&&$('#tvstage')){liveSoft();refreshSheet();return}
  if(S.base==='search'){runSearch();refreshSheet();return}
  const y=window.scrollY;renderView(false);window.scrollTo(0,y);refreshSheet()},160);
-function afterRender(v){if(TVM.on)setTimeout(tvFocusStart,60);
+function lgSlotTone(slot){const v=artImg(slot);if(!v)return'';return LGT.get(v)||''}
+
+/* ---- logo edges: each uploaded logo is sampled once; a mostly-dark logo gets a soft glow so it reads on the
+   dark background, colored and white logos stay clean. Artwork → each logo → "Edge" overrides it. ---- */
+const LOGO_SEL='.hero-logo,.era-logo,.tile-logo,.plate-img img,.showlogo.img img,.logo img,.bug img,.epg-ch img,.brand .brand-logo,nav.main .nav-logo';
+const LGT=new Map();
+function lgTone(src,img){if(LGT.has(src))return LGT.get(src);let t='light';
+ try{const nw=img.naturalWidth||0,nh=img.naturalHeight||0;if(nw&&nh){const sc=Math.min(1,64/Math.max(nw,nh)),w=Math.max(1,Math.round(nw*sc)),h=Math.max(1,Math.round(nh*sc)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data;let n=0,dark=0,light=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<140)continue;n++;const Y=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;if(Y<.22)dark++;else if(Y>.55)light++}
+  const tot=w*h;if(n/tot>=.02&&n/tot<=.97&&dark/n>.6&&light/n<.12)t='dark'}}catch(e){t='light'}
+ LGT.set(src,t);return t}
+function lgOverride(src){const o=(S.cfg.net||{}).lgfx;if(!o||!src)return'';for(const k in o){const m=o[k];if(m&&m!=='auto'&&artImg(k)===src)return m}return''}
+function lgApply(img){const src=img.getAttribute('src');if(!src||!img.naturalWidth)return;const m=lgOverride(src)||(lgTone(src,img)==='dark'?'glow':'off');img.classList.toggle('lg-glow',m==='glow');img.classList.toggle('lg-stroke',m==='stroke')}
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.matches(LOGO_SEL))lgApply(t)},true);
+function lgAll(){document.querySelectorAll(LOGO_SEL).forEach(i=>{if(i.complete&&i.naturalWidth)lgApply(i)});document.querySelectorAll('select[data-on=lgfx]').forEach(sel=>{const src=artImg(sel.dataset.slot);if(!src||LGT.has(src))return;const im=new Image();im.onload=()=>{const t=lgTone(src,im),o=sel.options[0];if(o&&o.value==='auto')o.text='Auto'+(t==='dark'?' (soft glow)':' (none)')};im.src=src})}
+function afterRender(v){setTimeout(lgAll,0);if(TVM.on)setTimeout(tvFocusStart,60);
  if(v==='timeline'){const d=$('.rail-dot.on')||$('.rail-yr.on');const rl=$('.rail');if(d&&rl)rl.scrollLeft=Math.max(0,d.offsetLeft-rl.clientWidth/2)}
  if(v==='live'&&!$('#player').classList.contains('open'))tvMount();
  if(v==='search'){const i=$('#q');if(i&&!i.dataset.f){i.dataset.f=1}runSearch()}
@@ -3753,7 +3773,7 @@ function ytPickSearch(el){const q=el.value.trim().toLowerCase(),pk=el.parentElem
 
 /* ===================== ARTWORK & LOGOS ===================== */
 function slotHTML(slot,label,hint,kind,cur){const v=cur!==undefined?imgSrc(cur):artImg(slot);
- return`<div class="slot"><div class="drop ${kind}" style='${v?`background-image:url("${v}")`:''}'><span>${v?'Replace':'Upload image'}</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif${kind==='logo'?',image/svg+xml':''}" data-on="slotimg" data-slot="${esc(slot)}" data-kind="${kind}" aria-label="Upload ${esc(label)}"></div><div class="slot-l"><b>${esc(label)}</b>${hint?`<span class="small muted">${esc(hint)}</span>`:''}<div class="slot-url"><input class="inp" type="url" inputmode="url" placeholder="or paste an image address" aria-label="Image address for ${esc(label)}" data-urlfor="${esc(slot)}"><button type="button" class="btn sm line" data-act="sloturl" data-slot="${esc(slot)}">Use</button></div>${v?`<button type="button" class="btn sm line" data-act="slotclear" data-slot="${esc(slot)}">Remove</button>`:''}</div></div>`}
+ return`<div class="slot"><div class="drop ${kind}" style='${v?`background-image:url("${v}")`:''}'><span>${v?'Replace':'Upload image'}</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif${kind==='logo'?',image/svg+xml':''}" data-on="slotimg" data-slot="${esc(slot)}" data-kind="${kind}" aria-label="Upload ${esc(label)}"></div><div class="slot-l"><b>${esc(label)}</b>${hint?`<span class="small muted">${esc(hint)}</span>`:''}<div class="slot-url"><input class="inp" type="url" inputmode="url" placeholder="or paste an image address" aria-label="Image address for ${esc(label)}" data-urlfor="${esc(slot)}"><button type="button" class="btn sm line" data-act="sloturl" data-slot="${esc(slot)}">Use</button></div>${v?`<button type="button" class="btn sm line" data-act="slotclear" data-slot="${esc(slot)}">Remove</button>`:''}${v&&kind==='logo'?(()=>{const cur=((S.cfg.net||{}).lgfx||{})[slot]||'auto',t=lgSlotTone(slot);return`<label class="lg-pick small">Edge <select class="inp" data-on="lgfx" data-slot="${esc(slot)}" aria-label="Edge for ${esc(label)}">${[['auto','Auto'+(t?(t==='dark'?' (soft glow)':' (none)'):'')],['off','None'],['glow','Soft glow'],['stroke','White outline']].map(([k,l])=>`<option value="${k}" ${cur===k?'selected':''}>${l}</option>`).join('')}</select></label>`})():''}</div></div>`}
 function artAdmHTML(){const t=S.adm.artTab||'sections';
  const tabs=[['sections','Section logos & backgrounds'],['nav','Top bar logos'],['welcome','Announcer & Geno AI'],['categories','Category images'],['shows','Show & channel logos']];
  let b='';
@@ -3962,6 +3982,7 @@ const IN={
  starq:el=>{S.stars.q=el.value;updGrid()},starpromo:el=>{S.stars.promo=el.value;updGrid()},starhof:el=>{S.stars.hof=el.checked;updGrid()},
  tlstar:el=>{S.tl.star=el.value;renderView(false)},autoplay:el=>{S.me.prefs.autoplay=el.checked;saveMe()},
  pkq:el=>pickerSearch(el),
+ lgfx:async el=>{if(!S.canEdit)return;const slot=el.dataset.slot,net={...(S.cfg.net||{})},o={...(net.lgfx||{})};if(el.value==='auto')delete o[slot];else o[slot]=el.value;net.lgfx=o;try{await putCfg('net',net);toast('Logo edge saved.');lgAll()}catch(e){}},
  vlq:el=>{vlState().q=el.value;vlState().n=60;clearTimeout(vlT);vlT=setTimeout(vlUpd,180)},vlco:el=>{Object.assign(vlState(),{co:el.value,n:60});vlUpd()},vlty:el=>{Object.assign(vlState(),{ty:el.value,n:60});vlUpd()},vlshow:el=>{Object.assign(vlState(),{show:el.value,n:60});vlUpd()},vldec:el=>{Object.assign(vlState(),{dec:el.value,n:60});vlUpd()},vlsort:el=>{vlState().sort=el.value;vlUpd()},vlvid:el=>{Object.assign(vlState(),{vid:el.checked,n:60});vlUpd()},
  mpq:el=>{const P=mpState(el.dataset.k);P.q=el.value;clearTimeout(mpT);mpT=setTimeout(()=>mpRefresh(el.dataset.k),160)},
  mpco:el=>{mpState(el.dataset.k).co=el.value;mpRefresh(el.dataset.k)},mpty:el=>{mpState(el.dataset.k).ty=el.value;mpRefresh(el.dataset.k)},
