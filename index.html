@@ -1823,11 +1823,12 @@ const longDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'lo
 function epName(r){if(!r||r.keepTitle)return r;const isD=d=>/^\d{4}-\d\d-\d\d$/.test(d||'');const src=unflip(String(r.title||''))+' '+unflip(String(r.srcTitle||''));
  let d=isD(r.date)?r.date:'';const tdate=()=>{if(d)return d;try{const g=guessMeta(String(r.srcTitle||r.title||''));if(isD(g.date))d=g.date}catch(e){}return d};
  if(!r.show&&(!r.type||r.type==='episode'||r.type==='special')&&!EP_SKIP.test(src)){
-  for(const[id,re,fam]of SHOW_RE){if(!re.test(src)||!famOk(fam,r.promo))continue;if(id==='raw'&&/\braw (deal|power|footage)\b/i.test(src))continue;if(!tdate())break;
-   r.show=id;r.type='episode';if(!r.promo||r.promo==='Other')r.promo=fam==='WWF'?(d<'2002-05-06'?'WWF':'WWE'):fam;break}}
+  const tryIn=txt=>{for(const[id,re,fam]of SHOW_RE){if(!re.test(txt)||!famOk(fam,r.promo))continue;if(id==='raw'&&/\braw (deal|power|footage)\b/i.test(txt))continue;return[id,fam]}return null};
+  let hit=tryIn(src);if(!hit&&r.provider==='archive'&&r.providerId){const h=iaHint(r.providerId);hit=tryIn(h);if(hit&&!tdate()){try{const g=guessMeta(h);if(isD(g.date))d=g.date}catch(e){}}}
+  if(hit&&tdate()){const[id,fam]=hit;r.show=id;r.type='episode';if(!r.promo||r.promo==='Other')r.promo=fam==='WWF'?(d<'2002-05-06'?'WWF':'WWE'):fam}}
  const sh=r.show;if(!sh||r.type!=='episode'||!(sh==='raw'||sh==='raw-is-war'||EP_NAME[sh]))return r;if(!tdate())return r;
  const nm=sh==='raw'||sh==='raw-is-war'?(d>='1997-03-10'&&d<'2001-09-24'?'RAW IS WAR':'Monday Night RAW'):EP_NAME[sh];
- const pm=src.match(/\bpart\s*(\d{1,2})\b/i)||String(r.title||'').match(/\((\d)\/\d\)/),nt=nm+' · '+longDate(d)+(pm?' · Part '+pm[1]:'');
+ const ttl=unflip(String(r.title||'')),pm=ttl.match(/\bpart\s*(\d{1,2})\b/i)||ttl.match(/\((\d)\/\d\)/),nt=nm+' · '+longDate(d)+(pm?' · Part '+pm[1]:'');
  if(nt!==r.title){const old=String(r.title||'').trim(),desc=String(r.description||'');
   if(old&&!junkTitle(old)&&!desc.toLowerCase().includes(old.toLowerCase()))r.description=old+(desc?' — '+desc:'');
   r.title=nt}
@@ -1941,7 +1942,7 @@ function parseLink(raw,hint){
  out.note='Not an Internet Archive, Rumble or YouTube link.';return out
 }
 const normalizeLinksText=t=>String(t||'').replace(/<iframe[^>]*?\bsrc\s*=\s*["']([^"']+)["'][^>]*>(\s*<\/iframe>)?/gi,(m,src)=>'\n'+src.replace(/&amp;/g,'&')+'\n');
-const SHOW_WORDS=[[/tna[\s_-]*weekly/i,'tna-weekly','TNA'],[/\b(tna[\s_-]*impact|impact[\s_-]*wrestling)\b/i,'impact','TNA'],[/raw[\s_-]*is[\s_-]*war/i,'raw-is-war','WWF'],[/nitro/i,'nitro','WCW'],[/thunder/i,'thunder','WCW'],[/smack[\s_-]*down/i,'smackdown','WWF'],[/\bnxt\b/i,'nxt','WWE'],[/hardcore[\s_-]*tv/i,'hardcore-tv','ECW'],[/ecw[\s_-]*on[\s_-]*tnn/i,'ecw-tnn','ECW'],[/\braw\b/i,'raw','WWF']];
+const SHOW_WORDS=[[/tna[\s_-]*weekly/i,'tna-weekly','TNA'],[/\b(tna[\s_-]*impact|impact[\s_-]*wrestling)\b/i,'impact','TNA'],[/raw[\s_-]*is[\s_-]*war/i,'raw-is-war','WWF'],[/nitro/i,'nitro','WCW'],[/thunder/i,'thunder','WCW'],[/smack[\s_-]*down/i,'smackdown','WWF'],[/\bnxt\b/i,'nxt','WWE'],[/\bsuperstars( of wrestling)?\b/i,'superstars','WWF'],[/hardcore[\s_-]*tv/i,'hardcore-tv','ECW'],[/ecw[\s_-]*on[\s_-]*tnn/i,'ecw-tnn','ECW'],[/\braw\b/i,'raw','WWF']];
 const EVENT_WORDS=Object.entries(L.series).map(([k,v])=>[new RegExp(v[0].replace(/[^A-Za-z0-9 ]/g,'').replace(/ +/g,'[\\s_.-]*'),'i'),k,v]);
 
 /* ---- uploads sometimes spell names backwards to dodge filters: WAR (RAW), WCE (ECW), FWW (WWF), ORTIN (NITRO)…
@@ -1953,9 +1954,16 @@ function unflip(t){t=String(t||'');if(!t)return t;
  for(const[re,v]of FLIPS)t=t.replace(re,v);
  t=t.replace(/\b(RAW|WAR)\s+SI\s+(RAW|WAR)\b/gi,'RAW IS WAR');
  const hasRaw=/\braw\b/i.test(t.replace(/\bWAR\b/g,''));
- t=t.replace(/\bWAR\b(?!\s*-?\s*GAMES)/g,(m,off,str)=>{const pre=str.slice(Math.max(0,off-9),off);if(/\bIS\s*$/i.test(pre)||/(WORLD|CIVIL|COLD|TAG|GANG|STREET|BAR)\s*$/i.test(pre))return m;return hasRaw&&/\bRAW\s*$/i.test(pre)?m:'RAW'});
+ t=t.replace(/\bWAR\b(?![\s\-]*[Gg][Aa][Mm][Ee][Ss])/g,(m,off,str)=>{const pre=str.slice(Math.max(0,off-9),off);if(/\bIS\s*$/i.test(pre)||/(WORLD|CIVIL|COLD|TAG|GANG|STREET|BAR)\s*$/i.test(pre))return m;return hasRaw&&/\bRAW\s*$/i.test(pre)?m:'RAW'});
  if(!/\braw\b/i.test(t)&&/\bmonday night war\b/i.test(t)&&/\b(19|20)\d\d\b/.test(t)&&/\d{1,2}[\/.\-]\d{1,2}|\b(19|20)\d\d[\/.\-]\d|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d/i.test(t))t=t.replace(/\bmonday night war\b/i,'Monday Night RAW');
  return t}
+
+/* Archive item and file names often carry the show when a file's own title is only a date, e.g.
+   war-1996/01.08.96.mp4. iaHint() turns that path into words (reversed names flipped back) for reading. */
+const FLIP_TOK={war:1,wce:1,fww:1,eww:1,txn:1,ortin:1,rednuht:1,nwodkcams:1,sratsrepus:1,tcapmi:1};
+function iaHint(aid){if(!aid)return'';let t=String(aid);try{t=decodeURIComponent(t)}catch(e){}
+ t=t.replace(/\.[a-z0-9]{2,4}$/i,'').replace(/[\/_.\-+]+/g,' ').replace(/([a-z])(\d)/gi,'$1 $2').replace(/(\d)([a-z])/gi,'$1 $2').replace(/\s+/g,' ').trim();
+ t=t.replace(/\b[a-z]+\b/gi,w=>FLIP_TOK[w.toLowerCase()]?w.toUpperCase():w);return unflip(t)}
 function guessMeta(text){text=unflip(text);
  const out={title:'',date:'',year:null,show:'',promo:'',series:'',type:''};if(!text)return out;
  let t=decodeURIComponent(String(text)).replace(/\.(mp4|webm|html|m4v)$/i,'');
@@ -3204,6 +3212,7 @@ function admOverview(){const C=CAT.content,linked=C.filter(hasSource),ver=C.filt
  <div class="band"><h3 style="margin-top:0">How playback works here</h3><p class="small muted" style="margin:0">Internet Archive and Rumble are the primary providers, with YouTube as an extra source. Records keep their original link, provider and IDs. The player tries the official embed first; if this page’s environment refuses players from other sites, viewers get a clear message and an Open on provider button instead of a fake player. Videos uploaded here (up to 20 MB) play inside the page and track progress. A record is only marked “Playback verified” after it has actually played.</p></div>
  ${bad.length?`<div class="band"><h3 style="margin-top:0">Needs attention</h3>${bad.slice(0,10).map(r=>`<div class="hitrow" style="width:auto;margin:0;cursor:default"><b>${esc(r.title)}</b> <span class="pill bad">Playback failed</span> <button class="btn sm line" data-act="edit" data-id="${esc(r.id)}">Edit</button></div>`).join('')}</div>`:''}
  ${removedHTML()}
+ ${looseHTML()}
  ${backupHTML()}
  <div class="band"><h3 style="margin-top:0">Recent imports</h3>${imps.length?imps.slice(0,5).map(h=>`<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line)">${esc(new Date(h.at).toLocaleString())} · ${esc(PROVIDERS[h.provider]||'Bulk records')} · ${h.imported} imported${h.failed&&h.failed.length?`, ${h.failed.length} failed`:''}</div>`).join(''):'<p class="muted small" style="margin:0">No imports yet.</p>'}</div>`}
 const statusOk=(r,s)=>s==='published'?r.published:s==='draft'?!r.published:s==='linked'?hasSource(r):s==='unlinked'?!hasSource(r):s==='edited'?r._edited:s==='custom'?!r.factory:r.compat===s;
@@ -3553,7 +3562,7 @@ function iaCollector(){(async()=>{const D=document,ID='twn-ia-collector';
   return list.map(f=>{const der=all.find(g=>g.original===f.name&&/\.mp4$/i.test(g.name));return{name:f.name,title:f.title||'',len:f.length||(der&&der.length)||''}})};
  const fromItem=(id,md)=>{const vids=vidsOf(md),t=clean(md&&md.metadata&&[].concat(md.metadata.title||'')[0]||id);
   if(vids.length<=1)return[{embed:'https://archive.org/embed/'+enc(id),title:t,dur:dur(vids[0]&&vids[0].len)}];
-  return vids.map(v=>({embed:'https://archive.org/embed/'+enc(id)+'/'+enc(v.name),title:clean(v.title||nice(v.name)),dur:dur(v.len)}))};
+  return vids.map(v=>{const ft=clean(v.title||nice(v.name)),fn=clean(nice(v.name));return{embed:'https://archive.org/embed/'+enc(id)+'/'+enc(v.name),title:/[a-z]/i.test(ft)?ft:/[a-z]/i.test(fn)?fn:clean(t+' '+ft),dur:dur(v.len)}})};
  const search=async q=>{const rows=[];let page=1,total=0;do{const j=await api('https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+q+') AND mediatype:(movies)')+'&fl[]=identifier&fl[]=title&fl[]=date&sort[]=date+asc&rows=500&page='+page+'&output=json');const r=j&&j.response||{};total=r.numFound||0;rows.push(...(r.docs||[]));page++;st.textContent='Listing the collection\u2026 '+rows.length+' of '+total+' items'}while(rows.length<total&&rows.length<3000&&page<8);return rows};
  let items=[];const m=location.pathname.match(/^\/(?:details|embed)\/([^/?#]+)/),sp=new URLSearchParams(location.search);
  try{
@@ -3661,7 +3670,8 @@ function cleanTitle(raw){let t=String(raw||'').replace(/\s+/g,' ').trim();const 
 const partOf=t=>{const m=t.match(/\b(?:part|pt\.?)\s*(\d{1,2})\b/i)||t.match(/\((\d{1,2})\s*(?:of|\/)\s*\d{1,2}\)/i)||t.match(/\b(\d{1,2})\s+of\s+\d{1,2}\b/i);return m?+m[1]:0};
 const stripPart=t=>t.replace(/\b(?:part|pt\.?)\s*\d{1,2}\b/ig,' ').replace(/\(\s*\d{1,2}\s*(?:of|\/)\s*\d{1,2}\s*\)/ig,' ').replace(/\b\d{1,2}\s+of\s+\d{1,2}\b/ig,' ').replace(/\s+/g,' ').trim();
 const dayDiff=(a,b)=>Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/864e5);
-function matchVideo(v){const raw=unflip(v.title||''),part=partOf(raw),t=stripPart(raw),g=guessMeta(t),isHL=/\b(highlights?|recap|preview|promo|trailer|reaction|review|predictions?|top \d+|countdown|entrance|theme song|in 60 seconds)\b/i.test(t);
+function matchVideo(v){let raw=unflip(v.title||'');{let hasShow=false;try{hasShow=!!guessMeta(raw).show}catch(e){}if(!hasShow){const hs=((S.adm&&S.adm.yt&&S.adm.yt.opt)||{}).show;let pre='';if(hs)pre=hs==='raw'?'Monday Night RAW':(EP_NAME[hs]||hs);else if(v.prov==='archive'&&v.aid){const h=iaHint(v.aid);try{if(guessMeta(h).show)pre=h}catch(e){}}if(pre)raw=pre+' '+raw}}
+ const part=partOf(raw),t=stripPart(raw),g=guessMeta(t),isHL=/\b(highlights?|recap|preview|promo|trailer|reaction|review|predictions?|top \d+|countdown|entrance|theme song|in 60 seconds)\b/i.test(t);
  if(!TOKC)TOKC=new Map(CAT.content.map(r=>[r.id,toks([r.title,r.event,(L.series[r.series]||[''])[0],(CAT.showById.get(r.show)||{}).name,r.year].join(' '))]));
  const T=toks(t),pi=promoIn(t),full=isFullEvent(t,v.dur),ct=cleanTitle(raw);if(pi&&!g.promo)g.promo=pi;
  const okPromo=r=>!pi||promoFam(r.promo)===promoFam(pi);
@@ -3727,6 +3737,7 @@ function ytHTML(){const Y=S.adm.yt,steps=`<div class="steps">${['Paste playlist'
   <div class="artsec" style="margin-top:14px"><h3>Options</h3><div class="fg"><div class="f"><span class="lab">Titles that already have a video</span><label class="chk"><input type="radio" name="ytmode" value="fill" data-on="ytmode" ${O.mode==='fill'?'checked':''}> Leave their video alone</label><label class="chk"><input type="radio" name="ytmode" value="replace" data-on="ytmode" ${O.mode==='replace'?'checked':''}> Replace it with the playlist video</label></div>
   <div class="f"><span class="lab">Collection</span><label class="chk"><input type="checkbox" data-on="ytcol" ${O.col?'checked':''}> Build a collection in playlist order</label><input class="inp" data-on="ytcolname" value="${esc(O.colName)}" placeholder="Collection name" aria-label="Collection name"></div>
   <div class="f"><label for="ytpromo">Promotion for new records</label><select id="ytpromo" class="inp" data-on="ytopt" data-k="promo"><option value="">Read from each title</option>${PROMOS.map(x=>opt(x,x,O.promo)).join('')}</select></div>
+  <div class="f"><label for="ytshow">Show for titles that are only a date</label><select id="ytshow" class="inp" data-on="ytshow"><option value="">Read from the title or file name</option>${[['raw','Monday Night RAW / RAW IS WAR'],['nitro','Monday Nitro'],['thunder','Thunder'],['smackdown','SmackDown'],['superstars','Superstars'],['hardcore-tv','Hardcore TV'],['ecw-tnn','ECW on TNN'],['nxt','NXT'],['impact','Impact']].map(([k,v])=>opt(k,v,O.show||'')).join('')}</select><span class="small muted">Used only when a video’s title and file name don’t say which show it is.</span></div>
   <div class="f"><label for="yttype">Content type for new records</label><select id="yttype" class="inp" data-on="ytopt" data-k="type"><option value="">Read from each title</option>${Object.entries(TYPES).map(([k,v])=>opt(k,v,O.type)).join('')}</select></div></div></div>
   <div class="acts"><button class="btn line" data-act="ytback">Back</button><button class="btn red" data-act="ytapply" ${sel.length?'':'disabled'}>Bring in ${sel.length} video${sel.length===1?'':'s'}</button></div>`}
  else{const Rz=Y.result;b=Y.busy?`<div style="padding:30px;text-align:center"><div class="spin"></div><p id="ytprog">Saving…</p></div>`:Rz?`${Rz.tried?`<p style="margin-top:0"><b>${Rz.savedV} of ${Rz.tried} video${Rz.tried>1?'s':''} saved to the network.</b>${Rz.failed.length?` <span class="muted">${Rz.failed.length} record${Rz.failed.length>1?'s':''} couldn\u2019t be saved; nothing was lost from YouTube, so you can try again.</span>`:''}</p>`:''}${Rz.failed.length?`<div class="acts" style="margin-top:0"><button class="btn red" data-act="ytretry">Try saving the rest again</button></div>`:''}<div class="stats"><div class="stat"><b>${Rz.attached}</b><span>videos attached to existing titles</span></div><div class="stat"><b>${Rz.created}</b><span>new records created</span></div><div class="stat"><b>${Rz.kept}</b><span>left alone (already had a video)</span></div><div class="stat"><b>${Rz.failed.length}</b><span>couldn’t be saved</span></div></div>${Rz.colId&&CAT.colById.get(Rz.colId)?`<p>Collection: <a href="#" data-act="col" data-id="${esc(Rz.colId)}">${esc(CAT.colById.get(Rz.colId).title)}</a></p>`:''}<p class="small muted">Attached videos now play from their episode, event and match pages, the channels and the RAW vs. Nitro weeks. Test a few from the Content tab.</p>${ytFiledHTML()}${Rz.failed.length?`<ul class="small">${Rz.failed.slice(0,30).map(f=>`<li>${esc(String(f.line).slice(0,140))} — ${esc(f.reason)}</li>`).join('')}</ul>`:''}${Rz.left?`<div class="band" style="margin:12px 0;background:var(--panel2)"><b>${Rz.left} video${Rz.left>1?'s':''} need${Rz.left>1?'':'s'} a look.</b> <span class="small muted">The network wasn\u2019t sure where ${Rz.left>1?'they belong':'it belongs'}, or ${Rz.left>1?'they look':'it looks'} like a clip or highlight.</span><div class="acts" style="margin-bottom:0"><button class="btn red" data-act="ytleft">Review and file ${Rz.left>1?'them':'it'}</button></div></div>`:''}<div class="acts"><button class="btn red" data-act="ytreset">Match another playlist</button><button class="btn line" data-act="admtab" data-tab="content">Review in Content</button></div>`:''}
@@ -3920,6 +3931,7 @@ const ACT={
  pkdel:el=>{const d=S.adm.draft,k=el.dataset.k;if(!d)return;d[k]=(d[k]||[]).filter(x=>x!==el.dataset.id);refreshPicker(k)},
  pkadd:el=>{const d=S.adm.draft,k=el.dataset.k,id=el.dataset.id;if(!d)return;if(!Array.isArray(d[k]))d[k]=[];if(!d[k].includes(id))d[k].push(id);const pk=el.closest('.picker'),inp=pk.querySelector('input');pk.classList.remove('open');inp.value='';inp.focus();refreshPicker(k)},
  vlmore:()=>{vlState().n+=60;vlUpd()},
+ attachloose:()=>attachLoose(),
  mpadd:el=>{const k=el.dataset.k,d=S.adm.draft,P=mpState(k);if(!d)return;if(!Array.isArray(d[k]))d[k]=[];const H=mpHits(k)||[],add=H.filter(h=>!h.in&&P.sel.has(h.r.id)).map(h=>h.r.id);d[k].push(...add);P.sel.clear();refreshPicker(k);toast(`Added ${add.length} title${add.length===1?'':'s'}. Save to keep the change.`)},
  odelsel:el=>{const k=el.dataset.k,d=S.adm.draft,os=S.adm.osel;if(!d||!os||os.key!==k)return;const n=d[k].filter(id=>os.set.has(id)).length;d[k]=d[k].filter(id=>!os.set.has(id));os.set.clear();refreshPicker(k);toast(`Removed ${n} title${n===1?'':'s'}. Save to keep the change.`)},
  osort:el=>{const k=el.dataset.k,d=S.adm.draft;if(!d||!d[k])return;d[k].sort((a,b)=>{const A=byId(a),B=byId(b);return(A?dkey(A):'9').localeCompare(B?dkey(B):'9')||((A||{}).title||'').localeCompare((B||{}).title||'')});refreshPicker(k)},
@@ -3975,6 +3987,7 @@ const IN={
  ytall:el=>{S.adm.yt.rows.forEach(r=>{if(!r.linked&&r.target!=='__skip')r.sel=el.checked});renderAdm()},
  ytact:el=>{const r=S.adm.yt.rows[+el.dataset.i];if(el.value==='new')r.target='__new';else if(el.value==='skip'){r.target='__skip';r.sel=false}else r.target=r.m.r?r.m.r.id:r.target;if(el.value!=='skip')r.sel=true;renderAdm()},
  ytmode:el=>{if(el.checked){S.adm.yt.opt.mode=el.value}},
+ ytshow:el=>{S.adm.yt.opt.show=el.value;ytMatchAll(false);renderAdm()},
  ytcol:el=>{S.adm.yt.opt.col=el.checked},ytcolname:el=>{S.adm.yt.opt.colName=el.value},
  ytopt:el=>{S.adm.yt.opt[el.dataset.k]=el.value},
  liveplay:el=>{S.me.prefs.livePlay=el.checked;saveMe();const y=window.scrollY;renderView(false);window.scrollTo(0,y)},
@@ -4097,6 +4110,20 @@ async function bkPrepare(){const B=S.adm.bk=S.adm.bk||{};if(B.prep)return;B.prep
  d.assets=assets;d.skipped=skipped;B.txt=JSON.stringify(d);B.nImg=Object.keys(assets).length;B.nSkip=skipped.length;B.prep=false;B.ready=true;renderAdm()}
 function backupData(){const ov={};for(const k of KINDS){ov[k]={};for(const[id,r]of Object.entries(S.ov[k]||{})){const c=clone(r);delete c._edited;ov[k][id]=c}}
  return{app:'the-wrestling-network',v:2,at:new Date().toISOString(),from:S.host||'claude',ov,cfg:clone(S.cfg),art:clone(S.art||{}),me:clone(S.me)}}
+
+/* ---- imported episodes that duplicate an episode already in the catalog (same show and date, no video there):
+   move the video onto that episode and drop the duplicate ---- */
+function looseImports(){const by=new Map();for(const r of CAT.content){if(!r.show||!/^\d{4}-\d\d-\d\d$/.test(r.date||'')||r.type!=='episode')continue;const k=(r.show==='raw-is-war'?'raw':r.show)+'|'+r.date;let a=by.get(k);if(!a)by.set(k,a=[]);a.push(r)}
+ const out=[];for(const list of by.values()){if(list.length<2)continue;const isImp=r=>!r.factory&&(r.tags||[]).includes('imported')&&hasSource(r);const imps=list.filter(isImp),tgt=list.find(r=>!isImp(r)&&!hasSource(r));
+  if(imps.length&&tgt)out.push({tgt,imps:imps.sort((a,b)=>(+(String(a.srcTitle||a.title).match(/part\s*(\d+)/i)||[0,1])[1])-(+(String(b.srcTitle||b.title).match(/part\s*(\d+)/i)||[0,1])[1]))})}
+ return out}
+function looseHTML(){const L_=looseImports();if(!L_.length)return'';const ex=L_.slice(0,3).map(x=>x.tgt.title).join(', ');
+ return`<div class="band"><h3 style="margin-top:0">Imported episodes to attach</h3><p class="small muted" style="margin:0 0 10px">${L_.length} imported video${L_.length===1?'':'s'} belong${L_.length===1?'s':''} to an episode already in the catalog that has no video yet, for example ${esc(ex)}. Attaching moves each video onto its episode and removes the duplicate record.</p><button class="btn red" data-act="attachloose" ${S.adm.loosing?'disabled':''}>${S.adm.loosing?'Attaching…':`Attach ${L_.length} video${L_.length===1?'':'s'}`}</button></div>`}
+async function attachLoose(){const L_=looseImports();if(!L_.length)return;S.adm.loosing=true;renderAdm();let n=0;const F=['provider','providerId','embedUrl','sourceUrl','playUrl','playlistId'];
+ for(const{tgt,imps}of L_){try{const m=clone(tgt);delete m._edited;const a=imps[0];for(const f of F)m[f]=a[f]||'';m.compat='untested';m.srcTitle=a.srcTitle||a.title;if(!m.runtime&&a.runtime)m.runtime=a.runtime;
+   m.parts=imps.slice(1).map((x,i)=>({title:'Part '+(i+2),provider:x.provider,providerId:x.providerId,embedUrl:x.embedUrl,sourceUrl:x.sourceUrl,playUrl:x.playUrl||''}));
+   await put('content',m);for(const x of imps){for(const c of CAT.cols)if(c.items.includes(x.id)){const nc=clone(c);delete nc._edited;nc.items=uniq(nc.items.map(id=>id===x.id?m.id:id));try{await put('collections',nc)}catch(e){}}await unput('content',x.id)}n++}catch(e){}}
+ S.adm.loosing=false;toast(`Attached ${n} video${n===1?'':'s'} to ${n===1?'its episode':'their episodes'}.`);renderAdm()}
 function backupHTML(){const web=S.host==='web',B=S.adm.bk||{};
  return`<div class="band" id="bkband"><h3 style="margin-top:0">Back up or move this network</h3><p class="small muted" style="margin:0 0 10px">The backup is one block of text holding every edit, imported video, collection, setting and uploaded image, plus your own watch list. Paste it into another copy of the network, like your own website, to bring everything across. Viewers’ watch history stays where it is.</p>
  <div class="acts" style="margin:0;align-items:center">${B.ready?`<button class="btn red" data-act="bkcopy">Copy the backup (${(B.txt.length/1048576).toFixed(1)} MB)</button>`:`<button class="btn red" data-act="bkprep" ${B.prep?'disabled':''}>${B.prep?'Preparing…':'Prepare the backup'}</button>`}${web?`<button class="btn line" data-act="bkopen">${B.open?'Hide restore':'Restore from a backup'}</button>`:''}</div>
