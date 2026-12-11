@@ -993,6 +993,12 @@ html.tv .tvask{display:none}
 .upnext .un-acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:520px){.upnext .un-img{display:none}}
 @media (prefers-reduced-motion:reduce){.upnext .un-bar i{transition:none}}
+
+@media (min-width:701px){
+ .wb-box.vn .wb-ann{left:0;right:0;translate:none;width:100%;height:100%;object-fit:contain;object-position:bottom left}
+ .wb-box.vn.side-r .wb-ann{object-position:bottom right}
+ .wb-box.vn .wb-stage{left:0}.wb-box.vn.side-r .wb-stage{right:0}
+}
 </style>
 </head>
 <body data-era="current">
@@ -2257,7 +2263,17 @@ function wbSide(){return((S.cfg.net||{}).annSide==='right')?'side-r':'side-l'}
 function wbStage(){const img=artImg('announcer.photo'),name=((S.cfg.net||{}).announcer||'').trim();
  return`<div class="wb-stage" aria-hidden="${img?'false':'true'}">${img?`<img class="wb-ann" src="${img}" alt="${esc(name||'Announcer')}">`:`<div class="wb-mic"><svg viewBox="0 0 64 64"><rect x="24" y="4" width="16" height="30" rx="8" fill="#3a2412"/><path d="M16 26v4a16 16 0 0 0 32 0v-4" fill="none" stroke="#3a2412" stroke-width="4"/><path d="M32 46v12M22 60h20" stroke="#3a2412" stroke-width="4"/></svg></div>`}</div>`}
 function wbName(){const name=((S.cfg.net||{}).announcer||'').trim(),logo=artImg('brand.logo');return`<div class="vn-name"><b>${esc(name||'Backstage')}</b><span>${logo?`<img src="${logo}" alt="The Wrestling Network">`:'The Wrestling Network'}</span></div>`}
-function wbType(el){const p=el.querySelector('.wb-line');if(!p)return;const full=p.dataset.full||p.textContent;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){p.textContent=full;return}p.innerHTML='<span class="vn-dots" aria-hidden="true"><i></i><i></i><i></i></span>';p.dataset.typing='1';let k=0;const id=(S.wbTy=(S.wbTy||0)+1);const done=()=>{p.textContent=full;delete p.dataset.typing};const tick=()=>{if(id!==S.wbTy)return;if(!el.classList.contains('open')||k>=full.length){done();return}k+=2;p.textContent=full.slice(0,k);setTimeout(tick,16)};setTimeout(tick,850)}
+
+/* ---- announcer portrait sizing: fit the picture's real shape. On tablets and computers a wide portrait shrinks
+   to about 40% of the box and the text starts just past the figure; phones keep their own layout. ---- */
+function wbFit(img){const box=img&&img.closest&&img.closest('.wb-box.vn');if(!box)return;const P=['--por-w','--por-h','--off'];
+ if(innerWidth<=700||!img.naturalWidth||!img.naturalHeight){P.forEach(k=>box.style.removeProperty(k));return}
+ const a=img.naturalWidth/img.naturalHeight,bw=box.clientWidth||Math.min(1080,innerWidth-32),H0=innerWidth<=900?350:440,maxW=Math.min(bw*.4,460),maxH=Math.max(260,innerHeight-220);
+ let H=Math.min(H0,maxH),W=a*H;if(W>maxW){W=maxW;H=W/a}
+ box.style.setProperty('--por-w',Math.round(W)+'px');box.style.setProperty('--por-h',Math.round(H)+'px');box.style.setProperty('--off',Math.round(W)+10+'px')}
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('wb-ann'))wbFit(t)},true);
+window.addEventListener('resize',()=>{const i=document.querySelector('#wb .wb-ann');if(i)wbFit(i)});
+function wbType(el){{const i=el&&el.querySelector&&el.querySelector('.wb-ann');if(i&&i.complete)wbFit(i)}const p=el.querySelector('.wb-line');if(!p)return;const full=p.dataset.full||p.textContent;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){p.textContent=full;return}p.innerHTML='<span class="vn-dots" aria-hidden="true"><i></i><i></i><i></i></span>';p.dataset.typing='1';let k=0;const id=(S.wbTy=(S.wbTy||0)+1);const done=()=>{p.textContent=full;delete p.dataset.typing};const tick=()=>{if(id!==S.wbTy)return;if(!el.classList.contains('open')||k>=full.length){done();return}k+=2;p.textContent=full.slice(0,k);setTimeout(tick,16)};setTimeout(tick,850)}
 function wbFinish(){const p=$('#wb .wb-line');if(p&&p.dataset.typing){S.wbTy=(S.wbTy||0)+1;p.textContent=p.dataset.full;delete p.dataset.typing;return true}return false}
 /* ---- guided tour for new viewers, hosted by the announcer ---- */
 function tourSteps(){const n=(prof().name||'').trim().split(/\s+/)[0];return[
