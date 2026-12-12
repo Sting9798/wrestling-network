@@ -4150,16 +4150,16 @@ function fbDb(fb,fs){const NP={content:16,collections:2,timeline:2,superstars:2,
  const one=(s,id)=>{const r=s.exists&&s.data()&&s.data().r;const v=r?J(r[id]):null;return{exists:!!v,id,data:()=>v,metadata:s.metadata||{}}};
  function doc(path){
   if(packed(path)){const{k,id}=split(path),pp=packPath(k,id),ref=fs.doc(pp);
-   return{set:v=>queue(pp,id,JSON.stringify(v)),delete:()=>queue(pp,id,undefined),get:()=>wrap(ref.get()).then(sn=>one(sn,id)),onSnapshot:(cb,err)=>ref.onSnapshot(sn=>cb(one(sn,id)),e=>err&&err(mapErr(e)))}}
+   return{set:v=>queue(pp,id,JSON.stringify(v)),delete:()=>queue(pp,id,undefined),get:()=>wrap(ref.get()).then(sn=>one(sn,id)),onSnapshot:(cb,err)=>ref.onSnapshot({includeMetadataChanges:true},sn=>cb(one(sn,id)),e=>err&&err(mapErr(e)))}}
   const ref=fs.doc(path);
   return{set:v=>wrap(ref.set({j:JSON.stringify(v)})),delete:()=>wrap(ref.delete()),get:()=>wrap(ref.get()).then(sn=>({exists:sn.exists,id:sn.id,data:()=>dec(sn.data())})),
-   onSnapshot:(cb,err)=>ref.onSnapshot(sn=>cb({exists:sn.exists,id:sn.id,data:()=>dec(sn.data()),metadata:sn.metadata||{}}),e=>err&&err(mapErr(e)))}}
+   onSnapshot:(cb,err)=>ref.onSnapshot({includeMetadataChanges:true},sn=>cb({exists:sn.exists,id:sn.id,data:()=>dec(sn.data()),metadata:sn.metadata||{}}),e=>err&&err(mapErr(e)))}}
  function collection(k){
   if(NP[k])return{onSnapshot:(cb,err)=>{const n=NP[k],got=new Array(n).fill(null),un=[];
    const emit=()=>{if(got.includes(null))return;const docs=[];let fromCache=false;for(const g of got){fromCache=fromCache||g.c;for(const id in g.r){const v=J(g.r[id]);if(v)docs.push({id,data:()=>v})}}cb({docs,metadata:{fromCache}})};
-   for(let i=0;i<n;i++)un.push(fs.doc('packs/'+k+'-'+i).onSnapshot(sn=>{got[i]={r:(sn.exists&&sn.data()&&sn.data().r)||{},c:!!(sn.metadata&&sn.metadata.fromCache)};emit()},e=>err&&err(mapErr(e))));
+   for(let i=0;i<n;i++)un.push(fs.doc('packs/'+k+'-'+i).onSnapshot({includeMetadataChanges:true},sn=>{got[i]={r:(sn.exists&&sn.data()&&sn.data().r)||{},c:!!(sn.metadata&&sn.metadata.fromCache)};emit()},e=>err&&err(mapErr(e))));
    return()=>un.forEach(u=>u())}};
-  return{onSnapshot:(cb,err)=>fs.collection(k).onSnapshot(sn=>cb({docs:sn.docs.map(d=>({id:d.id,data:()=>dec(d.data())})),metadata:sn.metadata||{}}),e=>err&&err(mapErr(e)))}}
+  return{onSnapshot:(cb,err)=>fs.collection(k).onSnapshot({includeMetadataChanges:true},sn=>cb({docs:sn.docs.map(d=>({id:d.id,data:()=>dec(d.data())})),metadata:sn.metadata||{}}),e=>err&&err(mapErr(e)))}}
  async function restoreKind(k,recs){const n=NP[k],packs=Array.from({length:n},()=>({}));for(const r of recs){if(r&&r.id){const c={...r};delete c._edited;packs[hash(r.id)%n][r.id]=JSON.stringify(c)}}
   for(let i=0;i<n;i++){if(JSON.stringify(packs[i]).length>1000000){const e=new Error('too large');e.code='too_large';e.kind=k;throw e}}
   for(let i=0;i<n;i++)await wrap(fs.doc('packs/'+k+'-'+i).set({r:packs[i]}))}
@@ -4237,10 +4237,10 @@ function mergeMe(m){if(!m||typeof m!=='object')return;const M=S.me,u=(a,b)=>uniq
 function loadLocalOverlays(){for(const k of KINDS){const v=Local.get('ov.'+k,{});S.ov[k]=v&&typeof v==='object'?v:{}}S.cfg.home=Local.get('cfg.home',null);S.cfg.channels=Local.get('cfg.channels',null);S.cfg.net=Local.get('cfg.net',null);const a=Local.get('art',{});S.art=a&&typeof a==='object'?a:{}}
 function localMode(canEdit){S.mode='local';S.db=null;loadLocalOverlays();S.canEdit=canEdit;rebuild();setFoot();renderNav();rerender()}
 function subscribe(db){
- const timer=setTimeout(()=>strip('The shared catalog can’t be reached yet, so the built-in library is showing. It updates on its own when the connection returns.'),10000);
+ const timer=setTimeout(()=>strip(S.gotCache?'Showing the copy of the catalog saved on this device. It refreshes on its own when the connection returns.':'The shared catalog can’t be reached yet, so the built-in library is showing. It updates on its own when the connection returns.'),S.host==='web'?15000:10000);
  const ok=()=>{clearTimeout(timer);strip(S.readOnly?'Read-only: your access level can view this network but not change it.':'')};
  const listen=k=>{if((S.listening=S.listening||new Set()).has(k))return;S.listening.add(k);
-  db.collection(k).onSnapshot(snap=>{(S.ovSeen=S.ovSeen||{})[k]=true;const o={};for(const d of snap.docs){const v=d.data();if(v&&typeof v==='object')o[d.id]={...v,id:d.id}}const P=PEND[k];if(P)for(const id in P){if(P[id]===DEL)delete o[id];else if(!o[id]||(o[id].updatedAt||0)<(P[id].updatedAt||0))o[id]=P[id]}S.ov[k]=o;if(!snap.metadata.fromCache)ok();rebuild();rerender()},err=>{ok();if(k==='imports'){S.listening.delete(k);return}if(err&&err.code!=='revoked')strip('Part of the shared catalog couldn’t be loaded. Showing what is available.')})};
+  db.collection(k).onSnapshot(snap=>{(S.ovSeen=S.ovSeen||{})[k]=true;const o={};for(const d of snap.docs){const v=d.data();if(v&&typeof v==='object')o[d.id]={...v,id:d.id}}const P=PEND[k];if(P)for(const id in P){if(P[id]===DEL)delete o[id];else if(!o[id]||(o[id].updatedAt||0)<(P[id].updatedAt||0))o[id]=P[id]}S.ov[k]=o;if(!snap.metadata.fromCache)ok();else if(snap.docs.length)S.gotCache=true;rebuild();rerender()},err=>{ok();if(k==='imports'){S.listening.delete(k);return}if(err&&err.code!=='revoked')strip('Part of the shared catalog couldn’t be loaded. Showing what is available.')})};
  S.listenKind=listen;for(const k of KINDS){if(k==='imports'&&!S.canEdit)continue;listen(k)}
  db.collection('art').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&typeof x.v==='string')o[d.id]=x.v.slice(0,400000)}S.art=o;rerender();eraBg(S.base)},()=>{});
  for(const n of['home','channels','net'])db.doc('config/'+n).onSnapshot(s=>{(S.cfgSeen=S.cfgSeen||{})[n]=true;S.cfg[n]=s.exists?s.data():null;rebuild();rerender()},()=>{})}
