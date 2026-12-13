@@ -31,6 +31,13 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Anonymous viewing counters for Admin → Insights: plays and seconds watched per title, one document
+    // per month. Any visitor's player can add to them; only the owner can read them.
+    match /stats/{doc} {
+      allow read: if isOwner();
+      allow create, update: if request.resource.data.keys().hasOnly(['p', 's']);
+    }
+
     // Owner-only: playback diagnostics, and the check the page uses to show the Admin area.
     match /diag/{doc} {
       allow read, write: if isOwner();

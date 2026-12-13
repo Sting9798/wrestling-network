@@ -999,6 +999,27 @@ html.tv .tvask{display:none}
  .wb-box.vn.side-r .wb-ann{object-position:bottom right}
  .wb-box.vn .wb-stage{left:0}.wb-box.vn.side-r .wb-stage{right:0}
 }
+
+.wr{display:flex;flex-direction:column;gap:18px;padding:22px var(--pad) 40px;max-width:1100px;margin:0 auto}
+.wr-card{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,4vw,44px);color:#fff;background:#15151b;min-height:200px}
+.wr-card small{display:block;font:700 12px/1 var(--uf);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.wr-card h1{font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;letter-spacing:-.02em}.wr-card h2{font-weight:800;font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0 0 8px}
+.wr-card .wr-big{font-size:clamp(38px,6.4vw,68px);line-height:1;letter-spacing:-.02em}.wr-card p{font-size:17px;line-height:1.5;max-width:60ch;margin:0}
+.wr-c0{background:radial-gradient(120% 140% at 100% 0%,#e3141b 0,#7a0b10 38%,#14070a 75%)}.wr-c1{background:linear-gradient(135deg,#1d2b6b,#0b1030)}.wr-c2{background:linear-gradient(135deg,#7a0b10,#250306)}
+.wr-c3{background:linear-gradient(135deg,#5b3a00,#1e1200)}.wr-c4{background:linear-gradient(135deg,#14532d,#04140b)}.wr-c5{background:linear-gradient(135deg,#3b0764,#12021f)}.wr-c6{background:linear-gradient(135deg,#7c2d12,#1f0b04)}
+.wr-c7{background:linear-gradient(135deg,#1e3a5f,#08121f)}.wr-c8{background:linear-gradient(135deg,#3f3f46,#111114)}.wr-persona{background:radial-gradient(120% 140% at 0% 100%,#d6b25e 0,#6b4f13 30%,#120c02 75%)}
+.wr-months{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.wr-months .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}.wr-months .chip.on{background:#fff;color:#111}
+.wr-bars{display:flex;flex-direction:column;gap:8px;margin-top:18px;max-width:560px}.wr-bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.wr-bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#fff var(--w),rgba(255,255,255,.14) var(--w))}.wr-bar b{text-align:right}
+.wr-logo{display:block;height:64px;width:auto;max-width:260px;object-fit:contain;margin:0 0 12px}
+.wr-tiles{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.wr-tiles .tile{width:220px;flex:none}.wr-tiles .tile.tall{width:140px}
+.wr-pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:end}.wr-ann{height:220px;width:auto;max-width:240px;object-fit:contain;object-position:bottom}
+.wr-quote{font-size:19px!important;font-style:italic;margin-top:10px!important}.wr-quote span{display:block;font-style:normal;font-size:14px;opacity:.8;margin-top:6px}
+.wr-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.wr-badge{display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;font-size:13px}.wr-badge b{font-size:15px}
+@media(max-width:640px){.wr-pgrid{grid-template-columns:minmax(0,1fr)}.wr-ann{height:150px}.wr-tiles .tile{width:46%}.wr-bar{grid-template-columns:minmax(0,110px) minmax(0,1fr) 40px}}
+.ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.ins-col h4{margin:0 0 10px;font:700 13px/1 var(--uf);letter-spacing:.1em;text-transform:uppercase}
+.ins-grid .wr-bar i{background:linear-gradient(90deg,var(--acc,#e3141b) var(--w),rgba(255,255,255,.1) var(--w))}.ins-tbl td.num,.ins-tbl th.num{text-align:right;white-space:nowrap}
+@media(max-width:800px){.ins-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-era="current">
@@ -1934,7 +1955,7 @@ async function removeRec(kind,id){const base=(kind==='content'?L.content:kind===
 async function putCfg(name,val){S.cfg[name]=clone(val);rebuild();rerender();
  if(S.mode==='db'){try{await qwrite('config/'+name,()=>dbCall(()=>S.db.doc('config/'+name).set(clone(val))))}catch(e){dbErr(e);throw e}}else Local.set('cfg.'+name,val)}
 const saveMe=debounce(()=>{
- S.me.hist=S.me.hist.slice(0,250);const ks=Object.keys(S.me.prog);if(ks.length>400){ks.sort((a,b)=>(S.me.prog[a].ts||0)-(S.me.prog[b].ts||0)).slice(0,ks.length-400).forEach(k=>delete S.me.prog[k])}
+ S.me.hist=S.me.hist.slice(0,250);if(S.me.wt){const mk=Object.keys(S.me.wt).sort();while(mk.length>14)delete S.me.wt[mk.shift()]}const ks=Object.keys(S.me.prog);if(ks.length>400){ks.sort((a,b)=>(S.me.prog[a].ts||0)-(S.me.prog[b].ts||0)).slice(0,ks.length-400).forEach(k=>delete S.me.prog[k])}
  Local.set('me',S.me);
  if(S.mode==='db'&&S.meDb&&S.uid){const path='data/users/'+S.uid+'/state';qwrite(path,()=>S.db.doc(path).set(clone(S.me))).catch(e=>{if(e&&e.code==='invalid_argument')S.meDb=false})}
 },1200);
@@ -2312,7 +2333,7 @@ function signPrompt(){if(S.host!=='web'||!S.fb||!S.fbReady||S.fbUser||S.base==='
   <div class="wb-foot"><span class="vn-links"><button class="vn-link" data-act="spclose">Not now</button></span><span class="tour-nav"><button class="btn red" data-act="spsign">Sign in with Google</button></span></div></div></div>`;
  requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});setTimeout(()=>{const b=el.querySelector('[data-act=spsign]');if(b)b.focus({preventScroll:true})},80);return true}
 function spDone(){const el=$('#wb.signprompt');if(el){el.classList.remove('signprompt');wbClose();setTimeout(()=>welcomeBack(),700)}}
-function welcomeBack(force){if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
+function welcomeBack(force){if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force&&wrapPrompt())return true;if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
  const picks=wbPicks();if(!picks.length){if(force)toast('There’s nothing to recommend yet: link some videos first.');return false}
  wbMark();const img=artImg('announcer.photo'),name=((S.cfg.net||{}).announcer||'').trim(),line=wbLines(picks),logo=artImg('brand.logo');
  let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','wb-line');document.body.appendChild(el)}
@@ -2941,7 +2962,7 @@ function yearBoxHTML(){const ys=yearYears();if(!ys.length)return'';const st=year
 VIEWS.my=()=>{const cw=continueList(),wl=S.me.watch.map(byId).filter(visible),fs=S.me.stars.map(id=>CAT.starById.get(id)).filter(Boolean),fc=S.me.cols.map(id=>CAT.colById.get(id)).filter(c=>c&&c.published);
  const seen=new Set(),recent=S.me.hist.filter(h=>!seen.has(h.id)&&seen.add(h.id)).map(h=>byId(h.id)).filter(visible).slice(0,20);
  const where=S.mode==='db'&&S.meDb?(S.host==='web'?'Saved to your Google sign-in, on any device.':'Saved to your account for this network, on any device.'):'Saved in this browser only.';
- return`<div class="page-h"><div class="grow"><h1>My Network</h1><p>${esc(where)} Progress is tracked for videos that play inside the page; embedded players from other sites can only be marked as started.</p>${S.host==='web'&&S.fb&&!S.fbUser?'<button class="btn line sm" data-act="fbsignin">Sign in with Google to keep your list on every device</button>':''}</div><label class="chk"><input type="checkbox" data-on="autoplay" ${S.me.prefs.autoplay?'checked':''}> Play the next video automatically when possible</label></div>
+ return`<div class="page-h"><div class="grow"><h1>My Network</h1><p>${esc(where)} Progress is tracked for videos that play inside the page; embedded players from other sites can only be marked as started.</p>${S.host==='web'&&S.fb&&!S.fbUser?'<button class="btn line sm" data-act="fbsignin">Sign in with Google to keep your list on every device</button>':''}<div class="acts" style="margin:12px 0 0">${(()=>{const pm=prevMonth(monthKey());return new Date().getDate()<=14&&wrapData(pm).ids.length?`<a class="btn red sm" href="#wrapped" data-act="wrlast">Your ${esc(monthName(pm))} Wrapped</a>`:''})()}<a class="btn line sm" href="#wrapped" data-act="wrnow">Your ${esc(monthName(monthKey()))} so far</a></div></div><label class="chk"><input type="checkbox" data-on="autoplay" ${S.me.prefs.autoplay?'checked':''}> Play the next video automatically when possible</label></div>
  ${yearBoxHTML()}
  ${row('Continue Watching',cw.map(r=>tile(r)),{empty:'Nothing in progress yet.'})}
  ${row('My Watchlist',wl.map(r=>tile(r)),{empty:'Add titles with the My List button.'})}
@@ -3082,7 +3103,7 @@ function openPlayer(rec,ctx={}){if(!rec)return;warmFor(rec);closePlayerMedia();t
  $('#player').classList.add('open');document.body.style.overflow='hidden';
  renderPlayer();mountPlan(srcPlan(PL.cur));
  if(!ctx.draft&&!ctx.live&&rec.year&&byId(rec.id)){const Y=S.me.yr;S.me.yr=ctx.year?{y:ctx.year.y,promos:ctx.year.promos||[],last:rec.id}:Y&&+Y.y===rec.year?{...Y,last:rec.id}:{y:rec.year,promos:(Y&&Y.promos)||[],last:rec.id}}
- if(!ctx.draft&&!ctx.live&&!ctx.noLog){S.me.hist.unshift({id:rec.id,ts:Date.now(),p:providerOf(rec)});const pr=S.me.prog[rec.id];S.me.prog[rec.id]=pr?{...pr,ts:Date.now()}:{t:0,d:0,pct:0,started:true,ts:Date.now()};saveMe()}}
+ if(!ctx.draft&&!ctx.live&&!ctx.noLog){S.me.hist.unshift({id:rec.id,ts:Date.now(),p:providerOf(rec)});wtPlay(rec.id);const pr=S.me.prog[rec.id];S.me.prog[rec.id]=pr?{...pr,ts:Date.now()}:{t:0,d:0,pct:0,started:true,ts:Date.now()};saveMe()}}
 function qRec(i){const id=PL.queue[i];return id===PL.rec.id?PL.rec:byId(id)}
 function nextIdx(dir){for(let i=PL.idx+dir;i>=0&&i<PL.queue.length;i+=dir){const r=qRec(i);if(r&&hasSource(r))return i}return-1}
 function renderPlayer(){const r=PL.rec,cur=PL.cur||r,p=hasSource(cur)?providerOf(cur):'',ext=externalUrl(cur),n=nextIdx(1),pv=nextIdx(-1);
@@ -3252,14 +3273,123 @@ function mountVideo(plan){const r=PL.cur||PL.rec,st=$('#stage');st.innerHTML='';
  v.src=plan.src;st.appendChild(v);PL.vid=v}
 function saveProg(force,ended){const v=PL.vid,r=PL.rec;if(!v||PL.ctx.draft||PL.ctx.live)return;const d=v.duration||0;if(!d||!isFinite(d))return;const n=Date.now();if(!force&&n-PL.last<5000)return;PL.last=n;S.me.prog[r.id]={t:ended?d:v.currentTime,d,pct:ended?1:v.currentTime/d,ts:n};saveMe()}
 function closePlayerMedia(){clearInterval(PL.cd);if(PL.vid){saveProg(true);PL.vid.pause();PL.vid.removeAttribute('src');PL.vid.load();PL.vid=null}PL.clean.forEach(f=>{try{f()}catch(e){}});PL.clean=[];const st=$('#stage');if(st)st.innerHTML=''}
-function closePlayer(toDetails){closePlayerMedia();PL.go=null;$('#player').classList.remove('open');$('#player').innerHTML='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+function closePlayer(toDetails){wtFlush();closePlayerMedia();PL.go=null;$('#player').classList.remove('open');$('#player').innerHTML='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  document.body.style.overflow=S.sheet?'hidden':'';const r=PL.rec;
  if(toDetails&&r&&!PL.ctx.draft&&!PL.ctx.live&&byId(r.id))openTitle(r.id);if(S.base==='my'||S.base==='home')rerender();else if(S.base==='live'){const y=window.scrollY;renderView(false);window.scrollTo(0,y)}}
 function stepPlayer(d){const i=nextIdx(d);if(i<0)return;const r=qRec(i);const ctx={...PL.ctx,offset:0,restart:false};openPlayer(r,{...ctx,queue:PL.queue})}
 function playLive(chId){const ch=CAT.chans.find(c=>c.id===chId);if(!ch||!ch.live.url)return;const p=parseLink(ch.live.url)||{};openPlayer({id:'live-'+ch.id,title:ch.live.title||ch.name+' live',description:'Live stream on the '+ch.name+' channel.',type:'live',promo:'',provider:p.provider||'',sourceUrl:p.sourceUrl||ch.live.url,embedUrl:p.embedUrl||'',playUrl:p.playUrl||'',providerId:p.providerId||'',stars:[],titles:[],tags:[],feats:[]},{live:true})}
 
+
+/* ===================== WATCH TIME · WRAPPED · INSIGHTS ===================== */
+const monthKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const prevMonth=mk=>{const[y,m]=mk.split('-').map(Number);return m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0')};
+const monthName=(mk,yr)=>{const[y,m]=mk.split('-').map(Number);return new Date(y,m-1,15).toLocaleDateString('en-US',{month:'long'})+(yr||y!==new Date().getFullYear()?' '+y:'')};
+const monthSpan=mk=>{const[y,m]=mk.split('-').map(Number);return[new Date(y,m-1,1).getTime(),new Date(y,m,1).getTime()]};
+/* viewing clock: every 10 seconds the player is open and playing, 10 seconds go to that title for this month.
+   YouTube and video files report play/pause; other embedded players count while open, capped near the runtime. */
+const WT={pend:{},plays:{},last:Date.now()};
+function wtTick(){if(!$('#player.open')||!PL.rec||PL.ctx.draft||PL.ctx.live||document.hidden)return;const st=$('#stage');if(!st||st.querySelector('.msg'))return;
+ let on=false,est=false;if(PL.vid)on=!PL.vid.paused&&!PL.vid.ended;else{const f=st.querySelector('iframe');if(!f)return;if(f._api)on=f._st===1;else{on=true;est=true}}
+ if(!on)return;const id=PL.rec.id,mk=monthKey(),W=S.me.wt=S.me.wt||{},M=W[mk]=W[mk]||{};if(est&&(M[id]||0)>=(PL.rec.runtime||180)*66)return;
+ M[id]=(M[id]||0)+10;WT.pend[id]=(WT.pend[id]||0)+10;saveMe();if(Date.now()-WT.last>180000)wtFlush()}
+setInterval(wtTick,10000);
+function wtPlay(id){WT.plays[id]=(WT.plays[id]||0)+1;setTimeout(wtFlush,20000)}
+async function wtFlush(){const p=WT.plays,t=WT.pend;if(!Object.keys(p).length&&!Object.keys(t).length)return;WT.last=Date.now();WT.plays={};WT.pend={};
+ if(S.host==='web'&&S.db&&S.db.bump){try{await S.db.bump(monthKey(),p,t)}catch(e){}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)wtFlush()});
+/* ---- one month of your viewing ---- */
+const FAMN={WWE:'WWF / WWE',WCW:'WCW',ECW:'ECW',TNA:'TNA',Other:'Other promotions'};
+function wrapData(mk){const W=(S.me.wt||{})[mk]||{},[from,to]=monthSpan(mk),plays=S.me.hist.filter(h=>h&&h.ts>=from&&h.ts<to),pc={};for(const h of plays)pc[h.id]=(pc[h.id]||0)+1;
+ const ids=uniq([...Object.keys(W),...Object.keys(pc)]).filter(id=>byId(id)),sec=id=>W[id]||0,tot=ids.reduce((a,id)=>a+sec(id),0),wt=id=>sec(id)||30;
+ const tally=f=>{const m=new Map();for(const id of ids){const r=byId(id);for(const k of [].concat(f(r)||[]))if(k)m.set(k,(m.get(k)||0)+wt(id))}const sum=[...m.values()].reduce((a,b)=>a+b,0)||1;return[...m].sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,pct:v/sum}))};
+ const recs=ids.map(byId),bySec=[...ids].sort((a,b)=>wt(b)-wt(a));
+ const share=f=>{let a=0,b=0;for(const id of ids){const w=wt(id);b+=w;if(f(byId(id)))a+=w}return b?a/b:0};
+ const skipped=ids.filter(id=>pc[id]&&sec(id)<300&&!isDone(id)).map(byId).slice(0,8);
+ const night=plays.length?plays.filter(h=>{const hr=new Date(h.ts).getHours();return hr>=23||hr<4}).length/plays.length:0;
+ return{mk,ids,tot,plays:plays.length,titles:ids.filter(id=>sec(id)>=300||isDone(id)).length,done:ids.filter(isDone).length,
+  co:tally(r=>famOf(r.promo)),era:tally(r=>vEra(r)),dec:tally(r=>r.year?Math.floor(r.year/10)*10+'s':''),show:tally(r=>r.type==='episode'&&r.show?(r.show==='raw-is-war'?'raw':r.show):''),
+  stars:tally(r=>(r.stars||[]).filter(id=>CAT.starById.get(id))).slice(0,5),top:byId(bySec[0]),ppv:recs.filter(r=>r.type==='ppv'||r.type==='ple').sort((a,b)=>wt(b.id)-wt(a.id))[0]||null,
+  skipped,night,eps:share(r=>r.type==='episode'),ppvs:share(r=>r.type==='ppv'||r.type==='ple'),
+  mnw:share(r=>r.type==='episode'&&/^(raw|raw-is-war|nitro)$/.test(r.show||'')&&(r.date||'')>='1995-09-04'&&(r.date||'')<='2001-03-26'),
+  tape:share(r=>vEra(r)==='vault'||famOf(r.promo)==='Other'||['house','territory'].includes(vaultCat(r))),
+  showsN:uniq(recs.map(r=>r.show).filter(Boolean)).length,sec}}
+/* ---- the persona the month earned ---- */
+const PERSONAS=[
+ ['attitude',d=>(d.era.find(e=>e.k==='attitude')||{}).pct/.4,'Attitude Era Junkie','Crash TV, catchphrases and a middle finger in the air. If it wasn’t 1998, was it even wrestling?'],
+ ['80s',d=>Math.max((d.era.find(e=>e.k==='golden')||{}).pct||0,(d.dec.find(e=>e.k==='1980s')||{}).pct||0)/.4,'80s Child','Hulkamania, Saturday mornings and the biggest pythons in the business. You never stopped saying your prayers.'],
+ ['mnw',d=>d.mnw/.4,'Monday Night Warrior','Flipping between TNT and USA every week at nine. You were there for every shot fired.'],
+ ['wcw',d=>(d.co.find(e=>e.k==='WCW')||{}).pct/.45,'nWo 4 Life','Too sweet. Where the Big Boys played, you had a front-row seat.'],
+ ['ecw',d=>(d.co.find(e=>e.k==='ECW')||{}).pct/.35,'Extreme Loyalist','E-C-Dub! You found the bingo hall before anyone else did.'],
+ ['tna',d=>(d.co.find(e=>e.k==='TNA')||{}).pct/.35,'Six Sides of Steel','Asylum days, the X Division and the six-sided ring. You believed early.'],
+ ['newgen',d=>(d.era.find(e=>e.k==='newgen')||{}).pct/.4,'New Generation Kid','Bret, Shawn, Diesel and the Kliq. Work rate over everything.'],
+ ['ruthless',d=>(d.era.find(e=>e.k==='ruthless')||{}).pct/.4,'Ruthless Aggressor','Brand split, Brock, Batista and Cena’s rise. You came for the aggression and stayed for the main events.'],
+ ['current',d=>(d.era.find(e=>e.k==='current')||{}).pct/.45,'Modern Day Mark','You live in the now: today’s champions, today’s storylines.'],
+ ['tape',d=>d.tape/.3,'Tape Trader','Third-generation dubs and handwritten labels. You dig deeper than anyone in the building.'],
+ ['ppv',d=>d.ppvs/.6,'Big Fight Feeler','Only the big ones. If there isn’t a pay-per-view graphic, you’re not interested.'],
+ ['tv',d=>d.eps/.75,'Weekly TV Grinder','Every Monday, every Thursday, every week. You never miss an episode.'],
+ ['surfer',d=>d.skipped.length>=6&&d.skipped.length>d.titles?1.2:0,'Channel Surfer','You sampled everything on the card. Nobody flips a remote faster.']];
+function persona(d){let best=null,bs=0;for(const p of PERSONAS){const v=+p[1](d)||0;if(v>=1&&v>bs){bs=v;best=p}}
+ const P=best?{id:best[0],name:best[2],line:best[3]}:{id:'smart',name:'Smart Mark',line:'A little bit of everything, and an opinion on all of it.'};
+ const badges=[];if(d.tot>=30*3600)badges.push(['Iron Man','30+ hours in one month']);else if(d.tot>=10*3600)badges.push(['Main Eventer','10+ hours watched']);
+ if(d.night>=.4&&d.plays>=4)badges.push(['Night Owl','Most of your viewing came after 11 p.m.']);if(d.done>=5)badges.push(['Completist',d.done+' titles watched to the end']);
+ if(d.showsN>=6)badges.push(['Channel Hopper',d.showsN+' different shows']);P.badges=badges.slice(0,3);return P}
+const fmtHours=s=>s<3600?Math.max(1,Math.round(s/60))+' minutes':(s/3600>=10?Math.round(s/3600):(s/3600).toFixed(1).replace(/\.0$/,''))+' hours';
+function wrapMonths(){const set=new Set([...Object.keys(S.me.wt||{}),...S.me.hist.map(h=>h&&h.ts?monthKey(h.ts):'')].filter(Boolean));set.add(monthKey());return[...set].sort().reverse().slice(0,12)}
+function defaultWrap(){const now=new Date(),pm=prevMonth(monthKey());return now.getDate()<=14&&wrapData(pm).ids.length?pm:monthKey()}
+function wrapText(d,P){const L_=[`My ${monthName(d.mk,1)} on The Wrestling Network`,`${fmtHours(d.tot)} watched across ${d.ids.length} title${d.ids.length===1?'':'s'}`];
+ if(d.co[0])L_.push('Top company: '+FAMN[d.co[0].k]+' ('+Math.round(d.co[0].pct*100)+'%)');if(d.era[0]&&ERA_PAGES[d.era[0].k])L_.push('Top era: '+ERA_PAGES[d.era[0].k].title);
+ if(d.show[0])L_.push('Top show: '+((CAT.showById.get(d.show[0].k)||{}).name||d.show[0].k));if(d.ppv)L_.push('Top pay-per-view: '+d.ppv.title);
+ if(d.stars.length)L_.push('Top superstars: '+d.stars.map(x=>(CAT.starById.get(x.k)||{}).name).filter(Boolean).join(', '));L_.push('Persona: '+P.name);return L_.join('\n')}
+VIEWS.wrapped=()=>{const months=wrapMonths(),mk=months.includes(S.wrapMk)?S.wrapMk:defaultWrap(),d=wrapData(mk),P=persona(d),cur=mk===monthKey(),M=monthName(mk);S.wrapMk=mk;
+ const chips=`<div class="wr-months" role="group" aria-label="Month">${months.map(m=>`<button class="chip${m===mk?' on':''}" data-act="wrmonth" data-m="${m}" aria-pressed="${m===mk}">${esc(monthName(m))}${m===monthKey()?' (so far)':''}</button>`).join('')}</div>`;
+ const head=`<section class="wr-card wr-c0"><small>${cur?'Your month so far':'Your month in review'}</small><h1>${esc(M)} Wrapped</h1><p>Every bell, every replay and every channel you flipped to on The Wrestling Network${cur?', so far this month':''}.</p>${chips}</section>`;
+ if(!d.ids.length)return`<div class="wr">${head}<section class="wr-card wr-c1"><h2>Nothing on the card yet</h2><p>Start watching and ${esc(M)} Wrapped builds itself: your hours, your top company, era, show and superstars, and the persona you earn.</p><a class="btn red" href="#home">Find something to watch</a></section></div>`;
+ const bars=list=>`<div class="wr-bars">${list.filter(x=>x.pct>=.01).slice(0,4).map(x=>`<div class="wr-bar"><span>${esc(x.label)}</span><i style="--w:${Math.max(4,Math.round(x.pct*100))}%"></i><b>${Math.round(x.pct*100)}%</b></div>`).join('')}</div>`;
+ const cards=[];const ann=artImg('announcer.photo'),gene=((S.cfg.net||{}).announcer||'Mean Gene').trim();
+ cards.push(`<section class="wr-card wr-c1"><small>Time at ringside</small><h2 class="wr-big">${esc(fmtHours(d.tot))}</h2><p>across <b>${d.ids.length}</b> title${d.ids.length===1?'':'s'}${d.done?`, <b>${d.done}</b> watched to the end`:''}. ${d.tot>=7200?`That’s about <b>${Math.round(d.tot/7200)}</b> two-hour Nitros back to back.`:''}</p></section>`);
+ if(d.co[0])cards.push(`<section class="wr-card wr-c2"><small>Your company</small><h2 class="wr-big">${esc(FAMN[d.co[0].k]||d.co[0].k)}</h2><p>${Math.round(d.co[0].pct*100)}% of your viewing.</p>${bars(d.co.map(x=>({label:FAMN[x.k]||x.k,pct:x.pct})))}</section>`);
+ if(d.era[0]&&ERA_PAGES[d.era[0].k]){const E=ERA_PAGES[d.era[0].k];cards.push(`<section class="wr-card wr-c3"><small>Your era</small><h2 class="wr-big">${esc(E.title)}</h2><p>${esc(E.years||'')}${d.dec[0]?` · your decade: the <b>${esc(d.dec[0].k)}</b>`:''}</p>${bars(d.era.filter(x=>ERA_PAGES[x.k]).map(x=>({label:ERA_PAGES[x.k].title,pct:x.pct})))}</section>`)}
+ if(d.show[0]){const sh=CAT.showById.get(d.show[0].k)||{name:d.show[0].k},lg=showLogo(d.show[0].k,{show:d.show[0].k,promo:sh.promo}),n=d.ids.filter(id=>{const r=byId(id);return r.type==='episode'&&(r.show===d.show[0].k||(d.show[0].k==='raw'&&r.show==='raw-is-war'))}).length;
+  cards.push(`<section class="wr-card wr-c4"><small>Your show</small>${lg?`<img class="wr-logo" src="${esc(lg)}" alt="">`:''}<h2 class="wr-big">${esc(sh.name)}</h2><p><b>${n}</b> episode${n===1?'':'s'} this month.</p></section>`)}
+ if(d.ppv)cards.push(`<section class="wr-card wr-c5"><small>Your pay-per-view</small><h2>${esc(d.ppv.title)}</h2><p>${esc(fmtHours(d.sec(d.ppv.id)||0))} with this one.</p><div class="wr-tiles">${tile(d.ppv)}</div></section>`);
+ if(d.stars.length)cards.push(`<section class="wr-card wr-c6"><small>Your superstars</small><h2>${esc((CAT.starById.get(d.stars[0].k)||{}).name||'')}</h2><p>led the way on your screen this month.</p><div class="wr-tiles">${d.stars.map(x=>starTile(CAT.starById.get(x.k))).join('')}</div></section>`);
+ if(d.top)cards.push(`<section class="wr-card wr-c7"><small>Most watched</small><h2>${esc(d.top.title)}</h2><p>${esc(fmtHours(d.sec(d.top.id)||0))}.</p><div class="wr-tiles">${tile(d.top)}</div></section>`);
+ if(d.skipped.length)cards.push(`<section class="wr-card wr-c8"><small>Things you skipped</small><h2>Gave it a look, then changed the channel</h2><p>Want to give ${d.skipped.length===1?'it':'them'} another shot?</p><div class="wr-tiles">${d.skipped.map(r=>tile(r)).join('')}</div></section>`);
+ cards.push(`<section class="wr-card wr-persona"><small>Your ${esc(M)} persona</small><div class="wr-pgrid">${ann?`<img class="wr-ann" src="${esc(ann)}" alt="">`:''}<div><h2 class="wr-big">${esc(P.name)}</h2><p class="wr-quote">“${esc(P.line)}”<br><span>${esc(gene)}</span></p>${P.badges.length?`<div class="wr-badges">${P.badges.map(([b,t])=>`<span class="wr-badge"><b>${esc(b)}</b>${esc(t)}</span>`).join('')}</div>`:''}</div></div>
+  <div class="acts" style="margin-top:18px"><button class="btn red" data-act="wrcopy">Copy my Wrapped</button><a class="btn line" href="#my">Back to My Network</a></div><textarea id="wrtext" class="inp" readonly style="display:none;margin-top:10px;min-height:150px">${esc(wrapText(d,P))}</textarea></section>`);
+ return`<div class="wr">${head}${cards.join('')}</div>`};
+/* ---- Mean Gene announces last month's Wrapped during the first week of a month ---- */
+function wrapPrompt(){if(S.base==='admin'||new Date().getDate()>7)return false;const mk=prevMonth(monthKey()),key='wr-seen-'+mk;if(Local.get(key,''))return false;const d=wrapData(mk);if(d.tot<1800&&d.plays<3)return false;
+ if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open')||$('#wb.open'))return false;Local.set(key,'1');
+ const line=`${monthName(mk)} is in the books! I’ve got your ${monthName(mk)} Wrapped right here: your hours, your top company, era and superstars, and the persona you earned. Want to see it?`;
+ let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+ el.setAttribute('aria-label',monthName(mk)+' Wrapped');el.classList.remove('tourmode','spot','signprompt');tourRing('');S.wrapMk=mk;
+ el.innerHTML=`<div class="wb-box vn ${wbSide()}">${wbStage()}<div class="wb-talk"><button class="wb-x" data-act="wbclose" aria-label="Close">×</button>${wbName()}<p class="wb-line" data-full="${esc(line)}" data-act="wbtap">${esc(line)}</p>
+  <div class="wb-foot"><span class="vn-links"><button class="vn-link" data-act="wbclose">Later</button></span><span class="tour-nav"><button class="btn red" data-act="wrgo">Show my Wrapped</button></span></div></div></div>`;
+ requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});return true}
+/* ---- admin: what the whole platform is watching (website only) ---- */
+function admInsights(){if(S.host!=='web')return`<div class="band"><h3 style="margin-top:0">Insights</h3><p class="muted">Platform-wide viewing numbers are collected on the network’s own website, where every visitor’s plays and watch time are counted anonymously. Open Admin → Insights there. Your own viewing is in <a href="#wrapped">your Wrapped</a>.</p></div>`;
+ const I=S.adm.ins=S.adm.ins||{range:'month',data:null,busy:false,err:''};if(!I.data&&!I.busy&&!I.err)setTimeout(loadInsights,0);
+ const rng=[['month','This month'],['last','Last month'],['year','Last 12 months']];
+ const top=`<div class="band"><div class="acts" style="margin:0;align-items:center">${rng.map(([k,l])=>`<button class="chip${I.range===k?' on':''}" data-act="insrange" data-r="${k}">${l}</button>`).join('')}<button class="btn line sm" data-act="insload" style="margin-left:auto">Refresh</button></div><p class="small muted" style="margin:10px 0 0">Plays and watch time from every visitor, signed in or not, counted anonymously. Watch time is exact for YouTube and video files and estimated for other players.</p></div>`;
+ if(I.err)return top+`<div class="band"><p><b>Insights couldn’t be loaded.</b> ${esc(I.err)}</p></div>`;if(!I.data)return top+'<div class="band"><p class="muted">Loading the numbers…</p></div>';
+ const D=I.data,ids=uniq([...Object.keys(D.p),...Object.keys(D.s)]).filter(id=>byId(id)),secs=id=>D.s[id]||0,pl=id=>D.p[id]||0,tp=ids.reduce((a,id)=>a+pl(id),0),ts=ids.reduce((a,id)=>a+secs(id),0);
+ if(!ids.length)return top+'<div class="band"><p class="muted">No viewing recorded for this period yet.</p></div>';
+ const st=(n,l)=>`<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`,agg=f=>{const m=new Map();for(const id of ids){const k=f(byId(id));if(k)m.set(k,(m.get(k)||0)+secs(id)+pl(id)*60)}const t=[...m.values()].reduce((a,b)=>a+b,0)||1;return[...m].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({k,pct:v/t}))};
+ const barH=(title,list,lab)=>`<div class="ins-col"><h4>${title}</h4>${list.map(x=>`<div class="wr-bar"><span>${esc(lab(x.k))}</span><i style="--w:${Math.max(3,Math.round(x.pct*100))}%"></i><b>${Math.round(x.pct*100)}%</b></div>`).join('')}</div>`;
+ const rows=[...ids].sort((a,b)=>secs(b)-secs(a)||pl(b)-pl(a)).slice(0,30),banner=new Set(CAT.home.hero||[]);
+ const tbl=list=>`<table class="tbl ins-tbl"><thead><tr><th>Title</th><th class="num">Plays</th><th class="num">Hours</th><th class="num">Avg per play</th><th></th></tr></thead><tbody>${list.map(id=>{const r=byId(id),avg=pl(id)?secs(id)/pl(id):0;return`<tr><td><button class="linkbtn" data-act="open" data-id="${esc(id)}">${esc(r.title)}</button><span class="small muted"> · ${esc([r.promo,r.year].filter(Boolean).join(' · '))}</span></td><td class="num">${pl(id)}</td><td class="num">${(secs(id)/3600).toFixed(1)}</td><td class="num">${avg?Math.round(avg/60)+' min':'–'}</td><td>${banner.has(id)?'<span class="small muted">In banner</span>':`<button class="btn line sm" data-act="insbanner" data-id="${esc(id)}">Add to home banner</button>`}</td></tr>`}).join('')}</tbody></table>`;
+ const bail=ids.filter(id=>pl(id)>=3&&secs(id)/pl(id)<300).sort((a,b)=>pl(b)-pl(a)).slice(0,10);
+ return top+`<div class="band"><div class="stats">${st(tp.toLocaleString(),'plays')}${st((ts/3600).toFixed(1),'hours watched')}${st(ids.length,'different titles')}</div></div>
+ <div class="band ins-grid">${barH('Companies',agg(r=>famOf(r.promo)),k=>FAMN[k]||k)}${barH('Eras',agg(r=>ERA_PAGES[vEra(r)]?vEra(r):''),k=>ERA_PAGES[k].title)}${barH('Shows',agg(r=>r.type==='episode'&&r.show?(r.show==='raw-is-war'?'raw':r.show):''),k=>(CAT.showById.get(k)||{}).name||k)}</div>
+ <div class="band"><h3 style="margin-top:0">Most watched</h3><p class="small muted" style="margin:0 0 8px">Ranked by watch time. Add winners to the home banner to put them up front.</p>${tbl(rows)}</div>
+ ${bail.length?`<div class="band"><h3 style="margin-top:0">Often abandoned</h3><p class="small muted" style="margin:0 0 8px">Started at least three times but watched for under five minutes on average. Worth checking the video or the artwork.</p>${tbl(bail)}</div>`:''}`}
+async function loadInsights(){const I=S.adm.ins;if(!I||I.busy)return;I.busy=true;I.err='';const now=monthKey(),mks=I.range==='month'?[now]:I.range==='last'?[prevMonth(now)]:(()=>{const a=[now];while(a.length<12)a.push(prevMonth(a[a.length-1]));return a})();
+ const agg={p:{},s:{}};try{for(const mk of mks){const d=await S.db.stats(mk);if(d){for(const[k,v]of Object.entries(d.p||{}))agg.p[k]=(agg.p[k]||0)+(+v||0);for(const[k,v]of Object.entries(d.s||{}))agg.s[k]=(agg.s[k]||0)+(+v||0)}}I.data=agg}
+ catch(e){I.err=e&&e.code==='invalid_argument'?'Firebase refused: the database rules need the new “stats” section. Paste the latest rules from firestore.rules in your GitHub repository into Firebase → Firestore Database → Rules, then Publish.':'('+((e&&e.code)||'error')+')'}
+ I.busy=false;if(S.adm.tab==='insights')renderAdm()}
 /* ===================== ADMIN ===================== */
-const ADM_TABS=[['overview','Overview'],['content','Content'],['collections','Collections'],['home','Home layout'],['channels','Live channels'],['art','Artwork & logos'],['timeline','Timeline'],['stars','Superstars'],['import','Media Import Center'],['history','Import history']];
+const ADM_TABS=[['overview','Overview'],['insights','Insights'],['content','Content'],['collections','Collections'],['home','Home layout'],['channels','Live channels'],['art','Artwork & logos'],['timeline','Timeline'],['stars','Superstars'],['import','Media Import Center'],['history','Import history']];
 const opt=(v,l,cur)=>`<option value="${esc(v)}" ${String(cur??'')===String(v)?'selected':''}>${esc(l)}</option>`;
 const fld=(name,label,val,o={})=>`<div class="f ${o.w||''}"><label for="f-${name}">${esc(label)}</label>${o.area?`<textarea id="f-${name}" name="${name}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} style="${o.h?'min-height:'+o.h+'px':''}">${esc(val)}</textarea>`:`<input id="f-${name}" name="${name}" value="${esc(val??'')}" ${o.type?`type="${o.type}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.req?'required':''} ${o.on?`data-on="${o.on}"`:''} ${o.im?`inputmode="${o.im}"`:''} autocomplete="off">`}${o.help?`<span class="small muted">${o.help}</span>`:''}</div>`;
 const sel=(name,label,opts,cur,o={})=>`<div class="f ${o.w||''}"><label for="f-${name}">${esc(label)}</label><select id="f-${name}" name="${name}" ${o.on?`data-on="${o.on}"`:''}>${opts.map(([v,l])=>opt(v,l,cur)).join('')}</select></div>`;
@@ -3279,6 +3409,7 @@ function admBody(){S.adm.lock=false;const t=S.adm.tab;
  if(t==='home'){S.adm.lock=true;if(!S.adm.home)S.adm.home=clone(CAT.home);S.adm.draft=S.adm.home;return homeEdHTML()}
  if(t==='channels'){S.adm.lock=true;return chanEdHTML()}
  if(t==='art')return artAdmHTML();
+ if(t==='insights')return admInsights();
  if(t==='timeline')return S.adm.tle?(S.adm.lock=true,S.adm.draft=S.adm.tle,tlEdHTML(S.adm.tle)):admTl();
  if(t==='stars')return S.adm.se?(S.adm.lock=true,S.adm.draft=S.adm.se,starEdHTML(S.adm.se)):admStars();
  if(t==='import'){S.adm.lock=true;return S.adm.yt?ytHTML():impHTML()}
@@ -3960,6 +4091,11 @@ const ACT={
  bkrestore:()=>{const B=S.adm.bk||{};bkRestore(B.text||'')},
  gowk:el=>{const d=el.dataset.d;if(d)gotoDate('mnw',d)},
  tvon:()=>{tvApply(true,true);rerender();toast('TV layout is on for this screen. Use the arrow keys or your remote to move around.')},tvoff:()=>{tvApply(false,true);rerender()},tvtoggle:()=>{tvApply(!TVM.on,true);rerender()},
+ wrmonth:el=>{S.wrapMk=el.dataset.m;renderView(false);window.scrollTo(0,0)},wrgo:()=>{wbClose();location.hash='wrapped';if(S.base==='wrapped')renderView(false)},
+ wrlast:()=>{S.wrapMk=prevMonth(monthKey())},wrnow:()=>{S.wrapMk=monthKey()},
+ wrcopy:()=>{const t=$('#wrtext');if(!t)return;const v=t.value;let pr=null;try{pr=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):null}catch(e){}const show=ok=>{if(!ok){t.style.display='block';t.focus();t.select()}toast(ok?'Copied. Paste it anywhere.':'Select the text below and copy it.')};if(pr)pr.then(()=>show(true),()=>show(false));else show(false)},
+ insrange:el=>{const I=S.adm.ins=S.adm.ins||{};I.range=el.dataset.r;I.data=null;I.err='';renderAdm()},insload:()=>{const I=S.adm.ins=S.adm.ins||{};I.data=null;I.err='';renderAdm()},
+ insbanner:async el=>{if(!S.canEdit)return;const id=el.dataset.id,h=S.cfg.home&&Array.isArray(S.cfg.home.hero)?clone(S.cfg.home):{hero:[...CAT.home.hero],rows:CAT.home.rows.map(x=>({...x})),mode:CAT.home.mode};if(h.hero.includes(id)){toast('Already in the home banner list.');return}h.hero.unshift(id);try{await putCfg('home',h);S.adm.home=null;toast(h.mode==='curated'?'Added to the home banner.':'Added to the home banner list. Set the banner to your own list in Home layout to show it.');renderAdm()}catch(e){}},
  iabm:()=>{const show=()=>{const t=$('#iabmcode');if(t){t.style.display='block';t.focus();t.select()}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(IA_BM).then(()=>toast('Collector copied. Make a new bookmark and paste it in as the address.'),()=>{show();toast('Copy the collector from the box below.')});else show()},
  iamark:()=>toast('Drag this button to your bookmarks bar, then click the bookmark on archive.org.'),
  rbbm:()=>{const show=()=>{const t=$('#rbbmcode');if(t){t.style.display='block';t.focus();t.select()}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(RB_BM).then(()=>toast('Collector copied. Make a new bookmark and paste it in as the address.'),()=>{show();toast('Copy the collector from the box below.')});else show()},
@@ -4163,7 +4299,9 @@ function fbDb(fb,fs){const NP={content:16,collections:2,timeline:2,superstars:2,
  async function restoreKind(k,recs){const n=NP[k],packs=Array.from({length:n},()=>({}));for(const r of recs){if(r&&r.id){const c={...r};delete c._edited;packs[hash(r.id)%n][r.id]=JSON.stringify(c)}}
   for(let i=0;i<n;i++){if(JSON.stringify(packs[i]).length>1000000){const e=new Error('too large');e.code='too_large';e.kind=k;throw e}}
   for(let i=0;i<n;i++)await wrap(fs.doc('packs/'+k+'-'+i).set({r:packs[i]}))}
- return{doc,collection,restoreKind,web:true}}
+ async function bump(mk,plays,secs){const inc=fb.firestore.FieldValue.increment,o={},P=Object.entries(plays||{}),T=Object.entries(secs||{});if(P.length){o.p={};for(const[k,v]of P)o.p[k]=inc(v)}if(T.length){o.s={};for(const[k,v]of T)o.s[k]=inc(v)}if(!P.length&&!T.length)return;await wrap(fs.doc('stats/m-'+mk).set(o,{merge:true}))}
+ async function stats(mk){const sn=await wrap(fs.doc('stats/m-'+mk).get());return sn.exists?(sn.data()||null):null}
+ return{doc,collection,restoreKind,bump,stats,web:true}}
 async function fbConnect(){S.host='web';let fb;
  try{fb=await loadFirebase()}catch(e){localMode(false);strip('The shared catalog couldn’t load, so the built-in library is showing. Check your connection and reload.');return}
  try{if(!fb.apps.length)fb.initializeApp(FB_CFG)}catch(e){}
@@ -4231,6 +4369,7 @@ async function bkRestore(txt){const B=S.adm.bk=S.adm.bk||{};let d;try{d=JSON.par
 /* ===================== STARTUP & SHARED DATA ===================== */
 function mergeMe(m){if(!m||typeof m!=='object')return;const M=S.me,u=(a,b)=>uniq([...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])].filter(x=>typeof x==='string'));
  M.watch=u(M.watch,m.watch);M.stars=u(M.stars,m.stars);M.cols=u(M.cols,m.cols);
+ if(m.wt&&typeof m.wt==='object'){const W=M.wt=M.wt||{};for(const[mk,o]of Object.entries(m.wt)){if(!o||typeof o!=='object')continue;const T=W[mk]=W[mk]||{};for(const[id,v]of Object.entries(o))if(typeof v==='number'&&v>(T[id]||0))T[id]=v}}
  const pr=m.prog&&typeof m.prog==='object'?{...m.prog}:{};for(const[k,v]of Object.entries(M.prog)){if(!pr[k]||(v.ts||0)>(pr[k].ts||0))pr[k]=v}M.prog=pr;
  const seen=new Set();M.hist=[...(Array.isArray(m.hist)?m.hist:[]),...M.hist].filter(x=>x&&typeof x.id==='string').sort((a,b)=>(b.ts||0)-(a.ts||0)).filter(x=>{const k=x.id+'|'+x.ts;if(seen.has(k))return false;seen.add(k);return true}).slice(0,250);
  if(m.prefs&&typeof m.prefs==='object')M.prefs={...M.prefs,...m.prefs};if(m.profile&&typeof m.profile==='object'&&(m.profile.at||0)>((M.profile||{}).at||0))M.profile=m.profile;if(!M.yr&&m.yr&&typeof m.yr==='object')M.yr=m.yr}
