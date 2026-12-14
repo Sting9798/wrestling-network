@@ -952,15 +952,111 @@ details.rbsec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align
 .hsign svg{width:16px;height:16px}.hsign:hover,.hsign:focus-visible{filter:brightness(1.12);outline:2px solid #fff;outline-offset:2px}.hsign[hidden]{display:none}
 @media(max-width:420px){.hsign span{display:none}.hsign{padding:8px}}
 .tvask{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;display:flex;gap:10px;align-items:center;background:#15151a;border:1px solid #33333d;border-radius:16px;padding:12px 14px 12px 18px;box-shadow:0 18px 50px rgba(0,0,0,.6);font-weight:700}
-html.tv body{zoom:var(--tvz,1)}
-html.tv .tabbar,html.tv [data-act=scroll]{display:none!important}
-html.tv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.tv :focus{outline:none}
-html.tv :focus-visible{outline:4px solid #fff!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(227,20,27,.6)!important;border-radius:10px;position:relative;z-index:6}
-html.tv .tile:focus-visible,html.tv .ep:focus-visible,html.tv .wb-pick:focus-visible{transform:scale(1.05);transition:transform .12s ease}
-html.tv .geno-btn{bottom:28px;right:28px}
-html.tv .tvask{display:none}
-@media (prefers-reduced-motion:reduce){html.tv .tile:focus-visible,html.tv .ep:focus-visible{transform:none}}
+html.tvl body{zoom:var(--tvz,1)}
+html.tvl .tabbar,html.tvl [data-act=scroll]{display:none!important}
+html.tvl *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tvl :focus{outline:none}
+html.tvl :focus-visible{outline:4px solid #fff!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(227,20,27,.6)!important;border-radius:10px;position:relative;z-index:6}
+html.tvl .tile:focus-visible,html.tvl .ep:focus-visible,html.tvl .wb-pick:focus-visible{transform:scale(1.05);transition:transform .12s ease}
+html.tvl .geno-btn{bottom:28px;right:28px}
+html.tvl .tvask{display:none}
+/* ===================== TV APP (Fire TV, Google TV, Android TV) ===================== */
+#tvapp{display:none}
+html.tvapp #tvapp{display:block}
+html.tvapp body{zoom:1!important;padding:0!important;background:#07070a}
+html.tvapp .bar,html.tvapp #app,html.tvapp footer,html.tvapp .tabbar,html.tvapp #genoBtn,html.tvapp #erapanel,html.tvapp #erabg,html.tvapp #sheet,html.tvapp #tvAsk,html.tvapp #geno,html.tvapp #wb{display:none!important}
+.tva{--rw:calc(var(--u)*124);--rwo:calc(var(--u)*420);--pl:calc(var(--u)*176);position:relative;min-height:100vh;color:#fff;font-family:var(--uf);-webkit-user-select:none;user-select:none}
+.tva *{box-sizing:border-box}
+.tva-rail{position:fixed;left:0;top:0;bottom:0;width:var(--rw);z-index:30;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*8);padding:calc(var(--u)*30) calc(var(--u)*24);background:linear-gradient(90deg,#000000f0 0,#000000b0 62%,#0000);transition:width .18s ease;overflow:hidden}
+.tva.railon .tva-rail,html.tvptr .tva-rail:hover{width:var(--rwo);background:linear-gradient(90deg,#000 0,#000000f5 78%,#000000c0)}
+.tva-brand{position:absolute;top:calc(var(--u)*34);left:calc(var(--u)*30);height:calc(var(--u)*54);width:calc(var(--u)*330);display:flex;align-items:center}
+.tva-brand img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.tva-brand b{font:800 calc(var(--u)*34)/1 var(--tf);letter-spacing:.02em;color:var(--acc)}
+.tva-ni{display:flex;align-items:center;gap:calc(var(--u)*26);height:calc(var(--u)*70);flex:none;padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*14);color:#ffffffa8;white-space:nowrap;cursor:pointer}
+.tva-ni svg{flex:none;width:calc(var(--u)*46);height:calc(var(--u)*46)}
+.tva-ni span{font:600 calc(var(--u)*31)/1 var(--uf);opacity:0;transition:opacity .12s}
+.tva.railon .tva-ni span,html.tvptr .tva-rail:hover .tva-ni span{opacity:1}
+.tva-ni.on{color:#fff}.tva-ni.on svg{color:var(--acc)}
+.tva-ni.f,html.tvptr .tva-ni:hover{background:#fff;color:#000}
+.tva-ni.f svg,html.tvptr .tva-ni:hover svg{color:#000}
+.tva-main{padding-left:var(--pl);min-height:100vh}
+.tva-hero{position:sticky;top:0;z-index:5;height:calc(var(--u)*490);margin-left:calc(var(--pl)*-1);padding-left:var(--pl);overflow:hidden;background:#07070a;contain:paint}
+.tva.hero-detail .tva-hero{height:calc(var(--u)*560)}
+.tva-bd{position:absolute;top:0;right:0;width:74%;height:100%;background-size:cover;background-position:center 30%;background-color:#111;background-repeat:no-repeat}
+.tva-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#07070a 24%,#07070ad0 38%,#07070a00 68%),linear-gradient(0deg,#07070a 0,#07070a00 36%);pointer-events:none;z-index:1}
+.tva-info{position:relative;z-index:2;width:calc(var(--u)*900);padding-top:calc(var(--u)*86)}
+.tva.hero-detail .tva-info{padding-top:calc(var(--u)*100);width:calc(var(--u)*1000)}
+.tva-hlogo{display:block;height:calc(var(--u)*66);max-width:calc(var(--u)*320);object-fit:contain;object-position:left center;margin-bottom:calc(var(--u)*14)}
+.tva-info small{display:block;font:600 calc(var(--u)*23)/1.2 var(--uf);letter-spacing:.09em;text-transform:uppercase;color:#ffffffb0;margin-bottom:calc(var(--u)*10)}
+.tva-info h1{font:800 calc(var(--u)*60)/1.05 var(--tf);letter-spacing:-.01em;margin:0 0 calc(var(--u)*12);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tva-meta{font:500 calc(var(--u)*26)/1.3 var(--uf);color:#ffffffc8;margin:0 0 calc(var(--u)*12)}
+.tva-desc{font:400 calc(var(--u)*27)/1.42 var(--uf);color:#ffffffd6;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tva.hero-detail .tva-desc{-webkit-line-clamp:4}
+.tva-prog{height:calc(var(--u)*8);width:calc(var(--u)*420);background:#ffffff30;border-radius:9px;margin-top:calc(var(--u)*20);overflow:hidden}.tva-prog i{display:block;height:100%;background:var(--acc)}
+.tva-photo{position:absolute;right:calc(var(--u)*140);bottom:0;height:94%;width:auto;max-width:40%;z-index:2;object-fit:contain;object-position:bottom}
+.tva-head{padding:calc(var(--u)*72) 0 calc(var(--u)*22)}
+.tva-head h1{font:800 calc(var(--u)*62)/1 var(--tf);margin:0}
+.tva-head p{font:500 calc(var(--u)*30)/1.3 var(--uf);color:#ffffffbb;margin:calc(var(--u)*14) 0 0}
+.tva-rows{position:relative;z-index:1;padding-bottom:calc(var(--u)*420)}
+.tva-row{padding-top:calc(var(--u)*10)}
+.tva-row h3{font:700 calc(var(--u)*29)/1.2 var(--uf);margin:0;padding-left:calc(var(--u)*6);color:#ffffffe6}
+.tva-trk{position:relative}
+.tva-track{position:relative;display:flex;gap:calc(var(--u)*26);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding:calc(var(--u)*20) calc(var(--u)*90) calc(var(--u)*26) calc(var(--u)*10)}
+.tva-track::-webkit-scrollbar{display:none}
+.tva-it{flex:none;position:relative;width:calc(var(--u)*384);height:calc(var(--u)*216);border-radius:calc(var(--u)*12);background:#16161c;overflow:hidden;cursor:pointer;transition:transform .15s ease;color:#fff}
+.tva-img{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.tva-cap{position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*46) calc(var(--u)*16) calc(var(--u)*14);background:linear-gradient(#0000,#000000e0 58%)}
+.tva-cap b{display:block;font:700 calc(var(--u)*24)/1.18 var(--uf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tva-cap small{display:block;font:500 calc(var(--u)*19)/1.2 var(--uf);color:#ffffffb8;margin-top:calc(var(--u)*4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tva-lg{position:absolute;top:calc(var(--u)*12);left:calc(var(--u)*12);height:calc(var(--u)*40);max-width:45%;object-fit:contain;object-position:left top}
+.tva-lg.big{top:42%;left:50%;transform:translate(-50%,-50%);height:calc(var(--u)*92);max-width:70%;object-position:center}
+.tva-bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*7);background:#ffffff38}.tva-bar i{display:block;height:100%;background:var(--acc)}
+.tva-done{position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*12);font:700 calc(var(--u)*16)/1 var(--uf);background:#000000c0;padding:calc(var(--u)*7) calc(var(--u)*11);border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+.tva-pl{position:absolute;top:calc(var(--u)*12);right:calc(var(--u)*12);width:calc(var(--u)*50);height:calc(var(--u)*50);border-radius:50%;background:#000000b0;display:grid;place-items:center}
+.tva-pl svg{width:44%;height:44%;margin-left:8%}
+.tva-mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:20%;font:800 calc(var(--u)*72)/1 var(--tf);color:#ffffff60}
+.tva-it.k-star{width:calc(var(--u)*226);height:calc(var(--u)*300)}
+.tva-it.k-card,.tva-it.k-chan{width:calc(var(--u)*460);height:calc(var(--u)*259)}
+.tva-it.k-btn{width:auto;height:calc(var(--u)*82);padding:0 calc(var(--u)*46);display:flex;align-items:center;gap:calc(var(--u)*16);background:#ffffff22;border-radius:calc(var(--u)*41);font:700 calc(var(--u)*30)/1 var(--uf);white-space:nowrap}
+.tva-it.k-btn svg{width:calc(var(--u)*28);height:calc(var(--u)*28)}
+.tva-row.k-btn .tva-track{padding-top:calc(var(--u)*24);padding-bottom:calc(var(--u)*24);gap:calc(var(--u)*22)}
+.tva-it.k-key{width:auto;min-width:calc(var(--u)*88);height:calc(var(--u)*78);padding:0 calc(var(--u)*22);display:grid;place-items:center;background:#ffffff1a;font:700 calc(var(--u)*34)/1 var(--uf);border-radius:calc(var(--u)*12)}
+.tva-row.k-key{padding-top:0}.tva-row.k-key .tva-track{gap:calc(var(--u)*12);padding-top:calc(var(--u)*7);padding-bottom:calc(var(--u)*7)}
+.tva-it.f{transform:scale(1.07);box-shadow:0 0 0 calc(var(--u)*6) #fff,0 calc(var(--u)*16) calc(var(--u)*36) #000000c0;z-index:2}
+.tva-it.k-btn.f,.tva-it.k-key.f{background:#fff;color:#000;transform:scale(1.05);box-shadow:none}
+.tva-it.k-star.f,.tva-it.k-key.f{transform:scale(1.06)}
+.tva-pad{display:none;position:absolute;top:0;bottom:0;z-index:3;width:calc(var(--u)*96);border:0;padding:0;color:#fff;cursor:pointer;place-items:center;background:linear-gradient(90deg,#07070af2,#07070a00)}
+.tva-pad.l{left:0}.tva-pad.r{right:0;background:linear-gradient(270deg,#07070af2,#07070a00)}
+.tva-pad svg{width:calc(var(--u)*54);height:calc(var(--u)*54)}
+html.tvptr .tva-row.can-l:hover .tva-pad.l,html.tvptr .tva-row.can-r:hover .tva-pad.r{display:grid}
+.tva-empty{font:500 calc(var(--u)*32)/1.4 var(--uf);color:#ffffffaa;padding:calc(var(--u)*40) 0}
+.tva-hello{display:none;position:fixed;inset:0;z-index:60;background:#000000d0;align-items:flex-end;justify-content:center;padding:0 calc(var(--u)*120) calc(var(--u)*60)}
+.tva-hello.open{display:flex}
+.tva-hbox{display:flex;align-items:flex-end;gap:calc(var(--u)*24);width:100%;max-width:calc(var(--u)*1560)}
+.tva-hbox>img{flex:none;width:calc(var(--u)*360);height:calc(var(--u)*500);object-fit:contain;object-position:bottom center}
+.tva-htx{flex:1;background:#1a1a21f5;border:1px solid #ffffff2e;border-radius:calc(var(--u)*30);padding:calc(var(--u)*40) calc(var(--u)*50) calc(var(--u)*44);margin-bottom:calc(var(--u)*24)}
+.tva-htx small{font:700 calc(var(--u)*24)/1 var(--uf);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.tva-htx h2{font:800 calc(var(--u)*46)/1.1 var(--tf);margin:calc(var(--u)*12) 0 calc(var(--u)*18)}
+.tva-htx p{font:400 calc(var(--u)*29)/1.45 var(--uf);margin:0 0 calc(var(--u)*12);color:#ffffffe0}
+.tva-hbtns{display:flex;gap:calc(var(--u)*18);margin-top:calc(var(--u)*24)}
+.tva-hbtn{display:inline-flex;align-items:center;height:calc(var(--u)*76);padding:0 calc(var(--u)*46);border-radius:calc(var(--u)*38);background:#ffffff26;color:#fff;font:700 calc(var(--u)*30)/1 var(--uf);cursor:pointer}
+.tva-hbtn.f,html.tvptr .tva-hbtn:hover{background:#fff;color:#000}
+/* the player on a TV: the video fills the screen; the top bar and the three boxes float over it */
+html.tvapp .player .p-info{display:none}
+html.tvapp .player .p-top,html.tvapp .player .p-next,html.tvapp #upnext{zoom:var(--pz,1)}
+html.tvapp:not(.tvptr) .player{overflow:hidden}
+html.tvapp:not(.tvptr) .player .stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0}
+html.tvapp:not(.tvptr) .player .p-top{position:absolute;top:0;left:0;right:0;z-index:4;background:linear-gradient(#000000e8,#0000);border:0;padding-bottom:28px;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+html.tvapp:not(.tvptr) .player .p-next{position:absolute;left:0;right:0;bottom:0;z-index:4;width:auto;max-width:none;margin:0;padding:56px 36px 26px;background:linear-gradient(#0000,#000000e8 42%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+html.tvapp:not(.tvptr) .player.tvov .p-top,html.tvapp:not(.tvptr) .player.tvov .p-next{opacity:1;visibility:visible;transition:opacity .25s}
+html.tvapp.tvptr .player .stage{width:min(100%,calc(58vh * 16 / 9))}
+html.tvapp.tvptr .player .p-next{margin-top:6px;padding-bottom:12px}
+html.tvapp:not(.tvptr) .player:has(#upnext) .p-next{opacity:0;visibility:hidden}
+.tv-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;font:800 calc(var(--u)*60)/1 var(--uf);background:#000000b0;padding:calc(var(--u)*26) calc(var(--u)*44);border-radius:calc(var(--u)*22);opacity:0;pointer-events:none}
+.tv-flash.show{animation:tvfl 1s ease forwards}
+@keyframes tvfl{0%,55%{opacity:1}100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){html.tvl .tile:focus-visible,html.tvl .ep:focus-visible{transform:none}}
 
 .mp-bar,.vl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mp-bar .inp:first-child{flex:1 1 260px}.mp-bar select.inp{flex:0 1 190px}
 .mp-head,.ol-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0 6px}.ol-bar{justify-content:flex-start}
@@ -1045,6 +1141,7 @@ html.tv .tvask{display:none}
 <button type="button" class="geno-btn" id="genoBtn" data-act="genoopen" aria-label="Ask Geno AI" hidden><span class="gn-badge" aria-hidden="true">AI</span></button>
 <div class="geno" id="geno" aria-hidden="true"></div>
 <div class="sheet" id="sheet" aria-modal="true" role="dialog"><div class="sheet-in" id="sheetIn"></div></div>
+<div id="tvapp"></div>
 <div class="player" id="player" aria-modal="true" role="dialog"></div>
 <div class="modal" id="modal"><div id="modalIn"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2151,8 +2248,9 @@ function navFade(){const n=$('#nav');if(!n)return;n.classList.toggle('fl',n.scro
 const VIEWS={};
 const viewEra=v=>v==='home'&&ERA_PAGES[prof().homeLook]&&prof().homeLook!=='current'?prof().homeLook:({golden:'golden',newgen:'newgen',attitude:'attitude',ruthless:'ruthless',wcw:'wcw',ecw:'ecw',tna:'tna',vault:'vault'}[v]||(v==='timeline'?(L.timelineEras.find(e=>e.id===S.tl.era)||{}).theme||'mnw':'current'));
 function eraBg(v){const eb=$('#erabg');if(!eb)return;const im=['current','golden','newgen','attitude','ruthless','wcw','ecw','tna','vault','timeline'].includes(v)?artImg('era.'+viewEra(v)+'.bg'):'';if(im){eb.style.backgroundImage=`url("${im}")`;eb.classList.add('on')}else eb.classList.remove('on')}
-function renderView(top){const v=VIEWS[S.base]?S.base:'home';tvStop();document.body.classList.toggle('compact',prof().layout==='compact');document.body.dataset.era=viewEra(v);eraBg(v);$('#app').innerHTML=VIEWS[v]();renderNav();afterRender(v);if(top)window.scrollTo(0,0)}
+function renderView(top){if(tvOn()){tvDirty();return}const v=VIEWS[S.base]?S.base:'home';tvStop();document.body.classList.toggle('compact',prof().layout==='compact');document.body.dataset.era=viewEra(v);eraBg(v);$('#app').innerHTML=VIEWS[v]();renderNav();afterRender(v);if(top)window.scrollTo(0,0)}
 function route(){if(S.epOpen)closeEras();
+ if(TVM.on&&tvRoute(decodeURIComponent((location.hash||'').slice(1))||'home'))return;
  const h=decodeURIComponent((location.hash||'').slice(1))||'home';let m;
  const ensure=()=>{if(!$('#app').innerHTML)renderView(true)};
  if((m=h.match(/^t-(.+)$/))&&byId(m[1])&&(S.canEdit||visible(byId(m[1])))){ensure();openTitle(m[1],true);return}
@@ -2164,6 +2262,7 @@ function route(){if(S.epOpen)closeEras();
  if(v!==S.base||!$('#app').innerHTML){S.base=v;renderView(true)}
 }
 const rerender=debounce(()=>{
+ if(tvOn()){tvDirty();return}
  if(S.base==='admin'&&S.adm.lock){refreshSheet();return}
  if(S.base==='live'&&TV.key&&TV.key===tvKey(curChan())&&$('#tvstage')){liveSoft();refreshSheet();return}
  if(S.base==='search'){runSearch();refreshSheet();return}
@@ -2333,7 +2432,7 @@ function signPrompt(){if(S.host!=='web'||!S.fb||!S.fbReady||S.fbUser||S.base==='
   <div class="wb-foot"><span class="vn-links"><button class="vn-link" data-act="spclose">Not now</button></span><span class="tour-nav"><button class="btn red" data-act="spsign">Sign in with Google</button></span></div></div></div>`;
  requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});setTimeout(()=>{const b=el.querySelector('[data-act=spsign]');if(b)b.focus({preventScroll:true})},80);return true}
 function spDone(){const el=$('#wb.signprompt');if(el){el.classList.remove('signprompt');wbClose();setTimeout(()=>welcomeBack(),700)}}
-function welcomeBack(force){if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force&&wrapPrompt())return true;if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
+function welcomeBack(force){if(tvOn())return false;if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force&&wrapPrompt())return true;if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
  const picks=wbPicks();if(!picks.length){if(force)toast('There’s nothing to recommend yet: link some videos first.');return false}
  wbMark();const img=artImg('announcer.photo'),name=((S.cfg.net||{}).announcer||'').trim(),line=wbLines(picks),logo=artImg('brand.logo');
  let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','wb-line');document.body.appendChild(el)}
@@ -3073,7 +3172,7 @@ function embedSrc(plan,o={}){try{const u=new URL(plan.src);if(/youtube/.test(u.h
 const YTL=new Map(),YTI=new Map();
 window.addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d||typeof d!=='object')return;
  for(const[ifr,cb]of YTI){if(ifr.contentWindow===e.source&&(d.event==='infoDelivery'||d.event==='initialDelivery')&&d.info&&typeof d.info==='object'){try{cb(d.info)}catch(x){}}}
- for(const[ifr,cb]of YTL){if(ifr.contentWindow===e.source){ifr._api=true;if(d.event==='onError'){const c=Number(d.info);if(c&&c!==ifr._err){ifr._err=c;if(ifr._onErr)try{ifr._onErr(c)}catch(x){}}break}let st=null;if(d.event==='onStateChange')st=d.info;else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')st=d.info.playerState;if(typeof st==='number'&&st!==ifr._st){ifr._st=st;cb(st)}break}}});
+ for(const[ifr,cb]of YTL){if(ifr.contentWindow===e.source){ifr._api=true;if(d.info&&typeof d.info==='object'&&typeof d.info.currentTime==='number')ifr._t=d.info.currentTime;if(d.event==='onError'){const c=Number(d.info);if(c&&c!==ifr._err){ifr._err=c;if(ifr._onErr)try{ifr._onErr(c)}catch(x){}}break}let st=null;if(d.event==='onStateChange')st=d.info;else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')st=d.info.playerState;if(typeof st==='number'&&st!==ifr._st){ifr._st=st;cb(st)}break}}});
 function ytListen(ifr,cb,onErr){YTL.set(ifr,cb);if(onErr)ifr._onErr=onErr;const ping=()=>{try{ifr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rsn',channel:'widget'}),'*')}catch(e){}};ping();const t1=setTimeout(ping,900),t2=setTimeout(ping,2600);return()=>{YTL.delete(ifr);clearTimeout(t1);clearTimeout(t2)}}
 function ytCmd(ifr,func,args=[]){try{ifr.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}}
 function frameInto(box,plan,o,cb){let host='';try{host=new URL(plan.src).host}catch(e){}let done=false,blocked=false;const ifr=document.createElement('iframe');
@@ -3122,11 +3221,11 @@ const ENV=(()=>{const ua=navigator.userAgent||'',touch=!!((window.matchMedia&&ma
    remote's arrow keys (nearest item in that direction), and makes Back close whatever is open. ?tv=1 or ?tv=0
    in the address, or the switch in Profile and the footer, override it for this device. */
 const TVM={on:false};
-ENV.tvUA=/SMART-?TV|SmartTV|Tizen|Web0S|webOS|NetCast|BRAVIA|\bAFT[A-Z0-9]{1,6}\b|CrKey|GoogleTV|Google TV|Android ?TV|HbbTV|VIDAA|Opera TV|PhilipsTV|AppleTV|PlayStation|Xbox|Nintendo|Roku|SmartHub|Viera/i.test(navigator.userAgent||'');
+ENV.tvUA=/Chromecast|TV ?Bro|Puffin.{0,8}TV|SMART-?TV|SmartTV|Tizen|Web0S|webOS|NetCast|BRAVIA|\bAFT[A-Z0-9]{1,6}\b|CrKey|GoogleTV|Google TV|Android ?TV|HbbTV|VIDAA|Opera TV|PhilipsTV|AppleTV|PlayStation|Xbox|Nintendo|Roku|SmartHub|Viera/i.test(navigator.userAgent||'');
 ENV.bigNoMouse=!!(window.matchMedia&&matchMedia('(min-width:1200px) and (hover:none)').matches);
 function tvPref(){try{const q=new URLSearchParams(location.search).get('tv');if(q==='1'||q==='0')Local.set('tvlay',q==='1'?'on':'off')}catch(e){}return Local.get('tvlay','')}
 function tvZoom(){const w=innerWidth,z=!TVM.on?1:w>=1800?1.4:w>=1500?1.25:w>=1200?1.12:1;document.documentElement.style.setProperty('--tvz',String(z))}
-function tvApply(on,save){TVM.on=!!on;if(save)Local.set('tvlay',TVM.on?'on':'off');document.documentElement.classList.toggle('tv',TVM.on);tvZoom();const a=$('#tvAsk');if(a)a.remove();if(typeof setFoot==='function')try{setFoot()}catch(e){}if(TVM.on)setTimeout(tvFocusStart,250)}
+function tvApply(on,save){TVM.on=!!on;if(!TVM.on)document.documentElement.classList.remove('tvapp');if(save)Local.set('tvlay',TVM.on?'on':'off');document.documentElement.classList.toggle('tvl',TVM.on);tvZoom();const a=$('#tvAsk');if(a)a.remove();if(typeof setFoot==='function')try{setFoot()}catch(e){}if(TVM.on)setTimeout(tvFocusStart,250)}
 const TV_FOC='a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select,textarea,[role=button],[tabindex]:not([tabindex="-1"])';
 function tvScope(){for(const sel of['#player.open','#modal.open','#wb.open','#geno.open','#sheet.open']){const e=$(sel);if(e)return e}return document}
 function tvCands(scope){return[...scope.querySelectorAll(TV_FOC)].filter(e=>{if(e.closest('[aria-hidden="true"],[hidden]'))return false;if(scope===document&&e.closest('#player,#modal,#wb,#geno,#sheet,#genoBtn,#tvAsk'))return false;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cs=getComputedStyle(e);return cs.visibility!=='hidden'&&cs.display!=='none'})}
@@ -3154,11 +3253,241 @@ function tvBack(){if($('#player.open')){closePlayer(false);return true}if($('#mo
  if(location.hash&&location.hash!=='#home'){history.back();return true}return false}
 document.addEventListener('keydown',e=>{if(!TVM.on)return;const k=e.key,kc=e.keyCode,t=e.target,typing=t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
  const dir={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',Left:'l',Right:'r',Up:'u',Down:'d'}[k]||({37:'l',38:'u',39:'r',40:'d'})[kc];
+ if(tvOn()&&!typing&&!$('#modal.open')&&!$('#wb.open')&&!$('#geno.open')){const ok=k==='Enter'||k==='Select'||kc===13||kc===23,back=k==='Escape'||k==='GoBack'||k==='BrowserBack'||kc===10009||kc===461||kc===8,mk=tvMediaKey(k,kc),pl=!!$('#player.open');
+  if(dir||ok||back||mk){if(pl?tvPlayerKey(dir,ok,back,mk):tvaKey(dir,ok,back,mk)){e.preventDefault();e.stopImmediatePropagation();return}if(!back){if(dir)e.preventDefault();return}}}
  if(dir){if(typing&&(dir==='l'||dir==='r'))return;e.preventDefault();e.stopImmediatePropagation();tvMove(dir);return}
  if(k==='Escape'||k==='GoBack'||k==='BrowserBack'||kc===10009||kc===461||(kc===8&&!typing)){if(tvBack()){e.preventDefault();e.stopImmediatePropagation()}}},true);
 window.addEventListener('resize',()=>{if(TVM.on)tvZoom()});
-function tvInit(){const pref=tvPref();tvApply(pref==='on'||(pref!=='off'&&ENV.tvUA),false);
- if(!TVM.on&&!pref&&ENV.bigNoMouse){const a=document.createElement('div');a.id='tvAsk';a.className='tvask';a.innerHTML='<span>Watching on a TV?</span><button class="btn red sm" data-act="tvon">Use TV layout</button><button class="btn line sm" data-act="tvoff">No thanks</button>';document.body.appendChild(a)}}
+function tvInit(){const pref=tvPref(),ua=navigator.userAgent||'',mm=q=>!!(window.matchMedia&&matchMedia(q).matches);
+ /* a big screen with no touch and no hovering pointer is a TV browser (Google TV / Android TV browsers report it this way) */
+ const guess=mm('(hover:none)')&&!('ontouchstart' in window)&&!(navigator.maxTouchPoints>0)&&innerWidth>=900;
+ if(/\bAFT[A-Z0-9]{1,6}\b|Silk\/[\d.]+.*(?:AFT|Fire ?TV)/.test(ua)){TVA.silk=true;TVA.ptr=true;document.documentElement.classList.add('tvptr')}
+ tvUnits();tvApply(pref==='on'||(pref!=='off'&&(ENV.tvUA||guess)),false)}
+/* ===================== TV APP =====================
+   A separate couch-first screen for TV browsers (Fire TV, Google TV, Android TV). Phones and computers never see it.
+   It is sized in TV units (--u = 1/1920 of the screen) and works two ways:
+   • with a remote's arrow keys (Google TV / Android TV browsers): the highlight moves tile to tile and the page
+     scrolls itself so the highlighted row sits right under the big picture at the top;
+   • with a pointer (Fire TV's Silk browser moves an on-screen cursor and keeps the arrow keys for itself): pointing
+     at a tile highlights it, clicking opens it, and the page and rows scroll normally.
+   Every screen is an address (#home, #t-ID, #live…), so the remote's or the browser's Back walks back through them. */
+const TVA={scr:null,key:'',r:0,cols:{},rail:false,ri:1,ht:0,lastKey:0,prevKey:0,dt:0,mem:{},q:'',ovT:0,lastPlayed:'',playFrom:'',hello:false};
+const TVI={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',live:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/>',
+ eras:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',cos:'<path d="M5 21V4h11l-2 4 2 4H5"/>',vault:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/>',
+ timeline:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',superstars:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.8 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+ my:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',tvset:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',l:'<path d="M15 4l-8 8 8 8"/>',r:'<path d="M9 4l8 8-8 8"/>'};
+const tvIco=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TVI[k]||''}</svg>`;
+const TV_NAV=[['search','Search'],['home','Home'],['live','Live'],['eras','Eras'],['cos','Companies'],['vault','The Vault'],['timeline','Monday Night War'],['superstars','Superstars'],['my','My Network'],['tvset','Settings']];
+const tvOn=()=>document.documentElement.classList.contains('tvapp');
+function tvUnits(){const u=Math.min(innerWidth/1920,innerHeight/1080),de=document.documentElement.style;de.setProperty('--u',u+'px');de.setProperty('--pz',String(Math.max(.9,u*1.7)))}
+window.addEventListener('resize',()=>{if(TVM.on){tvUnits();if(tvOn()&&TVA.scr)tvFocus('instant')}});
+/* ---------- what goes in the rows ---------- */
+const tvOK=r=>!!r&&visible(r)&&hasSource(r);
+const tvRec=r=>({t:'rec',id:r.id});
+const tvRow=(t,list,k='tile',cap=40,play=false)=>({t,k,play,items:list.filter(Boolean).slice(0,cap)});
+const tvLogo=r=>(!r.show&&seriesLogo(r))||(r.show?showLogo(r.show,r):'')||'';
+const tvMeta=r=>[r.date?fmtDate(r.date):r.year,r.promo,fmtRun(r.runtime)].filter(Boolean).join(' · ');
+const tvCap=r=>{const p=String(r.title||'').split(' · ');if(r.type==='episode'&&p.length>1)return{b:p.slice(1).join(' · '),s:[p[0],fmtRun(r.runtime)].filter(Boolean).join(' · ')};return{b:r.title,s:subFor(r)}};
+const tvKind=r=>[FAMN[famOf(r.promo)]||r.promo,TYPES[r.type]||''].filter(Boolean).join(' · ');
+function tvCont(){return Object.entries(S.me.prog).filter(([id,p])=>p&&!isDone(id)&&((p.pct||0)>.02||p.started)).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)).map(([id])=>byId(id)).filter(tvOK)}
+function tvNextUp(){const seen=new Set(),out=[];for(const h of S.me.hist){const r=byId(h&&h.id);if(!r||!(r.show||r.series))continue;const f=r.show?(r.show==='raw-is-war'?'raw':r.show):'s:'+r.series;if(seen.has(f))continue;seen.add(f);
+ const sq=seqFor(r).ids||[],i=sq.indexOf(r.id);for(let j=i+1;j<sq.length;j++){const n=byId(sq[j]);if(tvOK(n)&&!isDone(n.id)&&!(S.me.prog[n.id]&&(S.me.prog[n.id].pct||0)>.02)){out.push(n);break}}if(out.length>=12)break}return out}
+const tvFeat=list=>[...list].sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||asc(a,b));
+const tvStarIt=s_=>({t:'star',id:s_.id});
+function tvEraRows(k){const P=pub().filter(r=>tvOK(r)&&vEra(r)===k);const hero=(ERA_PAGES[k].hero||[]).map(byId).filter(tvOK);
+ const rows=[tvRow('Featured',uniq([...hero,...tvFeat(P)]).slice(0,24).map(tvRec)),tvRow('Pay-per-views',P.filter(r=>r.type==='ppv'||r.type==='ple').sort(asc).map(tvRec),'tile',80)];
+ const ys=uniq(P.map(r=>r.year).filter(Boolean)).sort();for(const y of ys)rows.push(tvRow(String(y),P.filter(r=>r.year===y).sort(asc).map(tvRec),'tile',80));
+ const st=CAT.stars.filter(s_=>s_.era===k).slice(0,60);if(st.length)rows.push(tvRow('Superstars',st.map(tvStarIt),'star',60));return rows}
+const CO_ORDER=['wcw','ecw','tna','vault'];
+const tvEraCard=k=>({t:'era',k});
+/* ---------- the screens ---------- */
+function tvScreen(h){const m=h.match(/^(t|s|c)-(.+)$/);
+ if(m){if(m[1]==='t'){const r=byId(m[2]);return r&&(S.canEdit||visible(r))?tvTitle(r):null}if(m[1]==='s'){const s_=CAT.starById.get(m[2]);return s_?tvStar(s_):null}const c=CAT.colById.get(m[2]);return c?tvCol(c):null}
+ const P=()=>pub().filter(tvOK);
+ if(h==='home'){const now=new Date(),md=now.toISOString().slice(5,10),hero=(CAT.home.hero||[]).map(byId).filter(tvOK),otd=P().filter(r=>(r.date||'').slice(5,10)===md).sort(asc);
+  const doy=d=>(+d.slice(5,7))*31+(+d.slice(8,10)),today=(now.getMonth()+1)*31+now.getDate(),war=MNW_MONS.filter(m_=>Math.abs(doy(m_)-today)<=3).flatMap(m_=>[weekPick(m_,'raw'),weekPick(m_,'nitro')]).filter(tvOK).sort(asc);
+  const rows=[tvRow('Continue watching',tvCont().map(tvRec),'tile',30,true),tvRow('Next episodes for you',tvNextUp().map(tvRec),'tile',12,true),tvRow('Featured',hero.map(tvRec)),tvRow('On this day',otd.map(tvRec)),
+   tvRow('This week in the Monday Night War',war.map(tvRec)),tvRow('My List',S.me.watch.map(byId).filter(tvOK).map(tvRec)),tvRow('Browse the eras and companies',[...WWE_ERAS,...CO_ORDER].map(tvEraCard),'card')];
+  for(const k of ['attitude','golden','wcw','newgen','ruthless','ecw','current','tna']){const L_=P().filter(r=>vEra(r)===k);if(L_.length)rows.push(tvRow(ERA_PAGES[k].title,uniq([...(ERA_PAGES[k].hero||[]).map(byId).filter(tvOK),...tvFeat(L_)]).slice(0,24).map(tvRec)))}
+  rows.push(tvRow('Collections',CAT.cols.filter(c=>c.items.some(id=>tvOK(byId(id)))).slice(0,30).map(c=>({t:'col',id:c.id})),'card'));
+  rows.push(tvRow('Recently added',[...P()].sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)).slice(0,24).map(tvRec)));
+  return{id:'home',nav:'home',hero:'follow',rows:rows.filter(r=>r.items.length),empty:'The catalog is loading…'}}
+ if(h==='eras'||h==='cos'){const a=tvRow('WWE eras',WWE_ERAS.map(tvEraCard),'card'),b=tvRow('Companies and The Vault',CO_ORDER.map(tvEraCard),'card');return{id:h,nav:h,hero:'follow',rows:h==='cos'?[b,a]:[a,b]}}
+ if(ERA_PAGES[h]&&h!=='vault')return{id:h,nav:WWE_ERAS.includes(h)?'eras':'cos',hero:'follow',rows:tvEraRows(h).filter(r=>r.items.length),empty:'Nothing from this era has a video yet.'};
+ if(h==='vault'){const P_=P(),rows=VCATS.map(([k,t])=>tvRow(t,P_.filter(r=>vaultCat(r)===k).sort(asc).map(tvRec),'tile',80));rows.push(tvRow('From the archive',P_.filter(r=>vEra(r)==='vault').sort(asc).map(tvRec),'tile',80));
+  for(const f of ['WWE','WCW','ECW','TNA','Other'])rows.push(tvRow(FAMN[f],tvFeat(P_.filter(r=>famOf(r.promo)===f)).map(tvRec),'tile',60));
+  return{id:'vault',nav:'vault',hero:'follow',rows:rows.filter(r=>r.items.length)}}
+ if(h==='timeline'){const rows=[];for(let y=1995;y<=2001;y++)for(const[a,b,lbl]of[['01','06','January to June'],['07','12','July to December']]){const ms=MNW_MONS.filter(m_=>m_.slice(0,4)==String(y)&&m_.slice(5,7)>=a&&m_.slice(5,7)<=b);
+   const eps=uniq(ms.flatMap(m_=>[weekPick(m_,'raw'),weekPick(m_,'nitro')]).filter(tvOK)).sort(asc);if(eps.length)rows.push(tvRow(`${y} · ${lbl}`,eps.map(tvRec),'tile',60))}
+  return{id:'timeline',nav:'timeline',hero:'follow',rows,empty:'No RAW or Nitro episodes from 1995 to 2001 have videos yet.'}}
+ if(h==='superstars'){const rows=[tvRow('Hall of Fame',CAT.stars.filter(s_=>s_.hof).map(tvStarIt),'star',80)];for(const k of [...WWE_ERAS,'wcw','ecw','tna']){const L_=CAT.stars.filter(s_=>s_.era===k);if(L_.length)rows.push(tvRow(ERA_PAGES[k].title,L_.map(tvStarIt),'star',80))}
+  return{id:'superstars',nav:'superstars',hero:'follow',rows:rows.filter(r=>r.items.length)}}
+ if(h==='live')return{id:'live',nav:'live',hero:'follow',rows:[tvRow('Channels',CAT.chans.map(c=>({t:'chan',id:c.id})),'chan',40)].filter(r=>r.items.length),empty:'No channels yet.'};
+ if(h==='my'){const rows=[tvRow('Continue watching',tvCont().map(tvRec),'tile',40,true),tvRow('Next episodes for you',tvNextUp().map(tvRec),'tile',12,true),tvRow('My List',S.me.watch.map(byId).filter(tvOK).map(tvRec),'tile',80),
+   tvRow('Recently watched',uniq(S.me.hist.map(x=>x&&x.id)).map(byId).filter(tvOK).slice(0,40).map(tvRec)),tvRow('Superstars you follow',S.me.stars.map(id=>CAT.starById.get(id)).filter(Boolean).map(tvStarIt),'star'),
+   tvRow('Your month',[{t:'fn',label:'Your '+monthName(monthKey())+' Wrapped',fn:()=>{S.wrapMk=monthKey();tvGo('wrapped')}},{t:'fn',label:'Your profile',fn:()=>tvGo('profile')}],'btn')];
+  return{id:'my',nav:'my',hero:'follow',rows:rows.filter(r=>r.items.length)}}
+ if(h==='tvset'){const web=S.host==='web'&&S.fb,ap=S.me.prefs.autoplay!==false,b=[];
+  if(web)b.push(S.fbUser?{t:'fn',label:'Sign out of '+(S.fbUser.email||'Google'),fn:()=>fbSignOut()}:{t:'fn',label:'Sign in with Google',fn:()=>fbSignIn()});
+  b.push({t:'fn',label:'Play the next episode automatically: '+(ap?'On':'Off'),fn:()=>{S.me.prefs.autoplay=!ap;saveMe();tvRefresh()}});
+  b.push({t:'fn',label:'Show the remote tips again',fn:()=>tvHelloShow()});
+  b.push({t:'fn',label:'Use the phone and computer layout',fn:()=>{tvApply(false,true);document.documentElement.classList.remove('tvapp');S.base='';const h=decodeURIComponent((location.hash||'').slice(1));if(VIEWS[h]||/^[tsc]-/.test(h))route();else location.replace('#home');setTimeout(route,0)}});
+  return{id:'tvset',nav:'tvset',title:'Settings',sub:web?(S.fbUser?'Signed in as '+(S.fbUser.email||'your Google account'):'Sign in to keep My List and your progress on every screen.'):'',rows:b.map(x=>tvRow('',[x],'btn'))}}
+ if(h==='search')return tvSearchScreen();
+ return null}
+function tvTitle(r){const rows=[],pr=S.me.prog[r.id],part=!!(pr&&!isDone(r.id)&&(pr.pct||0)>.02),inL=S.me.watch.includes(r.id),ok=hasSource(r),btn=[];
+ if(ok)btn.push({t:'fn',label:part?'Resume':'Play',icon:'play',fn:()=>tvPlay(r,{})});if(ok&&part)btn.push({t:'fn',label:'Start over',fn:()=>tvPlay(r,{restart:true})});
+ btn.push({t:'fn',label:inL?'✓ In My List':'+ My List',fn:()=>{meToggle('watch',r.id);tvRefresh()}});if(!ok)btn.unshift({t:'fn',label:'No video yet',fn:()=>{}});rows.push(tvRow('',btn,'btn'));
+ const sq=seqFor(r),ids=sq.ids||[],i=ids.indexOf(r.id);if(ids.length>1&&i>=0){const around=ids.slice(Math.max(0,i-3),i+30).map(byId).filter(x=>x&&(x.id===r.id||tvOK(x)));if(around.length>1)rows.push({...tvRow(sq.label||'Episodes',around.map(tvRec),'tile',40),start:around.findIndex(x=>x.id===r.id)})}
+ const st=(r.stars||[]).map(id=>CAT.starById.get(id)).filter(Boolean);if(st.length)rows.push(tvRow('Superstars',st.map(tvStarIt),'star'));
+ const k=vEra(r),more=tvFeat(pub().filter(x=>tvOK(x)&&vEra(x)===k&&x.id!==r.id&&!ids.includes(x.id))).slice(0,24);if(more.length&&ERA_PAGES[k])rows.push(tvRow('More from '+(k==='vault'?'The Vault':'the '+ERA_PAGES[k].title),more.map(tvRec)));
+ const pct=pr?Math.round((pr.pct||0)*100):0,lg=tvLogo(r);
+ return{id:'t-'+r.id,hero:'detail',heroHTML:`<div class="tva-bd" style='background-image:${bgFor(r,'wide','hero')}'></div><div class="tva-info">${lg?`<img class="tva-hlogo" src="${esc(lg)}" alt="">`:''}<small>${esc(tvKind(r))}</small><h1>${esc(r.title)}</h1><p class="tva-meta">${esc(tvMeta(r))}${isDone(r.id)?' · Watched':''}</p><p class="tva-desc">${esc(r.description||'')}</p>${part?`<div class="tva-prog"><i style="width:${pct}%"></i></div>`:''}</div>`,rows}}
+function tvStar(s_){const ph=imgSrc(s_.photo),list=tvFeat(pub().filter(r=>tvOK(r)&&(r.stars||[]).includes(s_.id))),fol=S.me.stars.includes(s_.id);
+ return{id:'s-'+s_.id,hero:'detail',heroHTML:`<div class="tva-bd" style='background-image:${art('star-'+s_.id,THM(s_.era),'wide')}'></div>${ph?`<img class="tva-photo" src="${esc(ph)}" alt="">`:''}<div class="tva-info"><small>${s_.hof?'Hall of Fame':'Superstar'}${ERA_PAGES[s_.era]?' · '+esc(ERA_PAGES[s_.era].title):''}</small><h1>${esc(s_.name)}</h1><p class="tva-desc">${esc(s_.bio||s_.desc||'')}</p></div>`,
+  rows:[tvRow('',[{t:'fn',label:fol?'✓ Following':'+ Follow',fn:()=>{meToggle('stars',s_.id);tvRefresh()}}],'btn'),tvRow('Watch '+s_.name,[...list].sort(asc).map(tvRec),'tile',80)].filter(r=>r.items.length)}}
+function tvCol(c){const items=c.items.map(byId).filter(tvOK);
+ return{id:'c-'+c.id,hero:'detail',heroHTML:`<div class="tva-bd" style='background-image:${items[0]?bgFor(items[0],'wide','hero'):art('col-'+c.id,'current','wide')}'></div><div class="tva-info"><small>Collection · ${items.length} title${items.length===1?'':'s'}</small><h1>${esc(c.title)}</h1><p class="tva-desc">${esc(c.description||c.desc||'')}</p></div>`,
+  rows:[tvRow('',items.length?[{t:'fn',label:'Play from the start',icon:'play',fn:()=>tvPlay(items[0],{queue:items.map(r=>r.id),seqLabel:c.title})}]:[],'btn'),tvRow('In this collection',items.map(tvRec),'tile',120)].filter(r=>r.items.length)}}
+/* search: an on-screen keyboard you drive with the remote */
+const TV_KEYS=['ABCDEFGHIJKLM','NOPQRSTUVWXYZ','1234567890'];
+function tvSearchScreen(){const q=TVA.q.trim().toLowerCase(),tk=q.split(/\s+/).filter(Boolean),rows=TV_KEYS.map(line=>tvRow('',[...line].map(ch=>({t:'key',ch})),'key'));
+ rows.push(tvRow('',[{t:'key',ch:' ',label:'Space'},{t:'key',ch:'DEL',label:'Delete'},{t:'key',ch:'CLR',label:'Clear'}],'key'));
+ if(tk.length){const hay=r=>[r.title,r.event,r.promo,r.year,(CAT.showById.get(r.show)||{}).name,(L.series[r.series]||[''])[0],(r.stars||[]).map(id=>(CAT.starById.get(id)||{}).name).join(' ')].join(' ').toLowerCase();
+  const hits=tvFeat(pub().filter(r=>tvOK(r)&&tk.every(t=>hay(r).includes(t)))),st=CAT.stars.filter(s_=>tk.every(t=>s_.name.toLowerCase().includes(t)));
+  rows.push(tvRow(hits.length?`Titles (${hits.length})`:'No titles match yet',hits.map(tvRec),'tile',60));if(st.length)rows.push(tvRow('Superstars',st.map(tvStarIt),'star',40))}
+ return{id:'search',nav:'search',title:'Search',sub:TVA.q?`“${TVA.q}”`:'Spell a title, show, year or superstar',rows:rows.filter(r=>r.items.length||r.t)}}
+/* ---------- drawing ---------- */
+function tvItemHTML(it,r,c,row){const k=row.k,a=`class="tva-it k-${k}" data-r="${r}" data-c="${c}"`;
+ if(it.t==='rec'){const x=byId(it.id);if(!x)return`<div ${a}></div>`;const p=S.me.prog[x.id],pct=p&&!isDone(x.id)?Math.round((p.pct||0)*100):0,lg=tvLogo(x),full=bgFor(x,'wide'),grad=art(x.id,vEra(x),'wide');
+  return`<div ${a}><span class="tva-img" ${tvBg(grad,full)}></span>${lg?`<img class="tva-lg" src="${esc(lg)}" alt="" loading="lazy">`:''}${row.play?`<span class="tva-pl">${tvIco('play')}</span>`:''}<span class="tva-cap"><b>${esc(tvCap(x).b)}</b><small>${esc(tvCap(x).s)}</small></span>${pct>1?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}${isDone(x.id)?'<span class="tva-done">Watched</span>':''}</div>`}
+ if(it.t==='star'){const s_=CAT.starById.get(it.id);if(!s_)return`<div ${a}></div>`;const ph=imgSrc(s_.photo);return`<div ${a}><span class="tva-img" ${tvBg(art('star-'+s_.id,THM(s_.era),'tall'),ph?`url("${ph}")`:'')}></span>${ph?'':`<span class="tva-mono">${esc(initials(s_.name))}</span>`}<span class="tva-cap"><b>${esc(s_.name)}</b></span></div>`}
+ if(it.t==='era'){const E=ERA_PAGES[it.k],lg=artImg('era.'+it.k+'.logo'),bg=artImg('era.'+it.k+'.bg');return`<div ${a}><span class="tva-img" ${tvBg(art('era-'+it.k,THM(it.k),'wide'),bg?`url("${bg}")`:'')}></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="">`:''}<span class="tva-cap"><b>${esc(E.title)}</b><small>${esc(E.years||'')}</small></span></div>`}
+ if(it.t==='col'){const c_=CAT.colById.get(it.id),first=c_&&c_.items.map(byId).find(tvOK);return`<div ${a}><span class="tva-img" ${tvBg(art('col-'+it.id,'current','wide'),first?bgFor(first,'wide'):'')}></span><span class="tva-cap"><b>${esc(c_?c_.title:'')}</b><small>${c_?c_.items.length+' titles':''}</small></span></div>`}
+ if(it.t==='chan'){const ch=CAT.chans.find(x=>x.id===it.id);if(!ch)return`<div ${a}></div>`;const lv=!!(ch.live.on&&ch.live.url),n=lv?null:nowOn(ch),lg=chanLogo(ch),pct=n?Math.round(Math.min(1,(Date.now()-n.start)/Math.max(1,n.end-n.start))*100):0;
+  return`<div ${a}><span class="tva-img" ${tvBg(art('chan-'+ch.id,'current','wide'),n&&n.rec?bgFor(n.rec,'wide'):'')}></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="">`:''}<span class="tva-pl">${tvIco('play')}</span><span class="tva-cap"><b>${esc(ch.name)}</b><small>${lv?'Live now':n&&n.rec?'On now: '+esc(n.rec.title):'Off air'}</small></span>${pct?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}</div>`}
+ if(it.t==='key')return`<div ${a}>${esc(it.label||it.ch)}</div>`;
+ if(it.t==='fn')return`<div ${a}>${it.icon?tvIco(it.icon):''}<span>${esc(it.label)}</span></div>`;
+ return`<div ${a}></div>`}
+function tvRowHTML(row,i){return`<section class="tva-row k-${row.k}${row.t?'':' nt'}" data-row="${i}">${row.t?`<h3>${esc(row.t)}</h3>`:''}<div class="tva-trk"><button class="tva-pad l" data-pad="-1" tabindex="-1" aria-label="Scroll left">${tvIco('l')}</button><div class="tva-track">${row.items.map((it,c)=>tvItemHTML(it,i,c,row)).join('')}</div><button class="tva-pad r" data-pad="1" tabindex="-1" aria-label="Scroll right">${tvIco('r')}</button></div></section>`}
+function tvRail(){const lg=artImg('brand.logo');return`<nav class="tva-rail" aria-label="Menu"><div class="tva-brand">${lg?`<img src="${esc(lg)}" alt="The Wrestling Network">`:'<b>TWN</b>'}</div>${TV_NAV.map(([k,l],i)=>`<div class="tva-ni${TVA.scr&&TVA.scr.nav===k?' on':''}" data-ri="${i}" role="link">${tvIco(k)}<span>${esc(l)}</span></div>`).join('')}</nav>`}
+function tvRender(){const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)return;
+ host.innerHTML=`<div class="tva hero-${sc.hero||'none'}">${tvRail()}<main class="tva-main">${sc.hero?`<section class="tva-hero" id="tvhero">${sc.heroHTML||''}</section>`:`<header class="tva-head"><h1>${esc(sc.title||'')}</h1>${sc.sub?`<p>${esc(sc.sub)}</p>`:''}</header>`}
+ <div class="tva-rows" id="tvrows">${sc.rows.map(tvRowHTML).join('')}${!sc.rows.length?`<p class="tva-empty">${esc(sc.empty||'Nothing here yet.')}</p>`:''}</div></main>${tvHelloHTML()}</div>`;
+ if(TVA.r>=sc.rows.length)TVA.r=Math.max(0,sc.rows.length-1);
+ const mem=TVA.mem[TVA.key];host.querySelectorAll('.tva-row').forEach((sec,i)=>{const tr=sec.querySelector('.tva-track'),x=mem&&mem.sl&&mem.sl[i];if(x)tr.scrollLeft=x;TVLZ.observe(sec)});
+ tvPads();if(sc.hero==='follow'&&!sc.rows.length)tvHeroBlank();
+ if(mem&&TVA.ptr)window.scrollTo(0,mem.y||0);tvFocus(TVA.ptr?'none':'instant')}
+function tvHeroBlank(){const h=$('#tvhero');if(h)h.innerHTML=`<div class="tva-info"><small>The Wrestling Network</small><h1>${esc((TVA.scr&&TVA.scr.title)||'')}</h1></div>`}
+/* pictures load as their row nears the screen, plus the next few tiles along the row you're on */
+const TVSEEN=new Set(),tvImg=el=>{if(el&&el.dataset.bg){TVSEEN.add(el.dataset.bg);el.style.backgroundImage=el.dataset.bg;el.removeAttribute('data-bg')}};
+const tvBg=(grad,full)=>!full||full===grad?`style='background-image:${grad}'`:TVSEEN.has(full)?`style='background-image:${full}'`:`style='background-image:${grad}' data-bg='${full}'`;
+const TVLZ='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;TVLZ.unobserve(e.target);const tr=e.target.querySelector('.tva-track');if(!tr)continue;const w=tr.clientWidth,x=tr.scrollLeft;
+ tr.querySelectorAll('.tva-img[data-bg]').forEach(el=>{const p=el.parentElement;if(p.offsetLeft<x+w*1.6&&p.offsetLeft+p.offsetWidth>x-w*.3)tvImg(el)})}},{rootMargin:'400px 0px'}):{observe:sec=>sec.querySelectorAll('.tva-img[data-bg]').forEach(tvImg)};
+function tvNear(sec,c){const its=sec.querySelectorAll('.tva-it');for(let i=Math.max(0,c-2);i<Math.min(its.length,c+8);i++)tvImg(its[i].querySelector('.tva-img[data-bg]'))}
+function tvPads(){document.querySelectorAll('#tvapp .tva-row').forEach(sec=>{const tr=sec.querySelector('.tva-track');sec.classList.toggle('can-l',tr.scrollLeft>4);sec.classList.toggle('can-r',tr.scrollLeft+tr.clientWidth<tr.scrollWidth-4)})}
+/* move the highlight; how = 'key' (scroll it into place), 'instant' (same, no animation), 'hover'/'none' (pointer: never move the page under the cursor) */
+function tvFocus(how='key'){const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)return;const root=host.querySelector('.tva');if(!root)return;host.querySelectorAll('.f').forEach(e=>e.classList.remove('f'));
+ root.classList.toggle('railon',TVA.rail);if(TVA.rail){const it=host.querySelector(`.tva-ni[data-ri="${TVA.ri}"]`);if(it)it.classList.add('f');return}
+ const row=sc.rows[TVA.r];if(!row)return;if(TVA.cols[TVA.r]===undefined)TVA.cols[TVA.r]=row.start>0?row.start:0;const c=Math.max(0,Math.min(TVA.cols[TVA.r],row.items.length-1));TVA.cols[TVA.r]=c;
+ const sec=host.querySelector(`.tva-row[data-row="${TVA.r}"]`),el=sec&&sec.querySelectorAll('.tva-it')[c];if(!sec||!el)return;el.classList.add('f');tvNear(sec,c);
+ if(how==='key'||how==='instant'){const fast=how==='instant'||TVA.lastKey-TVA.prevKey<140,beh=fast?'auto':'smooth',gap=innerHeight*.025,hero=$('#tvhero');
+  const sticky=hero&&getComputedStyle(hero).position==='sticky',hb=sticky?hero.offsetHeight:0,R=sec.getBoundingClientRect(),top=R.top+scrollY;let y=scrollY;
+  if(sticky)y=top-hb-gap*.4;else if(TVA.r===0)y=0;else if(R.top<gap*3)y=top-gap*3;else if(R.bottom>innerHeight-gap)y=top+R.height-innerHeight+gap;
+  y=Math.max(0,Math.round(y));if(Math.abs(y-scrollY)>1)window.scrollTo({top:y,behavior:beh});
+  const tr=sec.querySelector('.tva-track'),vw=tr.clientWidth,left=el.offsetLeft,w=el.offsetWidth,pad=Math.min(vw*.08,w*.5);let x=tr.scrollLeft;
+  if(left-pad<x)x=Math.max(0,left-pad);else if(left+w+pad>x+vw)x=left+w+pad-vw;if(Math.abs(x-tr.scrollLeft)>1)tr.scrollTo({left:x,behavior:beh})}
+ if(sc.hero==='follow'){clearTimeout(TVA.ht);const it=row.items[c];TVA.ht=setTimeout(()=>tvHeroFor(it),how==='instant'||how==='none'?0:180)}}
+function tvHeroFor(it){const h=$('#tvhero');if(!h||!it)return;let bg='',k='',t='',m='',d='',lg='';
+ if(it.t==='rec'){const r=byId(it.id);if(!r)return;bg=bgFor(r,'wide','hero');k=tvKind(r);t=r.title;m=tvMeta(r);d=r.description||'';lg=tvLogo(r)}
+ else if(it.t==='star'){const s_=CAT.starById.get(it.id);if(!s_)return;const ph=imgSrc(s_.photo);bg=(ph?`url("${ph}"),`:'')+art('star-'+s_.id,THM(s_.era),'wide');k=s_.hof?'Hall of Fame':'Superstar';t=s_.name;d=s_.bio||s_.desc||''}
+ else if(it.t==='era'){const E=ERA_PAGES[it.k],b=artImg('era.'+it.k+'.bg');bg=(b?`url("${b}"),`:'')+art('era-'+it.k,THM(it.k),'wide');k=E.years||'';t=E.title;d=E.tag||E.short||'';lg=artImg('era.'+it.k+'.logo')}
+ else if(it.t==='col'){const c_=CAT.colById.get(it.id);if(!c_)return;const f=c_.items.map(byId).find(tvOK);bg=f?bgFor(f,'wide','hero'):art('col-'+it.id,'current','wide');k='Collection · '+c_.items.length+' titles';t=c_.title;d=c_.description||c_.desc||''}
+ else if(it.t==='chan'){const ch=CAT.chans.find(x=>x.id===it.id);if(!ch)return;const lv=!!(ch.live.on&&ch.live.url),n=lv?null:nowOn(ch);bg=n&&n.rec?bgFor(n.rec,'wide','hero'):art('chan-'+ch.id,'current','wide');k='Live channel';t=ch.name;m=lv?'Live now':n&&n.rec?'On now: '+n.rec.title:'Off air';d=n&&n.rec?n.rec.description||'':'';lg=chanLogo(ch)}
+ else return;
+ h.innerHTML=`<div class="tva-bd" style='background-image:${bg}'></div><div class="tva-info">${lg?`<img class="tva-hlogo" src="${esc(lg)}" alt="">`:''}<small>${esc(k)}</small><h1>${esc(t)}</h1>${m?`<p class="tva-meta">${esc(m)}</p>`:''}<p class="tva-desc">${esc(d)}</p></div>`}
+/* ---------- the remote ---------- */
+function tvaKey(dir,ok,back,mk){TVA.prevKey=TVA.lastKey;TVA.lastKey=Date.now();if(dir||ok)TVA.moved=true;if(TVA.hello){const bs=[...document.querySelectorAll('#tvhello [data-hb]')];if(dir==='l'||dir==='r'){TVA.hb=Math.max(0,Math.min(bs.length-1,(TVA.hb||0)+(dir==='r'?1:-1)));bs.forEach((b,i)=>b.classList.toggle('f',i===TVA.hb))}else if(ok){const b=bs[TVA.hb||0];tvHelloClose(!!b&&b.dataset.hb==='sign')}else if(back)tvHelloClose();return true}const sc=TVA.scr;if(!sc)return false;
+ if(TVA.ptr&&(dir||ok)&&!TVA.silk){TVA.ptr=false;document.documentElement.classList.remove('tvptr')}
+ if(TVA.rail){if(dir==='u')TVA.ri=Math.max(0,TVA.ri-1);else if(dir==='d')TVA.ri=Math.min(TV_NAV.length-1,TVA.ri+1);else if(dir==='r'){if(sc.rows.length)TVA.rail=false}else if(ok){TVA.rail=false;tvGo(TV_NAV[TVA.ri][0]);return true}else if(back){if(sc.id==='home')return false;TVA.rail=false;tvGo('home');return true}else if(!dir)return false;tvFocus();return true}
+ const row=sc.rows[TVA.r],c=TVA.cols[TVA.r]||0,it=row&&row.items[c];
+ if(mk==='pp'){if(it&&it.t==='rec'){const r=byId(it.id);if(r&&hasSource(r))tvPlay(r,{});return true}if(sc.id.startsWith('t-')){const r=byId(sc.id.slice(2));if(r&&hasSource(r))tvPlay(r,{});return true}return false}
+ if(dir==='l'){if(c>0)TVA.cols[TVA.r]=c-1;else tvRailOpen()}
+ else if(dir==='r'){if(row&&c<row.items.length-1)TVA.cols[TVA.r]=c+1}
+ else if(dir==='u'||dir==='d'){const r=TVA.r+(dir==='d'?1:-1),nr=sc.rows[r];if(nr){if(nr.k==='key'||(row&&row.k==='key'&&nr.k==='key'))TVA.cols[r]=Math.min(Math.round(c*(nr.items.length-1)/Math.max(1,row.items.length-1)),nr.items.length-1);TVA.r=r}else if(dir==='u'&&!TVA.r)window.scrollTo({top:0,behavior:'smooth'})}
+ else if(ok){if(it)tvAct(it,row);return true}
+ else if(back){if(sc.id==='home'){if(TVA.r>0){TVA.r=0}else tvRailOpen()}else{history.back();return true}}
+ else return false;
+ tvFocus();return true}
+function tvRailOpen(){TVA.rail=true;const n=TV_NAV.findIndex(x=>x[0]===(TVA.scr&&TVA.scr.nav));TVA.ri=n>=0?n:1}
+function tvAct(it,row){if(it.t==='rec'){const r=byId(it.id);if(row&&row.play&&r&&hasSource(r))tvPlay(r,{});else tvGo('t-'+it.id)}
+ else if(it.t==='star')tvGo('s-'+it.id);else if(it.t==='col')tvGo('c-'+it.id);else if(it.t==='era')tvGo(it.k);else if(it.t==='fn')it.fn();
+ else if(it.t==='chan'){const ch=CAT.chans.find(x=>x.id===it.id);if(!ch)return;if(ch.live.on&&ch.live.url){TVA.playFrom=TVA.key;playLive(ch.id);tvMarkPlay();setTimeout(()=>tvOv(true,true),500)}else{const n=nowOn(ch);if(n&&n.rec)tvPlay(n.rec,{offset:Math.max(0,Math.floor((Date.now()-n.start)/1000))});else toast('Nothing is on this channel right now.')}}
+ else if(it.t==='key'){if(it.ch==='DEL')TVA.q=TVA.q.slice(0,-1);else if(it.ch==='CLR')TVA.q='';else if(TVA.q.length<40&&!(it.ch===' '&&(!TVA.q||TVA.q.endsWith(' '))))TVA.q+=it.ch;tvRefresh()}}
+function tvGo(h){const cur=decodeURIComponent((location.hash||'').slice(1))||'home';if(cur===h){route();return}location.hash=h}
+const tvItKey=it=>it?it.t+':'+(it.id||it.k||it.ch||it.label||''):'';
+function tvSaveMem(){if(!TVA.key)return;const sl={};document.querySelectorAll('#tvapp .tva-row').forEach((sec,i)=>{const x=sec.querySelector('.tva-track').scrollLeft;if(x)sl[i]=x});TVA.mem[TVA.key]={r:TVA.r,cols:{...TVA.cols},y:scrollY,sl}}
+/* redraw the screen you're on with fresh data and keep the highlight on the same tile, even if rows moved */
+function tvRefresh(){if(!TVA.key||!tvOn())return;const old=TVA.scr,sc=tvScreen(TVA.key);if(!sc){route();return}const orow=old&&old.rows[TVA.r],okey=orow&&tvItKey(orow.items[TVA.cols[TVA.r]||0]);
+ tvSaveMem();const mem=TVA.mem[TVA.key];TVA.scr=sc;
+ if(orow){let ri=sc.rows.findIndex(r=>r.t===orow.t&&r.k===orow.k&&(r.t||sc.rows.indexOf(r)===TVA.r));if(ri<0)ri=Math.min(TVA.r,sc.rows.length-1);
+  if(ri>=0){const ci=sc.rows[ri].items.findIndex(x=>tvItKey(x)===okey);const cols={};sc.rows.forEach((r,i)=>{const o=old.rows.findIndex(q=>q.t===r.t&&q.k===r.k&&(r.t||i===old.rows.indexOf(q)));if(o>=0&&TVA.cols[o]!==undefined)cols[i]=TVA.cols[o]});
+   cols[ri]=ci>=0?ci:Math.min(TVA.cols[TVA.r]||0,sc.rows[ri].items.length-1);TVA.cols=cols;TVA.r=ri;if(mem)mem.sl={}}}
+ if(!TVA.moved&&!TVA.rail){TVA.r=0;TVA.cols={};if(mem)mem.sl={}}const y=scrollY;tvRender();if(TVA.ptr||TVA.rail)window.scrollTo(0,y)}
+function tvDirty(){clearTimeout(TVA.dt);TVA.dt=setTimeout(()=>{if(!tvOn())return;if(Date.now()-TVA.lastKey<1500||$('#player.open')||TVA.hover>Date.now()-1500){tvDirty();return}tvRefresh()},500)}
+/* ---------- every TV screen is an address, so Back always works ---------- */
+function tvRoute(h){if(!TVM.on)return false;const pm=h.match(/^p-(.+)$/);
+ if(pm){if($('#player.open'))return true;location.replace('#'+(byId(pm[1])?'t-'+pm[1]:'live'));return true}
+ if($('#player.open'))closePlayer(false);
+ const tm=h.match(/^t-(.+)$/),lp=TVA.lastPlayed;TVA.lastPlayed='';if(tm&&lp&&lp!==tm[1]&&TVA.playFrom===h&&byId(lp)){TVA.mem['t-'+lp]=null;location.replace('#t-'+lp);return true}
+ const sc=tvScreen(h);if(!sc){document.documentElement.classList.remove('tvapp');return false}
+ if(!tvOn()){tvStop();hideSheet();if(S.sheet)try{closeSheet()}catch(e){}}
+ tvSaveMem();const mem=TVA.mem[h];TVA.scr=sc;TVA.key=h;TVA.rail=false;TVA.moved=!!mem;if(mem){TVA.r=mem.r;TVA.cols={...mem.cols}}else{TVA.r=0;TVA.cols={};window.scrollTo(0,0)}
+ document.documentElement.classList.add('tvapp');S.base='tv:'+h;tvUnits();tvRender();if(!Local.get('tv-hello',''))tvHelloShow();return true}
+/* ---------- watching ---------- */
+function tvMarkPlay(){if(!/^#p-/.test(location.hash))location.hash='p-'+((PL.rec&&PL.rec.id)||'live')}
+function tvPlay(r,ctx){if(!r)return;TVA.playFrom=TVA.key;openPlayer(r,ctx||{});tvMarkPlay();setTimeout(()=>tvOv(true,true),500)}
+/* the bar at the top and the three boxes at the bottom float over the video; they show for a moment, when you press up or down, and when you press OK on a paused video */
+function tvOv(on,brief){const pl=$('#player.open');if(!pl)return;clearTimeout(TVA.ovT);pl.classList.toggle('tvov',!!on);
+ if(on){if(!brief&&!TVA.ptr){const f=pl.querySelector('.p-next .nx-card[data-act][aria-label^="Up next"]')||pl.querySelector('.p-next .nx-card[data-act]')||pl.querySelector('[data-act=pstep][data-d="1"]:not([disabled])')||pl.querySelector('.p-top button');if(f)f.focus({preventScroll:true})}TVA.ovT=setTimeout(()=>tvOv(false),brief?4000:8000)}
+ else if(pl.contains(document.activeElement)&&!$('#upnext'))document.activeElement.blur()}
+function tvFlash(txt){const st=$('#stage');if(!st)return;let el=st.querySelector('.tv-flash');if(!el){el=document.createElement('div');el.className='tv-flash';st.appendChild(el)}el.textContent=txt;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
+function tvToggle(){if(PL.vid){if(PL.vid.paused){PL.vid.play().catch(()=>{});tvFlash('▶')}else{PL.vid.pause();tvFlash('❚❚');tvOv(true,true)}return true}
+ const f=$('#stage iframe');if(f&&f._api){const playing=f._st===1||f._st===3;ytCmd(f,playing?'pauseVideo':'playVideo');tvFlash(playing?'❚❚':'▶');if(playing)tvOv(true,true);return true}tvOv(true);return true}
+function tvSeek(d){if(PL.vid){PL.vid.currentTime=Math.max(0,PL.vid.currentTime+d);tvFlash((d>0?'+':'−')+Math.abs(d)+'s');return}
+ const f=$('#stage iframe');if(f&&f._api&&typeof f._t==='number'){f._t=Math.max(0,f._t+d);ytCmd(f,'seekTo',[f._t,true]);tvFlash((d>0?'+':'−')+Math.abs(d)+'s')}else tvOv(true)}
+function tvPlayerKey(dir,ok,back,mk){const pl=$('#player.open');if(!pl)return false;const ov=pl.classList.contains('tvov'),un=$('#upnext');TVA.lastKey=Date.now();
+ if(un){if(back){const c=un.querySelector('[data-act=pcancel]');if(c){c.click();return true}}if(ok&&un.contains(document.activeElement)){document.activeElement.click();return true}if(dir&&(dir==='l'||dir==='r')&&un.contains(document.activeElement)){tvMove(dir);return true}}
+ if(back){if(ov){tvOv(false);return true}return false}
+ if(mk==='pp'){tvToggle();return true}if(mk==='rw'||mk==='ff'){tvSeek(mk==='rw'?-10:30);return true}
+ if(!ov){if(ok){tvToggle();return true}if(dir==='l'||dir==='r'){tvSeek(dir==='l'?-10:30);return true}if(dir==='u'||dir==='d'){tvOv(true);return true}return false}
+ clearTimeout(TVA.ovT);TVA.ovT=setTimeout(()=>tvOv(false),8000);
+ if(dir){const a=document.activeElement;if(!a||!pl.contains(a)){tvOv(true);return true}tvMove(dir);return true}
+ if(ok){const a=document.activeElement;if(a&&pl.contains(a)){a.click();return true}tvToggle();return true}return false}
+function tvMediaKey(k,kc){const raw=!k||k==='Unidentified';if(k==='MediaPlayPause'||k==='MediaPlay'||k==='MediaPause'||kc===179||(raw&&(kc===85||kc===126||kc===127)))return'pp';if(k==='MediaRewind'||kc===227||(raw&&kc===89))return'rw';if(k==='MediaFastForward'||kc===228||(raw&&kc===90))return'ff';return''}
+/* ---------- Gene's welcome for the TV ---------- */
+function tvHelloHTML(){return`<div class="tva-hello${TVA.hello?' open':''}" id="tvhello" role="dialog" aria-label="Welcome">${TVA.hello?tvHelloInner():''}</div>`}
+function tvHelloInner(){const ann=artImg('announcer.photo'),nm=((S.cfg.net||{}).announcer||'Mean Gene').trim(),out=S.host==='web'&&S.fb&&S.fbReady&&!S.fbUser,ptr=TVA.ptr;
+ return`<div class="tva-hbox">${ann?`<img src="${esc(ann)}" alt="">`:''}<div class="tva-htx"><small>${esc(nm)}</small><h2>Welcome to The Wrestling Network on your TV!</h2>
+ ${ptr?`<p>Point at anything to see what it is and click to open it. The menu is on the left, and Back takes you back.</p><p>While a video plays, the boxes under it play the previous or next episode, and a new one starts by itself 15 seconds after the last one ends.</p>`
+ :`<p>Use the arrows on your remote to move, <b>OK</b> to pick and <b>Back</b> to go back. Press <b>left</b> from the first tile for the menu.</p><p>While a video plays: <b>OK</b> pauses, <b>left</b> and <b>right</b> skip back 10 seconds and ahead 30, and <b>up</b> or <b>down</b> shows what’s next.</p>`}
+ ${out?'<p>Sign in with Google to keep My List and your progress on every screen.</p>':''}<div class="tva-hbtns"><span class="tva-hbtn${ptr?'':' f'}" data-hb="go">Let’s go</span>${out?'<span class="tva-hbtn ghost" data-hb="sign">Sign in with Google</span>':''}</div></div></div>`}
+function tvHelloShow(){TVA.hello=true;TVA.hb=0;const h=$('#tvhello');if(h){h.innerHTML=tvHelloInner();h.classList.add('open')}}
+function tvHelloClose(sign){TVA.hello=false;Local.set('tv-hello','1');const h=$('#tvhello');if(h){h.classList.remove('open');h.innerHTML=''}if(sign)fbSignIn()}
+/* ---------- the pointer (Fire TV's Silk cursor, a mouse, an air remote) ---------- */
+function tvPtrOn(){if(!TVA.ptr){TVA.ptr=true;document.documentElement.classList.add('tvptr')}}
+document.addEventListener('mousemove',e=>{if(!tvOn())return;if(Math.abs(e.movementX||0)+Math.abs(e.movementY||0)<1&&TVA.ptr)return;tvPtrOn()},{passive:true});
+document.addEventListener('mouseover',e=>{if(!tvOn()||!TVA.ptr||TVA.hello)return;const it=e.target.closest&&e.target.closest('#tvapp .tva-it');if(!it)return;const r=+it.dataset.r,c=+it.dataset.c;if(r===TVA.r&&c===TVA.cols[r]&&!TVA.rail&&it.classList.contains('f'))return;TVA.hover=Date.now();TVA.moved=true;TVA.rail=false;TVA.r=r;TVA.cols[r]=c;tvFocus('hover')});
+document.addEventListener('click',e=>{if(!tvOn()||$('#player.open'))return;const t=e.target;if(!t.closest)return;
+ if(TVA.hello){const b=t.closest('[data-hb]');if(b||t.closest('#tvhello')){e.preventDefault();tvHelloClose(b&&b.dataset.hb==='sign')}return}
+ const pad=t.closest('#tvapp .tva-pad');if(pad){const tr=pad.parentElement.querySelector('.tva-track');tr.scrollBy({left:tr.clientWidth*.8*(+pad.dataset.pad),behavior:'smooth'});return}
+ const ni=t.closest('#tvapp .tva-ni');if(ni){TVA.rail=false;tvGo(TV_NAV[+ni.dataset.ri][0]);return}
+ const it=t.closest('#tvapp .tva-it');if(it&&TVA.scr){const r=+it.dataset.r,c=+it.dataset.c,row=TVA.scr.rows[r];TVA.r=r;TVA.cols[r]=c;tvFocus('none');if(row&&row.items[c])tvAct(row.items[c],row)}});
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('tva-track')){clearTimeout(TVA.pt);TVA.pt=setTimeout(()=>{tvPads();const sec=t.closest('.tva-row');if(sec){const w=t.clientWidth,x=t.scrollLeft;sec.querySelectorAll('.tva-img[data-bg]').forEach(el=>{const p=el.parentElement;if(p.offsetLeft<x+w*1.5&&p.offsetLeft+p.offsetWidth>x)tvImg(el)})}},120)}},true);
+
+/* in the TV app the player is its own address (#p-ID): closing it goes Back, so the remote's Back and the browser's agree */
+{const _cp=closePlayer;closePlayer=function(td){const tva=tvOn();if(tva&&PL.rec&&PL.ctx&&!PL.ctx.live&&!PL.ctx.draft)TVA.lastPlayed=PL.rec.id;clearTimeout(TVA.ovT);_cp(tva?false:td);if(tva&&/^#p-/.test(location.hash))history.back()}}
 const YT_ERR={2:['The video link has a problem','YouTube rejected the video ID or a setting in the link. Copy the link from YouTube again and save it on this title.'],
  5:['This device couldn’t play it','YouTube’s player hit a playback error on this device. Try again, or watch it on YouTube.'],
  100:['The video is gone','It was removed or made private on YouTube. Attach a different copy.'],
@@ -4090,7 +4419,7 @@ const ACT={
  bkcancel:()=>{const B=S.adm.bk||{};B.confirm=false;renderAdm()},
  bkrestore:()=>{const B=S.adm.bk||{};bkRestore(B.text||'')},
  gowk:el=>{const d=el.dataset.d;if(d)gotoDate('mnw',d)},
- tvon:()=>{tvApply(true,true);rerender();toast('TV layout is on for this screen. Use the arrow keys or your remote to move around.')},tvoff:()=>{tvApply(false,true);rerender()},tvtoggle:()=>{tvApply(!TVM.on,true);rerender()},
+ tvon:()=>{tvApply(true,true);S.base='';route()},tvoff:()=>{tvApply(false,true);S.base='';route()},tvtoggle:()=>{tvApply(!TVM.on,true);S.base='';route()},
  wrmonth:el=>{S.wrapMk=el.dataset.m;renderView(false);window.scrollTo(0,0)},wrgo:()=>{wbClose();location.hash='wrapped';if(S.base==='wrapped')renderView(false)},
  wrlast:()=>{S.wrapMk=prevMonth(monthKey())},wrnow:()=>{S.wrapMk=monthKey()},
  wrcopy:()=>{const t=$('#wrtext');if(!t)return;const v=t.value;let pr=null;try{pr=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(v):null}catch(e){}const show=ok=>{if(!ok){t.style.display='block';t.focus();t.select()}toast(ok?'Copied. Paste it anywhere.':'Select the text below and copy it.')};if(pr)pr.then(()=>show(true),()=>show(false));else show(false)},
@@ -4392,7 +4721,7 @@ async function connect(){S.host='claude';const C=window.claude;let db=null,user=
   rerender()}
  else localMode(user?canEdit:false)}
 function tryConnect(n){if(window.claude&&typeof window.claude.use==='function'){connect();return}if(FB_CFG&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)&&location.protocol!=='file:'){warm('https://cdnjs.cloudflare.com');warm('https://firestore.googleapis.com');fbConnect();return}if(n<6)setTimeout(()=>tryConnect(n+1),500);else localMode(true)}
-function tick(){if(S.base==='live'&&!$('#player').classList.contains('open'))liveRefresh(false)}
+function tick(){if(tvOn()&&TVA.key==='live'&&!$('#player.open'))tvDirty();if(S.base==='live'&&!$('#player').classList.contains('open'))liveRefresh(false)}
 texStyles();rebuild();
 window.addEventListener('hashchange',route);
 tvInit();route();setFoot();tryConnect(0);
