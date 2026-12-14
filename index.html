@@ -2025,13 +2025,18 @@ function normStar(o){const r={...o};for(const k of['name','active','bio','photo'
  r.titles=Array.isArray(r.titles)?r.titles.filter(x=>x&&typeof x==='object').map(x=>({title:str(x.title,120),detail:str(x.detail,120),date:str(x.date,20),event:str(x.event,120)})):[];return r}
 function normCol(o){const r={...o};for(const k of['title','description','artwork','era'])r[k]=str(r[k],k==='artwork'?400000:3000);r.items=arr(r.items).slice(0,2000);r.tags=arr(r.tags);r.published=r.published!==false;r.featured=!!r.featured;return r}
 function normTl(o){const r={...o};for(const k of['date','promo','type','title','desc'])r[k]=str(r[k],2000);r.people=arr(r.people);r.links=arr(r.links);r.eras=r.eras==null?null:arr(r.eras);r.major=!!r.major;return r}
-function merge(base,ov,norm){const m=new Map(base.map(x=>[x.id,x]));for(const[id,o]of Object.entries(ov||{})){if(!o||typeof o!=='object')continue;const was=m.get(id);if(o._deleted){m.delete(id);continue}m.set(id,norm({...(was||{}),...o,id,factory:!!(was&&was.factory),_edited:true}))}return[...m.values()]}
+const NORMC=new WeakMap();
+function merge(base,ov,norm){const m=new Map(base.map(x=>[x.id,x])),lf=Object.keys(S.localFiles||{}).length;for(const[id,o]of Object.entries(ov||{})){if(!o||typeof o!=='object')continue;const was=m.get(id);if(o._deleted){m.delete(id);continue}
+ let c=NORMC.get(o);if(!c||c.was!==was||c.norm!==norm||c.lf!==lf){c={was,norm,lf,v:norm({...(was||{}),...o,id,factory:!!(was&&was.factory),_edited:true})};NORMC.set(o,c)}m.set(id,c.v)}return[...m.values()]}
+let rbT=0;function rebuildSoon(){if(rbT)return;rbT=setTimeout(()=>{rbT=0;rebuild();rerender()},30)}
+const COLL=(()=>{try{return new Intl.Collator()}catch(e){return{compare:(a,b)=>a.localeCompare(b)}}})();
+const sortBy=(list,key)=>list.map(r=>[key(r),r]).sort((a,b)=>COLL.compare(a[0],b[0])).map(x=>x[1]);
 let BASE_C=null,TOKC=null;
 function rebuild(){
  if(!BASE_C)BASE_C=L.content.map(normContent);schedCache=new Map();TOKC=null;setTimeout(probeYT,0);
- const content=merge(BASE_C,S.ov.content,normContent).sort((a,b)=>dkey(a).localeCompare(dkey(b)));
+ const content=sortBy(merge(BASE_C,S.ov.content,normContent),dkey);
  CAT.content=content;CAT.byId=new Map(content.map(r=>[r.id,r]));
- CAT.stars=merge(L.superstars,S.ov.superstars,normStar).sort((a,b)=>a.name.replace(/^the |"[^"]+" /i,'').localeCompare(b.name.replace(/^the |"[^"]+" /i,'')));CAT.starById=new Map(CAT.stars.map(s=>[s.id,s]));
+ CAT.stars=sortBy(merge(L.superstars,S.ov.superstars,normStar),s=>s.name.replace(/^the |"[^"]+" /i,''));CAT.starById=new Map(CAT.stars.map(s=>[s.id,s]));
  CAT.cols=merge(L.collections,S.ov.collections,normCol);CAT.colById=new Map(CAT.cols.map(c=>[c.id,c]));
  CAT.tl=merge(L.timeline,S.ov.timeline,normTl).sort((a,b)=>a.date.localeCompare(b.date));
  const cc=S.cfg.channels&&typeof S.cfg.channels.chans==='object'?S.cfg.channels.chans:{};
@@ -3381,7 +3386,7 @@ function tvItemHTML(it,r,c,row){const k=row.k,a=`class="tva-it k-${k}" data-r="$
  if(it.t==='rec'){const x=byId(it.id);if(!x)return`<div ${a}></div>`;const p=S.me.prog[x.id],pct=p&&!isDone(x.id)?Math.round((p.pct||0)*100):0,lg=tvLogo(x),full=bgFor(x,'wide'),grad=art(x.id,vEra(x),'wide');
   return`<div ${a}><span class="tva-img" ${tvBg(grad,full)}></span>${lg?`<img class="tva-lg" src="${esc(lg)}" alt="" loading="lazy">`:''}${row.play?`<span class="tva-pl">${tvIco('play')}</span>`:''}<span class="tva-cap"><b>${esc(tvCap(x).b)}</b><small>${esc(tvCap(x).s)}</small></span>${pct>1?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}${isDone(x.id)?'<span class="tva-done">Watched</span>':''}</div>`}
  if(it.t==='star'){const s_=CAT.starById.get(it.id);if(!s_)return`<div ${a}></div>`;const ph=imgSrc(s_.photo);return`<div ${a}><span class="tva-img" ${tvBg(art('star-'+s_.id,THM(s_.era),'tall'),ph?`url("${ph}")`:'')}></span>${ph?'':`<span class="tva-mono">${esc(initials(s_.name))}</span>`}<span class="tva-cap"><b>${esc(s_.name)}</b></span></div>`}
- if(it.t==='era'){const E=ERA_PAGES[it.k],lg=artImg('era.'+it.k+'.logo'),bg=artImg('era.'+it.k+'.bg');return`<div ${a}><span class="tva-img" ${tvBg(art('era-'+it.k,THM(it.k),'wide'),bg?`url("${bg}")`:'')}></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="">`:''}<span class="tva-cap"><b>${esc(E.title)}</b><small>${esc(E.years||'')}</small></span></div>`}
+ if(it.t==='era'){const E=ERA_PAGES[it.k],lg=artImg('era.'+it.k+'.logo'),bg=artImg('era.'+it.k+'.tile')||artImg('era.'+it.k+'.hero');return`<div ${a}><span class="tva-img" ${tvBg(art('era-'+it.k,THM(it.k),'wide'),bg?`url("${bg}")`:'')}></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="">`:''}<span class="tva-cap"><b>${esc(E.title)}</b><small>${esc(E.years||'')}</small></span></div>`}
  if(it.t==='col'){const c_=CAT.colById.get(it.id),first=c_&&c_.items.map(byId).find(tvOK);return`<div ${a}><span class="tva-img" ${tvBg(art('col-'+it.id,'current','wide'),first?bgFor(first,'wide'):'')}></span><span class="tva-cap"><b>${esc(c_?c_.title:'')}</b><small>${c_?c_.items.length+' titles':''}</small></span></div>`}
  if(it.t==='chan'){const ch=CAT.chans.find(x=>x.id===it.id);if(!ch)return`<div ${a}></div>`;const lv=!!(ch.live.on&&ch.live.url),n=lv?null:nowOn(ch),lg=chanLogo(ch),pct=n?Math.round(Math.min(1,(Date.now()-n.start)/Math.max(1,n.end-n.start))*100):0;
   return`<div ${a}><span class="tva-img" ${tvBg(art('chan-'+ch.id,'current','wide'),n&&n.rec?bgFor(n.rec,'wide'):'')}></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="">`:''}<span class="tva-pl">${tvIco('play')}</span><span class="tva-cap"><b>${esc(ch.name)}</b><small>${lv?'Live now':n&&n.rec?'On now: '+esc(n.rec.title):'Off air'}</small></span>${pct?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}</div>`}
@@ -3420,7 +3425,7 @@ function tvFocus(how='key'){const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)retu
 function tvHeroFor(it){const h=$('#tvhero');if(!h||!it)return;let bg='',k='',t='',m='',d='',lg='';
  if(it.t==='rec'){const r=byId(it.id);if(!r)return;bg=bgFor(r,'wide','hero');k=tvKind(r);t=r.title;m=tvMeta(r);d=r.description||'';lg=tvLogo(r)}
  else if(it.t==='star'){const s_=CAT.starById.get(it.id);if(!s_)return;const ph=imgSrc(s_.photo);bg=(ph?`url("${ph}"),`:'')+art('star-'+s_.id,THM(s_.era),'wide');k=s_.hof?'Hall of Fame':'Superstar';t=s_.name;d=s_.bio||s_.desc||''}
- else if(it.t==='era'){const E=ERA_PAGES[it.k],b=artImg('era.'+it.k+'.bg');bg=(b?`url("${b}"),`:'')+art('era-'+it.k,THM(it.k),'wide');k=E.years||'';t=E.title;d=E.tag||E.short||'';lg=artImg('era.'+it.k+'.logo')}
+ else if(it.t==='era'){const E=ERA_PAGES[it.k],b=artImg('era.'+it.k+'.hero')||artImg('era.'+it.k+'.tile');bg=(b?`url("${b}"),`:'')+art('era-'+it.k,THM(it.k),'wide');k=E.years||'';t=E.title;d=E.tag||E.short||'';lg=artImg('era.'+it.k+'.logo')}
  else if(it.t==='col'){const c_=CAT.colById.get(it.id);if(!c_)return;const f=c_.items.map(byId).find(tvOK);bg=f?bgFor(f,'wide','hero'):art('col-'+it.id,'current','wide');k='Collection · '+c_.items.length+' titles';t=c_.title;d=c_.description||c_.desc||''}
  else if(it.t==='chan'){const ch=CAT.chans.find(x=>x.id===it.id);if(!ch)return;const lv=!!(ch.live.on&&ch.live.url),n=lv?null:nowOn(ch);bg=n&&n.rec?bgFor(n.rec,'wide','hero'):art('chan-'+ch.id,'current','wide');k='Live channel';t=ch.name;m=lv?'Live now':n&&n.rec?'On now: '+n.rec.title:'Off air';d=n&&n.rec?n.rec.description||'':'';lg=chanLogo(ch)}
  else return;
@@ -4613,7 +4618,7 @@ const FB_VER='11.9.0';
 function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.async=false;sc.onload=()=>res();sc.onerror=()=>{sc.remove();rej(new Error('load '+src))};document.head.appendChild(sc)})}
 async function loadFirebase(){if(window.firebase&&window.firebase.firestore&&window.firebase.auth)return window.firebase;
  const sets=[['https://cdnjs.cloudflare.com/ajax/libs/firebase/'+FB_VER+'/','.min.js'],['https://www.gstatic.com/firebasejs/'+FB_VER+'/','.js']];
- for(const[b,ext]of sets){try{for(const f of['firebase-app-compat','firebase-auth-compat','firebase-firestore-compat'])if(!(f==='firebase-app-compat'&&window.firebase&&window.firebase.initializeApp))await loadScript(b+f+ext);if(window.firebase&&window.firebase.firestore&&window.firebase.auth)return window.firebase}catch(e){}}
+ for(const[b,ext]of sets){try{await Promise.all(['firebase-app-compat','firebase-auth-compat','firebase-firestore-compat'].filter(f=>!(f==='firebase-app-compat'&&window.firebase&&window.firebase.initializeApp)).map(f=>loadScript(b+f+ext)));if(window.firebase&&window.firebase.firestore&&window.firebase.auth)return window.firebase}catch(e){}}
  throw new Error('firebase')}
 function fbDb(fb,fs){const NP={content:16,collections:2,timeline:2,superstars:2,imports:2};
  const hash=x=>{let h=0;x=String(x);for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return Math.abs(h)};
@@ -4639,10 +4644,20 @@ function fbDb(fb,fs){const NP={content:16,collections:2,timeline:2,superstars:2,
   return{set:v=>wrap(ref.set({j:JSON.stringify(v)})),delete:()=>wrap(ref.delete()),get:()=>wrap(ref.get()).then(sn=>({exists:sn.exists,id:sn.id,data:()=>dec(sn.data())})),
    onSnapshot:(cb,err)=>ref.onSnapshot({includeMetadataChanges:true},sn=>cb({exists:sn.exists,id:sn.id,data:()=>dec(sn.data()),metadata:sn.metadata||{}}),e=>err&&err(mapErr(e)))}}
  function collection(k){
-  if(NP[k])return{onSnapshot:(cb,err)=>{const n=NP[k],got=new Array(n).fill(null),un=[];
-   const emit=()=>{if(got.includes(null))return;const docs=[];let fromCache=false;for(const g of got){fromCache=fromCache||g.c;for(const id in g.r){const v=J(g.r[id]);if(v)docs.push({id,data:()=>v})}}cb({docs,metadata:{fromCache}})};
-   for(let i=0;i<n;i++)un.push(fs.doc('packs/'+k+'-'+i).onSnapshot({includeMetadataChanges:true},sn=>{got[i]={r:(sn.exists&&sn.data()&&sn.data().r)||{},c:!!(sn.metadata&&sn.metadata.fromCache)};emit()},e=>err&&err(mapErr(e))));
-   return()=>un.forEach(u=>u())}};
+  /* A kind's records live in several pack documents. Firestore reports each pack twice on every load (the copy saved
+     on this device, then the server's) and again whenever only its sync status changes. Re-reading thousands of
+     records for each of those made slower devices freeze for up to a minute, so: each record is parsed once and kept
+     until its text changes, a report whose records are unchanged is skipped, and reports arriving together are
+     handed on as one update, flagged same:true when nothing in it changed. */
+  if(NP[k])return{onSnapshot:(cb,err)=>{const n=NP[k],got=new Array(n).fill(null),un=[],PC=new Map();let tm=0,sent=false,dirty=false;
+   const parse=(id,str)=>{const c=PC.get(id);if(c&&c.s===str)return c.v;const v=J(str);if(v&&typeof v==='object'&&v.id!==id)v.id=id;PC.set(id,{s:str,v});return v};
+   const sameR=(a,b)=>{const ka=Object.keys(a);if(ka.length!==Object.keys(b).length)return false;for(const x of ka)if(a[x]!==b[x])return false;return true};
+   const emit=()=>{tm=0;if(got.includes(null))return;const docs=[];let fromCache=false;for(const g of got){fromCache=fromCache||g.c;for(const id in g.r){const v=parse(id,g.r[id]);if(v)docs.push({id,data:()=>v})}}
+    if(PC.size>docs.length*1.5+50){const keep=new Set(docs.map(d=>d.id));for(const id of PC.keys())if(!keep.has(id))PC.delete(id)}
+    const same=sent&&!dirty;sent=true;dirty=false;cb({docs,metadata:{fromCache},same})};
+   for(let i=0;i<n;i++)un.push(fs.doc('packs/'+k+'-'+i).onSnapshot({includeMetadataChanges:true},sn=>{const r=(sn.exists&&sn.data()&&sn.data().r)||{},c=!!(sn.metadata&&sn.metadata.fromCache),o=got[i];
+    const same=!!o&&sameR(o.r,r);if(same&&o.c===c)return;if(!same)dirty=true;got[i]={r,c};if(!tm)tm=setTimeout(emit,40)},e=>err&&err(mapErr(e))));
+   return()=>{clearTimeout(tm);un.forEach(u=>u())}}};
   return{onSnapshot:(cb,err)=>fs.collection(k).onSnapshot({includeMetadataChanges:true},sn=>cb({docs:sn.docs.map(d=>({id:d.id,data:()=>dec(d.data())})),metadata:sn.metadata||{}}),e=>err&&err(mapErr(e)))}}
  async function restoreKind(k,recs){const n=NP[k],packs=Array.from({length:n},()=>({}));for(const r of recs){if(r&&r.id){const c={...r};delete c._edited;packs[hash(r.id)%n][r.id]=JSON.stringify(c)}}
   for(let i=0;i<n;i++){if(JSON.stringify(packs[i]).length>1000000){const e=new Error('too large');e.code='too_large';e.kind=k;throw e}}
@@ -4733,10 +4748,10 @@ function subscribe(db){
  const timer=setTimeout(()=>strip(S.gotCache?'Showing the copy of the catalog saved on this device. It refreshes on its own when the connection returns.':'The shared catalog can’t be reached yet, so the built-in library is showing. It updates on its own when the connection returns.'),S.host==='web'?15000:10000);
  const ok=()=>{clearTimeout(timer);strip(S.readOnly?'Read-only: your access level can view this network but not change it.':'')};
  const listen=k=>{if((S.listening=S.listening||new Set()).has(k))return;S.listening.add(k);
-  db.collection(k).onSnapshot(snap=>{(S.ovSeen=S.ovSeen||{})[k]=true;const o={};for(const d of snap.docs){const v=d.data();if(v&&typeof v==='object')o[d.id]={...v,id:d.id}}const P=PEND[k];if(P)for(const id in P){if(P[id]===DEL)delete o[id];else if(!o[id]||(o[id].updatedAt||0)<(P[id].updatedAt||0))o[id]=P[id]}S.ov[k]=o;if(!snap.metadata.fromCache)ok();else if(snap.docs.length)S.gotCache=true;rebuild();rerender()},err=>{ok();if(k==='imports'){S.listening.delete(k);return}if(err&&err.code!=='revoked')strip('Part of the shared catalog couldn’t be loaded. Showing what is available.')})};
+  db.collection(k).onSnapshot(snap=>{(S.ovSeen=S.ovSeen||{})[k]=true;if(snap.same&&S.ov[k]){if(!snap.metadata.fromCache)ok();return}const o={};for(const d of snap.docs){const v=d.data();if(v&&typeof v==='object')o[d.id]=v.id===d.id?v:{...v,id:d.id}}const P=PEND[k];if(P)for(const id in P){if(P[id]===DEL)delete o[id];else if(!o[id]||(o[id].updatedAt||0)<(P[id].updatedAt||0))o[id]=P[id]}S.ov[k]=o;if(!snap.metadata.fromCache)ok();else if(snap.docs.length)S.gotCache=true;rebuildSoon()},err=>{ok();if(k==='imports'){S.listening.delete(k);return}if(err&&err.code!=='revoked')strip('Part of the shared catalog couldn’t be loaded. Showing what is available.')})};
  S.listenKind=listen;for(const k of KINDS){if(k==='imports'&&!S.canEdit)continue;listen(k)}
  db.collection('art').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&typeof x.v==='string')o[d.id]=x.v.slice(0,400000)}S.art=o;rerender();eraBg(S.base)},()=>{});
- for(const n of['home','channels','net'])db.doc('config/'+n).onSnapshot(s=>{(S.cfgSeen=S.cfgSeen||{})[n]=true;S.cfg[n]=s.exists?s.data():null;rebuild();rerender()},()=>{})}
+ for(const n of['home','channels','net'])db.doc('config/'+n).onSnapshot(s=>{const seen=(S.cfgSeen=S.cfgSeen||{})[n],v=s.exists?s.data():null;if(seen&&JSON.stringify(v)===JSON.stringify(S.cfg[n]))return;S.cfgSeen[n]=true;S.cfg[n]=v;rebuildSoon()},()=>{})}
 async function connect(){S.host='claude';const C=window.claude;let db=null,user=null,assets=null;
  try{[db,user,assets]=await Promise.all([C.use('db'),C.use('user'),C.use('assets')].map(p=>Promise.resolve(p).catch(()=>null)))}catch(e){}
  S.user=user;S.assets=assets||null;let canEdit=false;genoSample().then(()=>{if(GN.open)genoOpen()});
