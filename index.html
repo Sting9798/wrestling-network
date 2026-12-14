@@ -1055,6 +1055,22 @@ html.tvapp:not(.tvptr) .player:has(#upnext) .p-next{opacity:0;visibility:hidden}
 .tv-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;font:800 calc(var(--u)*60)/1 var(--uf);background:#000000b0;padding:calc(var(--u)*26) calc(var(--u)*44);border-radius:calc(var(--u)*22);opacity:0;pointer-events:none}
 .tv-flash.show{animation:tvfl 1s ease forwards}
 @keyframes tvfl{0%,55%{opacity:1}100%{opacity:0}}
+/* sign in a TV with your phone */
+.tva-pair{display:flex;gap:calc(var(--u)*70);align-items:center;margin:calc(var(--u)*6) 0 calc(var(--u)*24)}
+.tva-qr{flex:none;width:calc(var(--u)*380);height:calc(var(--u)*380);background:#fff;border-radius:calc(var(--u)*22);overflow:hidden}
+.tva-qr svg{width:100%;height:100%;display:block}
+.tva-psteps{flex:1;max-width:calc(var(--u)*1200)}
+.tva-psteps ol{margin:0;padding-left:calc(var(--u)*44);font:500 calc(var(--u)*32)/1.5 var(--uf)}
+.tva-psteps li{margin-bottom:calc(var(--u)*20)}
+.tva-code{display:inline-block;font:800 calc(var(--u)*54)/1 var(--uf);letter-spacing:.08em;background:#fff;color:#000;padding:calc(var(--u)*12) calc(var(--u)*24);border-radius:calc(var(--u)*12);margin-left:calc(var(--u)*10);vertical-align:middle}
+.tva-pst{font:500 calc(var(--u)*28)/1.4 var(--uf);color:#ffffffb8;margin:calc(var(--u)*8) 0 0}
+.tva-pst.bad{color:#ff9a9a}
+.tva-pmsg{font:500 calc(var(--u)*32)/1.5 var(--uf);max-width:calc(var(--u)*1300);margin:0}
+.pair-box{margin:10px var(--pad) 48px;max-width:460px;display:flex;flex-direction:column;gap:12px}
+.pair-in{font:800 32px/1 var(--uf);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:16px 12px;border-radius:14px;border:1px solid var(--line);background:#111116;color:#fff;width:100%;box-sizing:border-box}
+.pair-in:focus{outline:2px solid var(--acc);outline-offset:2px}
+#pairst:empty{display:none}
+
 
 @media (prefers-reduced-motion:reduce){html.tvl .tile:focus-visible,html.tvl .ep:focus-visible{transform:none}}
 
@@ -2258,7 +2274,7 @@ function route(){if(S.epOpen)closeEras();
  if((m=h.match(/^s-(.+)$/))&&CAT.starById.get(m[1])){ensure();openStar(m[1],true);return}
  hideSheet();
  if(h==='mnw'){Object.assign(S.tl,{era:'mnw',year:1995,month:9,openWeek:null,autoMonth:false});location.replace('#timeline');return}
- let v=VIEWS[h]&&h!=='mnw'?h:'home';if(v==='admin'&&!S.canEdit)v='home';
+ let v=VIEWS[h]&&h!=='mnw'?h:'home';if((m=h.match(/^pair-([A-Za-z0-9-]+)$/))){S.pairCode=pairClean(m[1]);S.pairMsg='';v='pair';S.base=''}if(v==='admin'&&!S.canEdit)v='home';
  if(v!==S.base||!$('#app').innerHTML){S.base=v;renderView(true)}
 }
 const rerender=debounce(()=>{
@@ -2432,7 +2448,7 @@ function signPrompt(){if(S.host!=='web'||!S.fb||!S.fbReady||S.fbUser||S.base==='
   <div class="wb-foot"><span class="vn-links"><button class="vn-link" data-act="spclose">Not now</button></span><span class="tour-nav"><button class="btn red" data-act="spsign">Sign in with Google</button></span></div></div></div>`;
  requestAnimationFrame(()=>{el.classList.add('open');wbType(el)});setTimeout(()=>{const b=el.querySelector('[data-act=spsign]');if(b)b.focus({preventScroll:true})},80);return true}
 function spDone(){const el=$('#wb.signprompt');if(el){el.classList.remove('signprompt');wbClose();setTimeout(()=>welcomeBack(),700)}}
-function welcomeBack(force){if(tvOn())return false;if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force&&wrapPrompt())return true;if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
+function welcomeBack(force){if(tvOn()||S.base==='pair')return false;if(!force&&$('#wb.open'))return false;if(!force&&S.base!=='admin'&&S.host==='web'&&S.fb){if(!S.fbReady)return false;if(!S.fbUser&&signPrompt())return true}if(!force&&wrapPrompt())return true;if(!force){if(wbSeen()||S.base==='admin')return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false;const isNew=!(hasProf()||S.me.hist.length||Object.keys(S.me.prog).length);if(isNew){if(S.me.prefs.tourDone||(S.cfg.net&&S.cfg.net.tour===false))return false;return startTour()}if(S.me.prefs.noWelcome||(S.cfg.net&&S.cfg.net.welcome===false))return false;if(S.sheet||$('#player').classList.contains('open')||$('#modal').classList.contains('open'))return false}
  const picks=wbPicks();if(!picks.length){if(force)toast('There’s nothing to recommend yet: link some videos first.');return false}
  wbMark();const img=artImg('announcer.photo'),name=((S.cfg.net||{}).announcer||'').trim(),line=wbLines(picks),logo=artImg('brand.logo');
  let el=$('#wb');if(!el){el=document.createElement('div');el.id='wb';el.className='wb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','wb-line');document.body.appendChild(el)}
@@ -3329,11 +3345,13 @@ function tvScreen(h){const m=h.match(/^(t|s|c)-(.+)$/);
    tvRow('Your month',[{t:'fn',label:'Your '+monthName(monthKey())+' Wrapped',fn:()=>{S.wrapMk=monthKey();tvGo('wrapped')}},{t:'fn',label:'Your profile',fn:()=>tvGo('profile')}],'btn')];
   return{id:'my',nav:'my',hero:'follow',rows:rows.filter(r=>r.items.length)}}
  if(h==='tvset'){const web=S.host==='web'&&S.fb,ap=S.me.prefs.autoplay!==false,b=[];
-  if(web)b.push(S.fbUser?{t:'fn',label:'Sign out of '+(S.fbUser.email||'Google'),fn:()=>fbSignOut()}:{t:'fn',label:'Sign in with Google',fn:()=>fbSignIn()});
+  if(web)b.push(S.fbUser?{t:'fn',label:'Sign out of '+(S.fbUser.email||'Google'),fn:()=>fbSignOut()}:{t:'fn',label:'Sign in with your phone',fn:()=>tvGo('tvsign')});
   b.push({t:'fn',label:'Play the next episode automatically: '+(ap?'On':'Off'),fn:()=>{S.me.prefs.autoplay=!ap;saveMe();tvRefresh()}});
   b.push({t:'fn',label:'Show the remote tips again',fn:()=>tvHelloShow()});
   b.push({t:'fn',label:'Use the phone and computer layout',fn:()=>{tvApply(false,true);document.documentElement.classList.remove('tvapp');S.base='';const h=decodeURIComponent((location.hash||'').slice(1));if(VIEWS[h]||/^[tsc]-/.test(h))route();else location.replace('#home');setTimeout(route,0)}});
   return{id:'tvset',nav:'tvset',title:'Settings',sub:web?(S.fbUser?'Signed in as '+(S.fbUser.email||'your Google account'):'Sign in to keep My List and your progress on every screen.'):'',rows:b.map(x=>tvRow('',[x],'btn'))}}
+ if(h==='tvsign'){const u=S.fbUser;return{id:'tvsign',nav:'tvset',title:u?'You’re signed in':'Sign in with your phone',sub:u?'':'No typing with the remote. Your phone does the signing in.',html:`<div class="tva-pair" id="tvpair">${tvPairInner()}</div>`,
+  rows:[tvRow('',u?[{t:'fn',label:'Done',fn:()=>location.replace('#'+(TVA.signFrom||'home'))},{t:'fn',label:'Sign out',fn:()=>fbSignOut()}]:[{t:'fn',label:'Get a new code',fn:()=>tvPairStart()},{t:'fn',label:'Try signing in on this TV instead',fn:()=>fbPopup(true)}],'btn')]}}
  if(h==='search')return tvSearchScreen();
  return null}
 function tvTitle(r){const rows=[],pr=S.me.prog[r.id],part=!!(pr&&!isDone(r.id)&&(pr.pct||0)>.02),inL=S.me.watch.includes(r.id),ok=hasSource(r),btn=[];
@@ -3374,7 +3392,7 @@ function tvRowHTML(row,i){return`<section class="tva-row k-${row.k}${row.t?'':' 
 function tvRail(){const lg=artImg('brand.logo');return`<nav class="tva-rail" aria-label="Menu"><div class="tva-brand">${lg?`<img src="${esc(lg)}" alt="The Wrestling Network">`:'<b>TWN</b>'}</div>${TV_NAV.map(([k,l],i)=>`<div class="tva-ni${TVA.scr&&TVA.scr.nav===k?' on':''}" data-ri="${i}" role="link">${tvIco(k)}<span>${esc(l)}</span></div>`).join('')}</nav>`}
 function tvRender(){const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)return;
  host.innerHTML=`<div class="tva hero-${sc.hero||'none'}">${tvRail()}<main class="tva-main">${sc.hero?`<section class="tva-hero" id="tvhero">${sc.heroHTML||''}</section>`:`<header class="tva-head"><h1>${esc(sc.title||'')}</h1>${sc.sub?`<p>${esc(sc.sub)}</p>`:''}</header>`}
- <div class="tva-rows" id="tvrows">${sc.rows.map(tvRowHTML).join('')}${!sc.rows.length?`<p class="tva-empty">${esc(sc.empty||'Nothing here yet.')}</p>`:''}</div></main>${tvHelloHTML()}</div>`;
+ ${sc.html||''}<div class="tva-rows" id="tvrows">${sc.rows.map(tvRowHTML).join('')}${!sc.rows.length?`<p class="tva-empty">${esc(sc.empty||'Nothing here yet.')}</p>`:''}</div></main>${tvHelloHTML()}</div>`;
  if(TVA.r>=sc.rows.length)TVA.r=Math.max(0,sc.rows.length-1);
  const mem=TVA.mem[TVA.key];host.querySelectorAll('.tva-row').forEach((sec,i)=>{const tr=sec.querySelector('.tva-track'),x=mem&&mem.sl&&mem.sl[i];if(x)tr.scrollLeft=x;TVLZ.observe(sec)});
  tvPads();if(sc.hero==='follow'&&!sc.rows.length)tvHeroBlank();
@@ -3441,6 +3459,7 @@ function tvRoute(h){if(!TVM.on)return false;const pm=h.match(/^p-(.+)$/);
  if(pm){if($('#player.open'))return true;location.replace('#'+(byId(pm[1])?'t-'+pm[1]:'live'));return true}
  if($('#player.open'))closePlayer(false);
  const tm=h.match(/^t-(.+)$/),lp=TVA.lastPlayed;TVA.lastPlayed='';if(tm&&lp&&lp!==tm[1]&&TVA.playFrom===h&&byId(lp)){TVA.mem['t-'+lp]=null;location.replace('#t-'+lp);return true}
+ if(h!=='tvsign'&&TVA.pair)tvPairStop();if(h==='tvsign'&&TVA.key!=='tvsign')TVA.signFrom=TVA.key||'home';
  const sc=tvScreen(h);if(!sc){document.documentElement.classList.remove('tvapp');return false}
  if(!tvOn()){tvStop();hideSheet();if(S.sheet)try{closeSheet()}catch(e){}}
  tvSaveMem();const mem=TVA.mem[h];TVA.scr=sc;TVA.key=h;TVA.rail=false;TVA.moved=!!mem;if(mem){TVA.r=mem.r;TVA.cols={...mem.cols}}else{TVA.r=0;TVA.cols={};window.scrollTo(0,0)}
@@ -4643,13 +4662,19 @@ async function fbAuth(u){const first=!S.fbReady;S.fbReady=true;S.fbUser=u||null;
  S.canEdit=can;S.readOnly=false;if(can&&S.listenKind)S.listenKind('imports');
  if(u){try{const sn=await S.db.doc('data/users/'+u.uid+'/state').get();if(sn.exists)mergeMe(sn.data());S.meDb=true;saveMe()}catch(e){S.meDb=false}}else S.meDb=false;
  setFoot();renderNav();rerender()}
-async function fbSignIn(){const A=S.fb&&S.fb.auth;if(!A){toast('Sign-in is still loading. Try again in a moment.');return}const pv=new S.fb.fb.auth.GoogleAuthProvider();pv.setCustomParameters&&pv.setCustomParameters({prompt:'select_account'});
- try{await A.signInWithPopup(pv)}catch(e){const c=(e&&e.code)||'';
-  if(/popup-blocked|operation-not-supported/.test(c)){try{await A.signInWithRedirect(pv)}catch(e2){toast('Sign-in didn’t work ('+((e2&&e2.code)||'error')+').')}}
-  else if(c==='auth/unauthorized-domain')toast('This web address isn’t on Firebase’s list yet. In Firebase, add it under Authentication → Settings → Authorized domains.');
-  else if(!/popup-closed|cancelled-popup/.test(c))toast('Sign-in didn’t work ('+(c||'error')+').')}}
+async function fbSignIn(){const A=S.fb&&S.fb.auth;if(!A){toast('Sign-in is still loading. Try again in a moment.');return}
+ if(TVM.on){location.hash='tvsign';return}return fbPopup(false)}
+/* Google's window only. Its other method (sending the whole page to Google and back) breaks on this site in every browser
+   that partitions storage, which now includes Chrome, Safari, Firefox and TV browsers. */
+async function fbPopup(tv){const A=S.fb&&S.fb.auth;if(!A)return false;const pv=new S.fb.fb.auth.GoogleAuthProvider();pv.setCustomParameters&&pv.setCustomParameters({prompt:'select_account'});
+ try{await A.signInWithPopup(pv);return true}catch(e){const c=(e&&e.code)||'';let m='';
+  if(/popup-blocked/.test(c))m=tv?'This TV’s browser blocked Google’s sign-in window. Use your phone with the code on this screen.':'Your browser blocked Google’s sign-in window. Allow pop-ups for this site, then try again.';
+  else if(/operation-not-supported|web-storage-unsupported/.test(c))m=tv?'This TV’s browser can’t open Google’s sign-in window. Use your phone with the code on this screen.':'This browser can’t open Google’s sign-in window. Open the network in Chrome or Safari and sign in there.';
+  else if(c==='auth/unauthorized-domain')m='This web address isn’t on Firebase’s list yet. In Firebase, add it under Authentication → Settings → Authorized domains.';
+  else if(!/popup-closed|cancelled-popup/.test(c))m='Sign-in didn’t work ('+(c||'error')+').'+(tv?' Use your phone with the code on this screen.':'');
+  if(m){if(tv&&TVA.pair){TVA.pair.note=m;tvPairPaint()}else toast(m)}return false}}
 async function fbSignOut(){try{await S.fb.auth.signOut();toast('Signed out.');if(location.hash==='#admin')location.hash='home'}catch(e){}}
-const signBtn=()=>S.host==='web'&&S.fb?(S.fbUser?`<button class="linkbtn" data-act="fbsignout">Sign out</button>`:`<button class="linkbtn" data-act="fbsignin">Sign in with Google</button>`):'';
+const signBtn=()=>S.host==='web'&&S.fb?(S.fbUser?`<button class="linkbtn" data-act="fbsignout">Sign out</button> · <a class="linkbtn" href="#pair">Sign in a TV</a>`:`<button class="linkbtn" data-act="fbsignin">Sign in with Google</button>`):'';
 /* ---- backup & restore (move the whole network between hosts) ---- */
 function assetRefs(d){const ids=new Set(),re=/asset:([A-Za-z0-9_-]+)/g,str=JSON.stringify({ov:d.ov,cfg:d.cfg,art:d.art});let m;while((m=re.exec(str)))ids.add(m[1]);return[...ids]}
 async function bkPrepare(){const B=S.adm.bk=S.adm.bk||{};if(B.prep)return;B.prep=true;B.txt='';B.prog='';renderAdm();
@@ -4723,6 +4748,103 @@ async function connect(){S.host='claude';const C=window.claude;let db=null,user=
 function tryConnect(n){if(window.claude&&typeof window.claude.use==='function'){connect();return}if(FB_CFG&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)&&location.protocol!=='file:'){warm('https://cdnjs.cloudflare.com');warm('https://firestore.googleapis.com');fbConnect();return}if(n<6)setTimeout(()=>tryConnect(n+1),500);else localMode(true)}
 function tick(){if(tvOn()&&TVA.key==='live'&&!$('#player.open'))tvDirty();if(S.base==='live'&&!$('#player').classList.contains('open'))liveRefresh(false)}
 texStyles();rebuild();
+/* ---- QR codes (byte mode, error correction M, versions 1–10): drawn locally so the TV needs no outside library ---- */
+const QR=(()=>{const ECC=[0,10,16,26,18,24,16,18,22,22,26],BLK=[0,1,1,1,2,2,4,4,4,5,5];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+ const dataCw=v=>Math.floor(raw(v)/8)-ECC[v]*BLK[v];
+ const gmul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255};
+ const rsDiv=deg=>{const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){r[j]=gmul(r[j],root);if(j+1<deg)r[j]^=r[j+1]}root=gmul(root,2)}return r};
+ const rsRem=(data,div)=>{const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=gmul(c,f))}return r};
+ const align=v=>{if(v===1)return[];const n=Math.floor(v/7)+2,step=Math.ceil((v*4+4)/(n*2-2))*2,out=[6];for(let p=v*4+10;out.length<n;p-=step)out.splice(1,0,p);return out};
+ function make(text){const bytes=[...new TextEncoder().encode(text)];let v=1;for(;v<=10;v++){if(4+(v<10?8:16)+bytes.length*8<=dataCw(v)*8)break}if(v>10)throw new Error('QR: text too long');
+  const bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push((x>>>i)&1)};put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+  const cap=dataCw(v)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0xEC;cw.length<cap/8;p^=0xEC^0x11)cw.push(p);
+  const nb=BLK[v],el=ECC[v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=rsDiv(el),blocks=[];
+  for(let i=0,k=0;i<nb;i++){const d=cw.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rsRem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+  const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+  const n=v*4+17,M=[...Array(n)].map(()=>new Array(n).fill(false)),F=[...Array(n)].map(()=>new Array(n).fill(false)),set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!==2&&d!==4)}};
+  finder(3,3);finder(n-4,3);finder(3,n-4);
+  const ap=align(v),na=ap.length;for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+   for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+   for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)};
+  fmt(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const bit=((b>>>i)&1)===1,a=n-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+  let bi=0;for(let right=n-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?n-1-vert:vert;if(!F[y][x]&&bi<all.length*8){M[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)===1;bi++}}}
+  const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const apply=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASK[m](x,y))M[y][x]=!M[y][x]};
+  const score=()=>{let s=0,dark=0;for(let y=0;y<n;y++){let rx=1,ry=1;for(let x=0;x<n;x++){if(M[y][x])dark++;if(x){if(M[y][x]===M[y][x-1]){rx++;if(rx===5)s+=3;else if(rx>5)s++}else rx=1;if(M[x][y]===M[x-1][y]){ry++;if(ry===5)s+=3;else if(ry>5)s++}else ry=1}
+    if(x&&y&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x]&&M[y][x]===M[y-1][x-1])s+=3}}return s+Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10};
+  let best=0,bs=Infinity;for(let m=0;m<8;m++){apply(m);fmt(m);const sc=score();if(sc<bs){bs=sc;best=m}apply(m)}apply(best);fmt(best);return M}
+ function svg(text,dark='#000',light='#fff'){const M=make(text),n=M.length,q=4;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])d+=`M${x+q} ${y+q}h1v1h-1z`;
+  return`<svg class="qr" viewBox="0 0 ${n+q*2} ${n+q*2}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="${light}"/><path d="${d}" fill="${dark}"/></svg>`}
+ return{make,svg}})();
+
+/* ===================== SIGN IN A TV WITH YOUR PHONE =====================
+   Google's sign-in can't run inside TV browsers (they block the hand-off it needs, and typing a password with a
+   remote is miserable anyway). So the TV opens a pairing slot named after the 8-character code it shows, holding
+   only a fresh public key. On a phone you open #pair (or scan the QR code), enter the code and pick your Google
+   account; the phone locks the sign-in with the TV's key and drops it in the slot. Only that TV can open it, and
+   it signs itself in. The slot is deleted as soon as it's used. */
+const PAIR_AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const pairNew=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>PAIR_AB[x&31]).join('');
+const pairClean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+const pairFmt=c=>c.length>4?c.slice(0,4)+'-'+c.slice(4):c;
+const b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b))),b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const EC={name:'ECDH',namedCurve:'P-256'},pubJwk=async k=>{const j=await crypto.subtle.exportKey('jwk',k);return JSON.stringify({kty:j.kty,crv:j.crv,x:j.x,y:j.y})};
+const pairBase=()=>location.origin+location.pathname,pairShort=()=>(location.host+location.pathname).replace(/\/$/,'');
+/* ---------- on the TV ---------- */
+async function tvPairStart(note){tvPairStop();const P=TVA.pair={st:'wait',note:note||''};
+ if(!(S.host==='web'&&S.fb)){if(S.host==='claude'){P.st='nofb';tvPairPaint();return}P.timer=setTimeout(()=>{if(TVA.pair===P)tvPairStart(note)},700);tvPairPaint();return}
+ if(!(window.crypto&&crypto.subtle)){P.st='nocrypto';tvPairPaint();return}
+ P.code=pairNew();tvPairPaint();
+ try{P.kp=await crypto.subtle.generateKey(EC,false,['deriveKey']);const ref=S.fb.fs.doc('pair/'+P.code);await ref.set({pk:await pubJwk(P.kp.publicKey),t:Date.now()});
+  if(TVA.pair!==P){ref.delete().catch(()=>{});return}P.ref=ref;
+  P.unsub=ref.onSnapshot(sn=>{const d=sn&&sn.exists?sn.data():null;if(d&&d.box&&!P.busy)tvPairFinish(P,d.box)},()=>{});
+  P.timer=setTimeout(()=>{if(TVA.pair===P&&!P.busy)tvPairStart()},10*60000)}
+ catch(e){if(TVA.pair!==P)return;P.st=/permission/.test((e&&e.code)||'')?'rules':'err';P.note=(e&&e.code)||'';tvPairPaint()}}
+async function tvPairFinish(P,box){P.busy=true;P.st='busy';tvPairPaint();
+ try{const pk=await crypto.subtle.importKey('jwk',JSON.parse(box.epk),EC,false,[]),k=await crypto.subtle.deriveKey({name:'ECDH',public:pk},P.kp.privateKey,{name:'AES-GCM',length:256},false,['decrypt']);
+  const c=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(box.iv)},k,b64d(box.ct))));
+  await S.fb.auth.signInWithCredential(S.fb.fb.auth.GoogleAuthProvider.credential(c.id||null,c.at||null));
+  P.done=true;tvPairStop();toast('Signed in'+(c.em?' as '+c.em:'')+'. Welcome to the network!');if(TVA.key==='tvsign')location.replace('#'+(TVA.signFrom||'home'))}
+ catch(e){if(TVA.pair===P)tvPairStart('Your phone answered, but the sign-in didn’t finish ('+((e&&e.code)||'error')+'). Try again with this new code.')}}
+function tvPairStop(){const P=TVA.pair;if(!P)return;TVA.pair=null;clearTimeout(P.timer);if(P.unsub)try{P.unsub()}catch(e){}if(P.ref&&!P.done)P.ref.delete().catch(()=>{});if(P.ref&&P.done)P.ref.delete().catch(()=>{})}
+function tvPairInner(){const P=TVA.pair||{st:'wait'};
+ if(!S.fbUser&&!TVA.pair)setTimeout(()=>{if(!TVA.pair&&!S.fbUser&&TVA.key==='tvsign'&&tvOn())tvPairStart()},0);
+ if(S.fbUser&&TVA.pair&&!TVA.pair.busy)setTimeout(tvPairStop,0);
+ if(S.fbUser)return`<p class="tva-pmsg">This TV is signed in as <b>${esc(S.fbUser.email||'your Google account')}</b>. My List, your progress and Wrapped follow you here.</p>`;
+ if(P.st==='nofb')return'<p class="tva-pmsg">Signing in works on the network’s own website. Open it in your TV’s browser to sign in.</p>';
+ if(P.st==='nocrypto')return'<p class="tva-pmsg">This TV’s browser is missing the secure tools the phone hand-off needs. Try another browser on the TV.</p>';
+ if(P.st==='rules')return'<p class="tva-pmsg">Signing in with a phone needs one update in Firebase first. The site owner copies the new rules from <b>firestore.rules</b> into Firestore → Rules and clicks Publish.</p>';
+ const link=P.code?pairBase()+'#pair-'+P.code:'',st=P.st==='busy'?'Your phone answered. Signing in…':P.st==='err'?'The TV couldn’t open a sign-in slot ('+esc(P.note)+'). Choose “Get a new code” to try again.':P.code?'Waiting for your phone… This code works for 10 minutes.':'Making a code…';
+ return`<div class="tva-qr">${link?QR.svg(link):''}</div><div class="tva-psteps"><ol><li>On your phone, scan this code with the camera, or go to <b>${esc(pairShort())}/#pair</b></li><li>Enter the code <span class="tva-code">${esc(pairFmt(P.code||'········'))}</span></li><li>Tap <b>Sign in the TV</b> and choose your Google account</li></ol><p class="tva-pst${P.st==='err'||(P.note&&P.st!=='busy')?' bad':''}">${P.note&&P.st!=='busy'?esc(P.note)+' ':''}${st}</p></div>`}
+function tvPairPaint(){const el=$('#tvpair');if(el)el.innerHTML=tvPairInner()}
+/* ---------- on the phone ---------- */
+VIEWS.pair=()=>{const web=S.host==='web'&&S.fb;
+ return`<div class="page-h"><div class="grow"><h1>Sign in a TV</h1><p>Enter the code your TV shows on its sign-in screen. Your phone passes your Google sign-in to that TV, locked so only it can use it.</p></div></div>
+ <div class="pair-box">${web?`<label for="pairin" class="small muted">Code on your TV</label><input id="pairin" class="pair-in" data-on="pairin" value="${esc(pairFmt(S.pairCode||''))}" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD-EFGH" inputmode="text"><button class="btn red" data-act="pairgo">Sign in the TV</button><p class="small" id="pairst" role="status">${esc(S.pairMsg||'')}</p><p class="small muted">${S.fbUser?'You’re signed in here as '+esc(S.fbUser.email||'')+'. Google will ask you to confirm the account.':'Google will ask you to pick an account. This phone gets signed in too.'}</p>`:'<p>Signing in a TV works on the network’s own website, not inside Claude.</p>'}</div>`};
+IN.pairin=el=>{const c=pairClean(el.value);S.pairCode=c;const v=pairFmt(c);if(el.value!==v)el.value=v};
+ACT.pairgo=async()=>{const el=$('#pairin'),code=pairClean(el&&el.value),say=m=>{S.pairMsg=m;const e=$('#pairst');if(e)e.textContent=m};
+ if(code.length!==8){say('Enter all 8 letters and numbers of the code on your TV.');return}
+ if(!(window.crypto&&crypto.subtle)){say('This browser can’t do the secure hand-off. Try Chrome or Safari.');return}
+ const A=S.fb&&S.fb.auth;if(!A){say('Sign-in is still loading. Try again in a moment.');return}
+ const pv=new S.fb.fb.auth.GoogleAuthProvider();pv.setCustomParameters&&pv.setCustomParameters({prompt:'select_account'});
+ let res;try{res=S.fbUser?await S.fbUser.reauthenticateWithPopup(pv):await A.signInWithPopup(pv)}catch(e){const c=(e&&e.code)||'';
+  say(/user-mismatch/.test(c)?'Pick the same Google account you’re signed in with on this phone, or sign out here first.':/popup-closed|cancelled-popup/.test(c)?'':/popup-blocked/.test(c)?'Your browser blocked Google’s window. Allow pop-ups for this site and tap again.':'Google sign-in didn’t work ('+(c||'error')+').');return}
+ const cr=res&&res.credential;if(!cr||!(cr.idToken||cr.accessToken)){say('Google didn’t hand back a sign-in the TV can use. Try again.');return}
+ say('Sending your sign-in to the TV…');
+ try{const ref=S.fb.fs.doc('pair/'+code),sn=await ref.get(),d=sn.exists?sn.data():null;
+  if(!d||!d.pk){say('That code isn’t waiting anymore. Check your TV for its current code.');return}if(d.box){say('That code was already used. Your TV will show a new one.');return}
+  const tv=await crypto.subtle.importKey('jwk',JSON.parse(d.pk),EC,false,[]),eph=await crypto.subtle.generateKey(EC,true,['deriveKey']),
+   k=await crypto.subtle.deriveKey({name:'ECDH',public:tv},eph.privateKey,{name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),
+   ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({id:cr.idToken||null,at:cr.accessToken||null,em:(res.user&&res.user.email)||''})));
+  await ref.set({box:{epk:await pubJwk(eph.publicKey),iv:b64e(iv),ct:b64e(ct)}},{merge:true});
+  say('Done! Your TV is signing in now. You can put your phone down.');S.pairCode=''}
+ catch(e){say(/permission/.test((e&&e.code)||'')?'TV sign-in isn’t switched on in Firebase yet. The site owner needs to publish the new rules.':'That didn’t work ('+((e&&e.code)||'error')+'). Try again.')}};
+
 window.addEventListener('hashchange',route);
 tvInit();route();setFoot();tryConnect(0);
 setInterval(tick,60000);
