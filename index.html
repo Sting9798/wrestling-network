@@ -1086,6 +1086,85 @@ html.tvapp:not(.tvptr) .player:has(#upnext) .p-next{opacity:0;visibility:hidden}
 .pair-in{font:800 32px/1 var(--uf);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:16px 12px;border-radius:14px;border:1px solid var(--line);background:#111116;color:#fff;width:100%;box-sizing:border-box}
 .pair-in:focus{outline:2px solid var(--acc);outline-offset:2px}
 #pairst:empty{display:none}
+/* ===================== THE WAR ROOM ===================== */
+#war{position:fixed;inset:0;z-index:94;background:#050505;display:none;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:#fff;-webkit-user-select:none;user-select:none}
+#war.open{display:flex}
+#war.tall{justify-content:flex-start;padding-top:env(safe-area-inset-top)}
+html.warmode #genoBtn,html.warmode .tabbar{display:none!important}
+html.warmode #player{background:transparent;pointer-events:none;overflow:visible}
+html.warmode #player .p-top,html.warmode #player .p-info,html.warmode #player .p-next,html.warmode #upnext{display:none!important}
+html.warmode #player #stage{position:fixed;left:var(--wx,0);top:var(--wy,0);right:auto;bottom:auto;width:var(--ww,0);height:var(--wh,0);aspect-ratio:auto;margin:0;pointer-events:auto;z-index:1;zoom:1}
+html.warmode #stage .msg{font-size:12px;padding:8px;gap:6px}html.warmode #stage .msg h3{font-size:15px;margin:4px 0}html.warmode #stage .msg p{font-size:12px;margin:0}
+.wm-stage{position:relative;flex:none;overflow:hidden;background-color:#1b1b1b;background-image:var(--wbg,none),radial-gradient(ellipse 72% 62% at 50% 46%,#3d3d3d 0,#252525 48%,#0f0f0f 100%);background-size:cover;background-position:center;--k:1px}
+.wm-stage::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.6;background-size:calc(var(--k)*300) calc(var(--k)*300);background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wm-stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0,#7a45207a 0,#0000 20%),radial-gradient(circle at 0 0,#5a331a55 0,#0000 14%),radial-gradient(circle at 0 100%,#5a351c66 0,#0000 18%),radial-gradient(circle at 100% 100%,#4a2c1860 0,#0000 16%),linear-gradient(#0000 72%,#000000b0)}
+.wm-stage>*{position:absolute;z-index:1}
+.wm-btn{top:calc(var(--k)*16);width:calc(var(--k)*52);height:calc(var(--k)*52);min-width:34px;min-height:34px;border-radius:50%;border:2px solid #ffffff45;background:#000000a6;color:#fff;font:700 calc(var(--k)*30)/1 var(--uf);display:grid;place-items:center;cursor:pointer;padding:0;z-index:3}
+.wm-btn:hover{background:#c8161d;border-color:#c8161d}
+.wm-back{left:calc(var(--k)*16)}.wm-full{right:calc(var(--k)*16)}
+.wm-plate{padding:calc(var(--k)*5);background:linear-gradient(160deg,#a8a8a8,#3a3a3a 32%,#d8d8d8 50%,#2b2b2b 70%,#8f8f8f);clip-path:polygon(5% 0,95% 0,100% 14%,100% 86%,95% 100%,5% 100%,0 86%,0 14%)}
+.wm-plate-in{width:100%;height:100%;display:grid;place-items:center;clip-path:polygon(5% 0,95% 0,100% 14%,100% 86%,95% 100%,5% 100%,0 86%,0 14%);box-shadow:inset 0 0 calc(var(--k)*22) #000;
+ background-image:repeating-linear-gradient(45deg,#ffffff0d 0 calc(var(--k)*2),#0000 calc(var(--k)*2) calc(var(--k)*10)),repeating-linear-gradient(-45deg,#ffffff0d 0 calc(var(--k)*2),#0000 calc(var(--k)*2) calc(var(--k)*10)),linear-gradient(#2c2c2c,#141414)}
+.wm-plate-in img{max-width:86%;max-height:76%;object-fit:contain;filter:var(--lgfx,drop-shadow(0 0 0 transparent)) drop-shadow(0 calc(var(--k)*3) calc(var(--k)*4) #000)}
+.wm-name{font:900 calc(var(--k)*76)/1 var(--tf);letter-spacing:.02em}.wm-name.long{font-size:calc(var(--k)*44)}
+.wm-name.raw{color:#d0141c;-webkit-text-stroke:calc(var(--k)*2) #1a0000;text-shadow:0 calc(var(--k)*3) calc(var(--k)*4) #000}
+.wm-name.nitro{background:linear-gradient(#fff56e,#ffc400 52%,#ff6c00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--k)*2) #000}
+.wm-badge{z-index:2}
+.wm-badge-img{position:absolute;left:0;right:0;top:0;width:100%;height:calc(var(--k)*230);object-fit:contain;object-position:top}
+.wm-shield{position:absolute;left:0;right:0;top:0;height:calc(var(--k)*236);padding:calc(var(--k)*7);background:linear-gradient(170deg,#e2e2e2,#505050 28%,#f4f4f4 47%,#353535 66%,#a2a2a2);clip-path:polygon(9% 0,91% 0,100% 12%,96% 80%,84% 100%,16% 100%,4% 80%,0 12%)}
+.wm-shield-in{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;clip-path:polygon(9% 0,91% 0,100% 12%,96% 80%,84% 100%,16% 100%,4% 80%,0 12%);background:radial-gradient(ellipse at 50% 32%,#353535,#0d0d0d 78%)}
+.wm-b1,.wm-b2{background:linear-gradient(#ffffff,#c9c9c9 34%,#6d6d6d 49%,#3a3a3a 52%,#b9b9b9 78%,#f6f6f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-b1{font:800 calc(var(--k)*30)/1 var(--tf);letter-spacing:.1em;margin-top:calc(var(--k)*6)}
+.wm-b2{font:900 calc(var(--k)*138)/.92 var(--tf);letter-spacing:.02em;-webkit-text-stroke:calc(var(--k)*1.5) #000;filter:drop-shadow(0 calc(var(--k)*4) calc(var(--k)*3) #000)}
+.wm-date{position:absolute;left:calc(var(--k)*-12);right:calc(var(--k)*-12);top:calc(var(--k)*212);height:calc(var(--k)*62);display:flex;align-items:center;justify-content:center;gap:calc(var(--k)*8);background:linear-gradient(#202020,#0a0a0a);border:calc(var(--k)*3) solid #9a9a9a;border-radius:calc(var(--k)*6);box-shadow:0 calc(var(--k)*6) calc(var(--k)*14) #000}
+.wm-date span{font:italic 800 calc(var(--k)*28)/1 var(--tf);letter-spacing:.02em;color:#ececec;white-space:nowrap}
+.wm-date sup{font-size:.55em;line-height:0;vertical-align:.7em}
+.wm-wk{background:none;border:0;color:#9d9d9d;font:700 calc(var(--k)*34)/1 var(--uf);cursor:pointer;padding:0 calc(var(--k)*6);min-width:24px}
+.wm-wk:hover{color:#fff}
+.wm-tag.r{text-align:right}
+.wm-tag{font:800 calc(var(--k)*15)/calc(var(--k)*26) var(--uf);letter-spacing:.16em;color:#dadada;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden}
+.wm-tag .live{display:inline-block;width:calc(var(--k)*11);height:calc(var(--k)*11);border-radius:50%;background:#e10600;margin-right:calc(var(--k)*8);box-shadow:0 0 calc(var(--k)*8) #ff2a1a;vertical-align:middle;position:relative;top:-1px}
+.wm-frame{padding:calc(var(--k)*8);background:linear-gradient(150deg,#f4f4f4,#8b8b8b 24%,#d8d8d8 45%,#6c6c6c 70%,#cbcbcb);box-shadow:0 calc(var(--k)*8) calc(var(--k)*22) #000000c0;cursor:pointer}
+.wm-frame.act{box-shadow:0 0 0 calc(var(--k)*3) #e10600,0 0 calc(var(--k)*28) #e106008a,0 calc(var(--k)*8) calc(var(--k)*22) #000000c0}
+.wm-scr{position:relative;width:100%;height:100%;background:#000;overflow:hidden}
+.wm-poster{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.5) saturate(.85)}
+.wm-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--k)*10);text-align:center;padding:calc(var(--k)*20)}
+.wm-ov b{font:900 calc(var(--k)*46)/1 var(--tf);letter-spacing:.04em;text-shadow:0 2px 10px #000}
+.wm-ov small{font:800 calc(var(--k)*16)/1.3 var(--uf);letter-spacing:.16em;text-transform:uppercase;color:#e0e0e0;text-shadow:0 1px 4px #000}
+.wm-static{position:absolute;inset:0;background-color:#3a3a3a;background-size:calc(var(--k)*160) calc(var(--k)*160);background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.75}
+.wm-frame.none{cursor:default}
+.wm-rate{text-align:center;cursor:pointer;padding-top:calc(var(--k)*4)}
+.wm-rate b{display:block;font:italic 900 calc(var(--k)*54)/1.05 var(--tf);letter-spacing:.01em;white-space:nowrap;background:linear-gradient(#fbfbfb,#c4c4c4 46%,#7c7c7c 52%,#e8e8e8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 calc(var(--k)*3) calc(var(--k)*2) #000)}
+.wm-rate small{display:block;margin-top:calc(var(--k)*6);font:800 calc(var(--k)*15)/1.2 var(--uf);letter-spacing:.14em;text-transform:uppercase;color:#c4c4c4;text-shadow:0 1px 3px #000}
+.wm-rate small.win{color:#ffd64a}
+.wm-rate.edit b{font-size:calc(var(--k)*44);padding-top:calc(var(--k)*5);background:linear-gradient(#fff6c8,#ffd23e 50%,#d99a00 54%,#ffe68a);-webkit-background-clip:text;background-clip:text}
+.wm-clock{text-align:center;font:500 calc(var(--k)*34)/calc(var(--k)*44) var(--uf);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#f2f2f2;text-shadow:0 0 calc(var(--k)*8) #000,0 2px 3px #000;white-space:nowrap}
+.wm-win{padding:0 calc(var(--k)*14);height:calc(var(--k)*28);font:900 calc(var(--k)*15)/calc(var(--k)*28) var(--uf);letter-spacing:.16em;color:#1d1400;background:linear-gradient(#ffe891,#d4a017);border-radius:calc(var(--k)*4);box-shadow:0 2px 8px #000;white-space:nowrap;z-index:3}
+#war.kb .fo.wm-frame,html:not(.tvapp) #war:not(.kb) .wm-frame:not(.act):not(.none):hover,html.tvptr #war .wm-frame:not(.act):not(.none):hover{outline:calc(var(--k)*6) solid #fff;outline-offset:calc(var(--k)*3)}
+#war.kb .fo.wm-rate::after{content:'';position:absolute;left:22%;right:22%;bottom:calc(var(--k)*-2);height:calc(var(--k)*4);background:#fff;border-radius:2px}
+#war.kb .wm-date.fo{border-color:#fff;box-shadow:0 0 0 calc(var(--k)*3) #fff,0 calc(var(--k)*6) calc(var(--k)*14) #000}
+.wm-ctl{display:none;width:100%;max-width:640px;box-sizing:border-box;padding:14px 14px calc(14px + env(safe-area-inset-bottom));gap:10px;flex-direction:column}
+#war.tall .wm-ctl{display:flex}
+.wm-ctl .wm-row{display:flex;gap:10px}
+#war.tall .wm-btn{display:none}
+.wm-ctl button{flex:1;min-height:46px;border-radius:12px;border:1px solid #ffffff30;background:#1a1a1f;color:#fff;font:700 15px/1.2 var(--uf);letter-spacing:.03em;cursor:pointer}
+.wm-ctl button.red{background:#c8161d;border-color:#c8161d}
+.wm-ctl p{margin:0;color:#a8a8a8;font:500 13px/1.4 var(--uf);text-align:center}
+#wmpop{position:fixed;z-index:97;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);box-sizing:border-box;background:#15151a;border:1px solid #ffffff33;border-radius:16px;padding:18px 18px 16px;box-shadow:0 20px 60px #000000d0;color:#fff}
+#wmpop[hidden]{display:none}
+#wmpop h4{margin:0;font:800 17px/1.2 var(--uf);letter-spacing:.08em;text-transform:uppercase}
+#wmpop p{margin:4px 0 0;color:#aaa;font:500 13px/1.3 var(--uf)}
+#wmpop .val{font:italic 900 58px/1 var(--tf);text-align:center;margin:10px 0 8px}
+#wmpop input[type=range]{width:100%;accent-color:#e10600;height:34px}
+#wmpop .wm-row{display:flex;gap:10px;margin-top:12px}
+#wmpop button{flex:1;min-height:44px;border-radius:10px;border:1px solid #ffffff33;background:#24242b;color:#fff;font:700 15px var(--uf);cursor:pointer}
+#wmpop button.red{background:#c8161d;border-color:#c8161d}
+.h2h .wm-enter{margin-top:12px}
+/* TV: Monday Night War weeks as split cards */
+.tva-img.wkl{right:50%}.tva-img.wkr{left:50%}
+.tva-wkbar{position:absolute;left:50%;top:-10%;bottom:-10%;width:calc(var(--u)*6);transform:translateX(-50%) skewX(-10deg);background:linear-gradient(#ffe066,#ff7a00);box-shadow:0 0 calc(var(--u)*10) #000}
+.tva-wkvs{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 calc(var(--u)*42)/1 var(--tf);letter-spacing:.04em;color:#fff;text-shadow:0 0 calc(var(--u)*12) #000,0 calc(var(--u)*2) calc(var(--u)*4) #000}
+
 
 
 @media (prefers-reduced-motion:reduce){html.tvl .tile:focus-visible,html.tvl .ep:focus-visible{transform:none}}
@@ -1994,7 +2073,7 @@ const Local={get(k,d){try{const v=localStorage.getItem('rsn.'+k);return v?JSON.p
 const KINDS=['content','collections','timeline','superstars','imports'];
 const S={mode:'local',db:null,user:null,assets:null,uid:null,canEdit:true,isOwner:false,meDb:false,readOnly:false,
  ov:{content:{},collections:{},timeline:{},superstars:{},imports:{}},cfg:{home:null,channels:null,net:null},
- me:Object.assign({watch:[],stars:[],cols:[],prog:{},hist:[],prefs:{autoplay:true},profile:{}},Local.get('me',{})),reveal:new Set(),
+ me:Object.assign({watch:[],stars:[],cols:[],prog:{},hist:[],prefs:{autoplay:true},profile:{},mnw:{}},Local.get('me',{})),reveal:new Set(),
  base:'home',chan:'main',heroIdx:0,tl:{era:'mnw',year:1998,month:null,promos:[],champ:false,major:false,star:''},
  stars:{q:'',promo:'',hof:false},search:{q:'',year:'',era:'',promo:'',type:'',star:'',champ:'',avail:false},
  blocked:{},localFiles:{},art:{},qimg:null,adm:{tab:'overview',q:'',type:'',promo:'',status:'',prov:'',limit:150,ed:null,col:null,tle:null,se:null,imp:null,lock:false}};
@@ -2287,6 +2366,7 @@ const viewEra=v=>v==='home'&&ERA_PAGES[prof().homeLook]&&prof().homeLook!=='curr
 function eraBg(v){const eb=$('#erabg');if(!eb)return;const im=['current','golden','newgen','attitude','ruthless','wcw','ecw','tna','vault','timeline'].includes(v)?artImg('era.'+viewEra(v)+'.bg'):'';if(im){eb.style.backgroundImage=`url("${im}")`;eb.classList.add('on')}else eb.classList.remove('on')}
 function renderView(top){if(tvOn()){tvDirty();return}const v=VIEWS[S.base]?S.base:'home';tvStop();document.body.classList.toggle('compact',prof().layout==='compact');document.body.dataset.era=viewEra(v);eraBg(v);$('#app').innerHTML=VIEWS[v]();renderNav();afterRender(v);if(top)window.scrollTo(0,0)}
 function route(){if(S.epOpen)closeEras();
+ if(warRoute(decodeURIComponent((location.hash||'').slice(1))))return;
  if(TVM.on&&tvRoute(decodeURIComponent((location.hash||'').slice(1))||'home'))return;
  const h=decodeURIComponent((location.hash||'').slice(1))||'home';let m;
  const ensure=()=>{if(!$('#app').innerHTML)renderView(true)};
@@ -2299,6 +2379,7 @@ function route(){if(S.epOpen)closeEras();
  if(v!==S.base||!$('#app').innerHTML){S.base=v;renderView(true)}
 }
 const rerender=debounce(()=>{
+ if(WAR.on)warRender();
  if(tvOn()){tvDirty();return}
  if(S.base==='admin'&&S.adm.lock){refreshSheet();return}
  if(S.base==='live'&&TV.key&&TV.key===tvKey(curChan())&&$('#tvstage')){liveSoft();refreshSheet();return}
@@ -3029,7 +3110,7 @@ function h2h(mon){
  const side=(r,k)=>{const sid=k==='raw'?(mon>='1997-03-10'&&mon<='2001-09'?'raw-is-war':'raw'):'nitro';
   const lg=showLogo(sid,{promo:k==='raw'?'WWF':'WCW',date:mon,show:sid}),nm=k==='raw'?(sid==='raw-is-war'?'RAW IS WAR':'RAW'):'NITRO',ad=r?epDate(r):'';
   return`<div class="side">${lg?`<div class="showlogo img"><img src="${lg}" alt="${nm}"></div>`:`<div class="showlogo ${k}">${nm}</div>`}${r&&visible(r)?epCard(r):`<div class="ep none"><p>${r?(S.canEdit?`<b>${esc(r.title)}</b><br>No video linked yet.`:'Not available to watch yet.'):`No ${k==='raw'?'RAW':'Nitro'} episode ${S.canEdit?'on file':'available'} for this Monday.`}${S.canEdit?(r?`<br><button class="btn sm line" data-act="edit" data-id="${esc(r.id)}" style="margin-top:10px">Add video link</button>`:`<br><button class="btn sm line" data-act="addep" data-show="${sid}" data-date="${mon}" style="margin-top:10px">Add episode</button>`):''}</p></div>`}${ad&&ad!==mon?`<div class="small muted" style="margin-top:6px">Aired ${esc(new Date(ad+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'}))}</div>`:''}${r&&r.ratings&&r.ratings.value?`<div class="rating">RATING: ${esc(r.ratings.value)}</div>`:''}${r&&r.feats.length?`<ul class="feats">${r.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}</div>`};
- return`<div class="h2h">${side(raw,'raw')}<div class="center"><span>Monday Night War</span><b>${esc(fmtDate(mon))}</b><div class="vs">VS</div></div>${side(nit,'nitro')}</div>`}
+ return`<div class="h2h">${side(raw,'raw')}<div class="center"><span>Monday Night War</span><b>${esc(fmtDate(mon))}</b><div class="vs">VS</div>${warHas(mon)?`<button class="btn red sm wm-enter" data-act="war" data-m="${mon}">Enter the War Room</button>`:''}</div>${side(nit,'nitro')}</div>`}
 function weekEvents(mon,useFilters){const end=addDays(mon,6);
  const ev=CAT.tl.filter(e=>e.date.length===10&&e.date>=mon&&e.date<=end&&(!useFilters||tlPassE(e)));
  const pk=weekPicked(mon),items=pub().filter(r=>r.date>=mon&&r.date<=end&&!pk.has(r.id)&&!otherWeekEp(r,mon)&&(!useFilters||tlPassR(r)));
@@ -3209,7 +3290,7 @@ function embedSrc(plan,o={}){try{const u=new URL(plan.src);if(/youtube/.test(u.h
 const YTL=new Map(),YTI=new Map();
 window.addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d||typeof d!=='object')return;
  for(const[ifr,cb]of YTI){if(ifr.contentWindow===e.source&&(d.event==='infoDelivery'||d.event==='initialDelivery')&&d.info&&typeof d.info==='object'){try{cb(d.info)}catch(x){}}}
- for(const[ifr,cb]of YTL){if(ifr.contentWindow===e.source){ifr._api=true;if(d.info&&typeof d.info==='object'&&typeof d.info.currentTime==='number')ifr._t=d.info.currentTime;if(d.event==='onError'){const c=Number(d.info);if(c&&c!==ifr._err){ifr._err=c;if(ifr._onErr)try{ifr._onErr(c)}catch(x){}}break}let st=null;if(d.event==='onStateChange')st=d.info;else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')st=d.info.playerState;if(typeof st==='number'&&st!==ifr._st){ifr._st=st;cb(st)}break}}});
+ for(const[ifr,cb]of YTL){if(ifr.contentWindow===e.source){ifr._api=true;if(d.info&&typeof d.info==='object'&&typeof d.info.currentTime==='number')ifr._t=d.info.currentTime;if(d.info&&typeof d.info==='object'&&typeof d.info.duration==='number'&&d.info.duration>0)ifr._d=d.info.duration;if(ifr._d&&ifr._t!=null&&d.event==='infoDelivery')ytProg(ifr);if(d.event==='onError'){const c=Number(d.info);if(c&&c!==ifr._err){ifr._err=c;if(ifr._onErr)try{ifr._onErr(c)}catch(x){}}break}let st=null;if(d.event==='onStateChange')st=d.info;else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')st=d.info.playerState;if(typeof st==='number'&&st!==ifr._st){ifr._st=st;if(st===0&&ifr._d){ifr._ended=true;ytProg(ifr,true)}else if(st===1)ifr._ended=false;cb(st)}break}}});
 function ytListen(ifr,cb,onErr){YTL.set(ifr,cb);if(onErr)ifr._onErr=onErr;const ping=()=>{try{ifr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'rsn',channel:'widget'}),'*')}catch(e){}};ping();const t1=setTimeout(ping,900),t2=setTimeout(ping,2600);return()=>{YTL.delete(ifr);clearTimeout(t1);clearTimeout(t2)}}
 function ytCmd(ifr,func,args=[]){try{ifr.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}}
 function frameInto(box,plan,o,cb){let host='';try{host=new URL(plan.src).host}catch(e){}let done=false,blocked=false;const ifr=document.createElement('iframe');
@@ -3368,9 +3449,9 @@ function tvScreen(h){const m=h.match(/^(t|s|c)-(.+)$/);
  if(m){if(m[1]==='t'){const r=byId(m[2]);return r&&(S.canEdit||visible(r))?tvTitle(r):null}if(m[1]==='s'){const s_=CAT.starById.get(m[2]);return s_?tvStar(s_):null}const c=CAT.colById.get(m[2]);return c?tvCol(c):null}
  const P=()=>pub().filter(tvOK);
  if(h==='home'){const now=new Date(),md=now.toISOString().slice(5,10),hero=(CAT.home.hero||[]).map(byId).filter(tvOK),otd=P().filter(r=>(r.date||'').slice(5,10)===md).sort(asc);
-  const doy=d=>(+d.slice(5,7))*31+(+d.slice(8,10)),today=(now.getMonth()+1)*31+now.getDate(),war=MNW_MONS.filter(m_=>Math.abs(doy(m_)-today)<=3).flatMap(m_=>[weekPick(m_,'raw'),weekPick(m_,'nitro')]).filter(tvOK).sort(asc);
+  const doy=d=>(+d.slice(5,7))*31+(+d.slice(8,10)),today=(now.getMonth()+1)*31+now.getDate(),war=MNW_MONS.filter(m_=>Math.abs(doy(m_)-today)<=3&&warHas(m_));
   const rows=[tvRow('Continue watching',tvCont().map(tvRec),'tile',30,true),tvRow('Next episodes for you',tvNextUp().map(tvRec),'tile',12,true),tvYearRow(),tvRow('Featured',hero.map(tvRec)),tvRow('On this day',otd.map(tvRec)),
-   tvRow('This week in the Monday Night War',war.map(tvRec)),tvRow('My List',S.me.watch.map(byId).filter(tvOK).map(tvRec)),tvRow('Browse the eras and companies',[...WWE_ERAS,...CO_ORDER].map(tvEraCard).concat([{t:'go',to:'years',label:'Year by Year',sub:'Every year in the order it aired'}]),'card')];
+   tvRow('This week in the Monday Night War',war.map(tvWk),'card'),tvRow('My List',S.me.watch.map(byId).filter(tvOK).map(tvRec)),tvRow('Browse the eras and companies',[...WWE_ERAS,...CO_ORDER].map(tvEraCard).concat([{t:'go',to:'years',label:'Year by Year',sub:'Every year in the order it aired'}]),'card')];
   for(const k of ['attitude','golden','wcw','newgen','ruthless','ecw','current','tna']){const L_=P().filter(r=>vEra(r)===k);if(L_.length)rows.push(tvRow(ERA_PAGES[k].title,uniq([...(ERA_PAGES[k].hero||[]).map(byId).filter(tvOK),...tvFeat(L_)]).slice(0,24).map(tvRec)))}
   rows.push(tvRow('Collections',CAT.cols.filter(c=>c.items.some(id=>tvOK(byId(id)))).slice(0,30).map(c=>({t:'col',id:c.id})),'card'));
   rows.push(tvRow('Recently added',[...P()].sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)).slice(0,24).map(tvRec)));
@@ -3385,8 +3466,7 @@ function tvScreen(h){const m=h.match(/^(t|s|c)-(.+)$/);
  if(h==='vault'){const P_=P(),rows=VCATS.map(([k,t])=>tvRow(t,P_.filter(r=>vaultCat(r)===k).sort(asc).map(tvRec),'tile',80));rows.push(tvRow('From the archive',P_.filter(r=>vEra(r)==='vault').sort(asc).map(tvRec),'tile',80));
   for(const f of ['WWE','WCW','ECW','TNA','Other'])rows.push(tvRow(FAMN[f],tvFeat(P_.filter(r=>famOf(r.promo)===f)).map(tvRec),'tile',60));
   return{id:'vault',nav:'vault',hero:'follow',rows:rows.filter(r=>r.items.length)}}
- if(h==='timeline'){const rows=[];for(let y=1995;y<=2001;y++)for(const[a,b,lbl]of[['01','06','January to June'],['07','12','July to December']]){const ms=MNW_MONS.filter(m_=>m_.slice(0,4)==String(y)&&m_.slice(5,7)>=a&&m_.slice(5,7)<=b);
-   const eps=uniq(ms.flatMap(m_=>[weekPick(m_,'raw'),weekPick(m_,'nitro')]).filter(tvOK)).sort(asc);if(eps.length)rows.push(tvRow(`${y} · ${lbl}`,eps.map(tvRec),'tile',60))}
+ if(h==='timeline'){const rows=[];for(let y=1995;y<=2001;y++)for(const[a,b,lbl]of[['01','06','January to June'],['07','12','July to December']]){const ms=MNW_MONS.filter(m_=>m_.slice(0,4)==String(y)&&m_.slice(5,7)>=a&&m_.slice(5,7)<=b&&warHas(m_));if(ms.length)rows.push(tvRow(`${y} · ${lbl}`,ms.map(tvWk),'card',60))}
   return{id:'timeline',nav:'timeline',hero:'follow',rows,empty:'No RAW or Nitro episodes from 1995 to 2001 have videos yet.'}}
  if(h==='superstars'){const rows=[tvRow('Hall of Fame',CAT.stars.filter(s_=>s_.hof).map(tvStarIt),'star',80)];for(const k of [...WWE_ERAS,'wcw','ecw','tna']){const L_=CAT.stars.filter(s_=>s_.era===k);if(L_.length)rows.push(tvRow(ERA_PAGES[k].title,L_.map(tvStarIt),'star',80))}
   return{id:'superstars',nav:'superstars',hero:'follow',rows:rows.filter(r=>r.items.length)}}
@@ -3406,7 +3486,7 @@ function tvScreen(h){const m=h.match(/^(t|s|c)-(.+)$/);
  if(h==='search')return tvSearchScreen();
  return null}
 function tvTitle(r){const rows=[],pr=S.me.prog[r.id],part=!!(pr&&!isDone(r.id)&&(pr.pct||0)>.02),inL=S.me.watch.includes(r.id),ok=hasSource(r),btn=[];
- if(ok)btn.push({t:'fn',label:part?'Resume':'Play',icon:'play',fn:()=>tvPlay(r,{})});if(ok&&part)btn.push({t:'fn',label:'Start over',fn:()=>tvPlay(r,{restart:true})});if(ok&&r.year&&r.type!=='live')btn.push({t:'fn',label:'Watch '+r.year+' from here',fn:()=>tvPlayYear(r.year,r.id)});
+ if(ok)btn.push({t:'fn',label:part?'Resume':'Play',icon:'play',fn:()=>tvPlay(r,{})});if(ok&&part)btn.push({t:'fn',label:'Start over',fn:()=>tvPlay(r,{restart:true})});if(ok&&r.year&&r.type!=='live')btn.push({t:'fn',label:'Watch '+r.year+' from here',fn:()=>tvPlayYear(r.year,r.id)});if(/^(raw|raw-is-war|nitro)$/.test(r.show||'')){const ed=epDate(r),wm=ed&&wkMon(ed);if(wm&&MNW_MONS.includes(wm)&&warHas(wm))btn.push({t:'fn',label:'Enter the War Room',fn:()=>{WAR.deep=false;warOpen(wm,true);tvGo('war-'+wm)}})}
  btn.push({t:'fn',label:inL?'✓ In My List':'+ My List',fn:()=>{meToggle('watch',r.id);tvRefresh()}});if(!ok)btn.unshift({t:'fn',label:'No video yet',fn:()=>{}});rows.push(tvRow('',btn,'btn'));
  const sq=seqFor(r),ids=sq.ids||[],i=ids.indexOf(r.id);if(ids.length>1&&i>=0){const around=ids.slice(Math.max(0,i-3),i+30).map(byId).filter(x=>x&&(x.id===r.id||tvOK(x)));if(around.length>1)rows.push({...tvRow(sq.label||'Episodes',around.map(tvRec),'tile',40),start:around.findIndex(x=>x.id===r.id)})}
  if(ok&&r.year&&r.type!=='live'){const yq=yearQueue(r.year,[]),j=yq.findIndex(x=>x.id===r.id);if(j>=0&&yq.length>1){const around=yq.slice(Math.max(0,j-3),j+30);rows.push({...tvRow(r.year+' in broadcast order',around.map(tvRec),'tile',40,true),start:around.findIndex(x=>x.id===r.id),year:r.year})}}
@@ -3439,6 +3519,8 @@ function tvItemHTML(it,r,c,row){const k=row.k,a=`class="tva-it k-${k}${it.t==='e
   return`<div ${a}><span class="tva-img" ${tvBg(art('chan-'+ch.id,'current','wide'),n&&n.rec?bgFor(n.rec,'wide'):'')}></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="">`:''}<span class="tva-pl">${tvIco('play')}</span><span class="tva-cap"><b>${esc(ch.name)}</b><small>${lv?'Live now':n&&n.rec?'On now: '+esc(n.rec.title):'Off air'}</small></span>${pct?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}</div>`}
  if(it.t==='yr'){const L_=tvYears().get(it.y)||[],rep=tvYearRep(L_),done=L_.filter(r=>isDone(r.id)).length,pct=L_.length?Math.round(done/L_.length*100):0,grad=art('yr-'+it.y,rep?vEra(rep):'current','wide');
   return`<div ${a}><span class="tva-img" ${tvBg(grad,rep?bgFor(rep,'wide'):'')}></span><span class="tva-shade"></span><span class="tva-yr">${it.y}</span><span class="tva-cap"><b>${L_.length} title${L_.length===1?'':'s'}</b><small>${done?done+' watched':'In the order it aired'}</small></span>${pct?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}</div>`}
+ if(it.t==='wk'){const r=warRec(it.m,'raw'),n=warRec(it.m,'nitro'),my=warMy(it.m),w=warWin(it.m),g=art('wk-'+it.m,'mnw','wide');
+  return`<div ${a}><span class="tva-img wkl" ${tvBg(g,r?bgFor(r,'wide'):'')}></span><span class="tva-img wkr" ${tvBg(g,n?bgFor(n,'wide'):'')}></span><span class="tva-shade"></span><span class="tva-wkbar"></span><span class="tva-wkvs">VS</span><span class="tva-cap"><b>${esc(fmtDate(it.m))}</b><small>${my.raw||my.nitro?'Your ratings '+(my.raw?(+my.raw).toFixed(1):'–')+' · '+(my.nitro?(+my.nitro).toFixed(1):'–'):esc(warName(it.m,'raw'))+' vs NITRO'}</small></span>${w&&w!=='draw'?`<span class="tva-done">${esc(warName(it.m,w))} won</span>`:''}</div>`}
  if(it.t==='go')return`<div ${a}><span class="tva-img" style='background-image:${art('go-'+it.to,'attitude','wide')}'></span><span class="tva-shade"></span><span class="tva-yr sm">${esc(it.label)}</span><span class="tva-cap"><small>${esc(it.sub||'')}</small></span></div>`;
  if(it.t==='key')return`<div ${a}>${esc(it.label||it.ch)}</div>`;
  if(it.t==='fn')return`<div ${a}>${it.icon?tvIco(it.icon):''}<span>${esc(it.label)}</span></div>`;
@@ -3458,7 +3540,7 @@ const TVSEEN=new Set(),tvImg=el=>{if(el&&el.dataset.bg){TVSEEN.add(el.dataset.bg
 const tvBg=(grad,full)=>!full||full===grad?`style='background-image:${grad}'`:TVSEEN.has(full)?`style='background-image:${full}'`:`style='background-image:${grad}' data-bg='${full}'`;
 const TVLZ='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;TVLZ.unobserve(e.target);const tr=e.target.querySelector('.tva-track');if(!tr)continue;const w=tr.clientWidth,x=tr.scrollLeft;
  tr.querySelectorAll('.tva-img[data-bg]').forEach(el=>{const p=el.parentElement;if(p.offsetLeft<x+w*1.6&&p.offsetLeft+p.offsetWidth>x-w*.3)tvImg(el)})}},{rootMargin:'400px 0px'}):{observe:sec=>sec.querySelectorAll('.tva-img[data-bg]').forEach(tvImg)};
-function tvNear(sec,c){const its=sec.querySelectorAll('.tva-it');for(let i=Math.max(0,c-2);i<Math.min(its.length,c+8);i++)tvImg(its[i].querySelector('.tva-img[data-bg]'))}
+function tvNear(sec,c){const its=sec.querySelectorAll('.tva-it');for(let i=Math.max(0,c-2);i<Math.min(its.length,c+8);i++)its[i].querySelectorAll('.tva-img[data-bg]').forEach(tvImg)}
 function tvPads(){document.querySelectorAll('#tvapp .tva-row').forEach(sec=>{const tr=sec.querySelector('.tva-track');sec.classList.toggle('can-l',tr.scrollLeft>4);sec.classList.toggle('can-r',tr.scrollLeft+tr.clientWidth<tr.scrollWidth-4)})}
 /* move the highlight; how = 'key' (scroll it into place), 'instant' (same, no animation), 'hover'/'none' (pointer: never move the page under the cursor) */
 function tvFocus(how='key'){const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)return;const root=host.querySelector('.tva');if(!root)return;host.querySelectorAll('.f').forEach(e=>e.classList.remove('f'));
@@ -3481,6 +3563,8 @@ function tvHeroFor(it){const h=$('#tvhero');if(!h||!it)return;let bg='',k='',t='
  else if(it.t==='yr'){const L_=tvYears().get(it.y)||[],rep=tvYearRep(L_),done=L_.filter(r=>isDone(r.id)).length,pp=L_.filter(r=>r.type==='ppv'||r.type==='ple').slice(0,4).map(r=>r.title);
   bg=rep?bgFor(rep,'wide','hero'):art('yr-'+it.y,'current','wide');k='Year by Year';t=String(it.y);m=L_.length+' titles · '+done+' watched';d=pp.length?'Includes '+pp.join(', ')+(L_.length>pp.length?' and more':'')+', all in the order it aired.':'Every show from '+it.y+' in the order it aired.'}
  else if(it.t==='go'){bg=art('go-'+it.to,'attitude','wide');k='Browse';t=it.label;d=it.sub||''}
+ else if(it.t==='wk'){const r=warRec(it.m,'raw'),n=warRec(it.m,'nitro'),w=warWin(it.m),x=n||r;bg=x?bgFor(x,'wide','hero'):art('wk-'+it.m,'mnw','wide');k='Monday Night War';t=new Date(it.m+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+  m=warName(it.m,'raw')+' vs NITRO'+(w?' · Your winner: '+(w==='draw'?'a draw':warName(it.m,w)):'');d=[r&&r.title,n&&n.title].filter(Boolean).join('  vs  ')+'. Press OK to watch both in the War Room.'}
  else{const sc=TVA.scr;if(sc&&sc.heroHTML)h.innerHTML=sc.heroHTML;return}
  h.innerHTML=`<div class="tva-bd" style='background-image:${bg}'></div><div class="tva-info">${lg?`<img class="tva-hlogo" src="${esc(lg)}" alt="">`:''}<small>${esc(k)}</small><h1>${esc(t)}</h1>${m?`<p class="tva-meta">${esc(m)}</p>`:''}<p class="tva-desc">${esc(d)}</p></div>`;const hl=h.querySelector('.tva-hlogo');if(hl&&hl.complete&&hl.naturalWidth)lgApply(hl)}
 /* ---------- the remote ---------- */
@@ -3498,12 +3582,12 @@ function tvaKey(dir,ok,back,mk){TVA.prevKey=TVA.lastKey;TVA.lastKey=Date.now();i
  tvFocus();return true}
 function tvRailOpen(){TVA.rail=true;const n=TV_NAV.findIndex(x=>x[0]===(TVA.scr&&TVA.scr.nav));TVA.ri=n>=0?n:1}
 function tvAct(it,row){if(it.t==='rec'){const r=byId(it.id);if(row&&row.year&&r&&hasSource(r))tvPlayYear(row.year,r.id);else if(row&&row.play&&r&&hasSource(r))tvPlay(r,{});else tvGo('t-'+it.id)}
- else if(it.t==='yr')tvGo('yr-'+it.y);else if(it.t==='go')tvGo(it.to);
+ else if(it.t==='yr')tvGo('yr-'+it.y);else if(it.t==='go')tvGo(it.to);else if(it.t==='wk'){WAR.deep=false;warOpen(it.m,true);tvGo('war-'+it.m)}
  else if(it.t==='star')tvGo('s-'+it.id);else if(it.t==='col')tvGo('c-'+it.id);else if(it.t==='era')tvGo(it.k);else if(it.t==='fn')it.fn();
  else if(it.t==='chan'){const ch=CAT.chans.find(x=>x.id===it.id);if(!ch)return;if(ch.live.on&&ch.live.url){TVA.playFrom=TVA.key;playLive(ch.id);tvMarkPlay();setTimeout(()=>tvOv(true,true),500)}else{const n=nowOn(ch);if(n&&n.rec)tvPlay(n.rec,{offset:Math.max(0,Math.floor((Date.now()-n.start)/1000))});else toast('Nothing is on this channel right now.')}}
  else if(it.t==='key'){if(it.ch==='DEL')TVA.q=TVA.q.slice(0,-1);else if(it.ch==='CLR')TVA.q='';else if(TVA.q.length<40&&!(it.ch===' '&&(!TVA.q||TVA.q.endsWith(' '))))TVA.q+=it.ch;tvRefresh()}}
 function tvGo(h){const cur=decodeURIComponent((location.hash||'').slice(1))||'home';if(cur===h){route();return}location.hash=h}
-const tvItKey=it=>it?it.t+':'+(it.id||it.k||it.y||it.to||it.ch||it.label||''):'';
+const tvItKey=it=>it?it.t+':'+(it.id||it.k||it.y||it.m||it.to||it.ch||it.label||''):'';
 function tvSaveMem(){if(!TVA.key)return;const sl={};document.querySelectorAll('#tvapp .tva-row').forEach((sec,i)=>{const x=sec.querySelector('.tva-track').scrollLeft;if(x)sl[i]=x});TVA.mem[TVA.key]={r:TVA.r,cols:{...TVA.cols},y:scrollY,sl}}
 /* redraw the screen you're on with fresh data and keep the highlight on the same tile, even if rows moved */
 function tvRefresh(){if(!TVA.key||!tvOn())return;const old=TVA.scr,sc=tvScreen(TVA.key);if(!sc){route();return}const orow=old&&old.rows[TVA.r],okey=orow&&tvItKey(orow.items[TVA.cols[TVA.r]||0]);
@@ -3649,7 +3733,7 @@ function mountEmbed(plan){const r=PL.cur||PL.rec,st=$('#stage');let host='';try{
  const base={kind:'player',prov:plan.p,vid:plan.p==='youtube'?(r.providerId||''):'',title:String(r.title||'').slice(0,80),v:D.v,variant:D.v!=null?YTV[D.v].n:''};const logged=new Set(),log=(outcome,x={})=>{if(logged.has(outcome))return;logged.add(outcome);diagLog({...base,outcome,loaded:D.loaded,api:D.api,state:D.state,err:D.err,ms:Date.now()-D.t0,...x})};
  const fallback=why=>{if(plan.p!=='youtube'||PL.plan!==plan)return false;const from=ytSess;if(!ytNextVariant())return false;log('fallback',{why,to:YTV[ytSess].n});const np={...plan,tries:D.tries,force:true};closePlayerMedia();toast(`YouTube\u2019s ${YTV[from].n} didn\u2019t work here. Trying the ${YTV[ytSess].n}\u2026`);mountPlan(np);return true};
  pstat('loading');msgBox(`<div class="spin"></div><p style="margin-top:14px">Loading the ${esc(prov)} player…</p>`);
- const f=frameInto(st,plan,{autoplay:!plan.noauto,mute:false,start:PL.ctx.offset||0,title:r.title+' – '+prov+' player'},{
+ const f=frameInto(st,plan,{autoplay:!plan.noauto,mute:false,start:PL.ctx.offset||ytResumeAt(),title:r.title+' – '+prov+' player'},{
   blocked:()=>{D.blocked=true;log('blocked');pstat('blocked');blockedMsg(plan);autoCompat('blocked')},
   loaded:ifr=>{D.loaded=true;setNoFrames(false);st.querySelectorAll('.msg').forEach(m=>m.remove());pstat('embedded');
    if(plan.p==='youtube'&&YTV[D.v]&&!YTV[D.v].api){log('loaded-basic');pstat('basic');return}
@@ -3662,7 +3746,7 @@ function countdown(label,go,rec){let n=15;PL.go=go;clearInterval(PL.cd);const st
  el.innerHTML=`${rec?`<span class="un-img" style='background-image:${bgFor(rec,'wide')}'></span>`:''}<div class="un-b"><small>Up next in <b id="cd">${n}</b></small><b class="un-t">${esc(label)}</b><span class="un-bar"><i id="cdbar"></i></span><span class="un-acts"><button class="btn red sm" data-act="pgo">Play now</button><button class="btn line sm" data-act="pcancel">Cancel</button></span></div>`;
  st.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('#cdbar');if(b)b.style.width='100%'}));if(TVM.on){const b=el.querySelector('[data-act=pgo]');if(b)b.focus({preventScroll:true})}
  PL.cd=setInterval(()=>{n--;const c=$('#cd');if(c)c.textContent=n;if(n<=0){clearInterval(PL.cd);go()}},1000)}
-function playerEnded(){if(PL.ctx.live)return;const np=PL.part+1;if((PL.rec.parts||[]).length>=np){countdown(PL.rec.title+' · Part '+(np+1),()=>openPlayer(PL.rec,{...PL.ctx,part:np,offset:0,restart:true,queue:PL.queue,noLog:true}),PL.rec);return}
+function playerEnded(){if(PL.ctx.war){warEnded();return}if(PL.ctx.live)return;const np=PL.part+1;if((PL.rec.parts||[]).length>=np){countdown(PL.rec.title+' · Part '+(np+1),()=>openPlayer(PL.rec,{...PL.ctx,part:np,offset:0,restart:true,queue:PL.queue,noLog:true}),PL.rec);return}
  const n=nextIdx(1);if(n>=0&&S.me.prefs.autoplay!==false){const nx=qRec(n);countdown(nx.title,()=>stepPlayer(1),nx)}}
 function blockedMsg(plan,quick){const r=PL.cur||PL.rec,prov=PROVIDERS[plan.p]||'provider';
  msgBox(`<span class="pill warn">Embedded playback blocked</span><h3>The ${esc(prov)} player can’t run here</h3><p>${plan.p==='rumble'||plan.p==='archive'?'Claude, which hosts this network, doesn’t allow '+(plan.p==='rumble'?'Rumble’s':'Internet Archive’s')+' player inside the pages it hosts. Only YouTube videos play here, so a YouTube copy will play inside the network. On the network’s own website this video plays inside the page.':`${quick?'Earlier in this visit, ':''}this page’s environment refused to load players from other sites, so nothing is playing.`} The video is still available on ${esc(prov)}.${plan.direct?' A direct file is also on record.':''}</p><div class="acts" style="justify-content:center">${extBtn(r)}${plan.direct?'<button class="btn line" data-act="pdirect">Try the direct file</button>':''}<button class="btn line" data-act="pretry">Try the embedded player again</button></div>`)}
@@ -3679,7 +3763,7 @@ function mountVideo(plan){const r=PL.cur||PL.rec,st=$('#stage');st.innerHTML='';
  v.addEventListener('error',()=>{v.remove();pstat('failed');autoCompat('failed');msgBox(`<span class="pill bad">Can’t play this file</span><h3>This video file didn’t load</h3><p>${plan.local?'The local file couldn’t be decoded by this browser.':'The file may be missing, in a format this browser can’t play, or blocked by this page’s security rules.'} Nothing is playing.</p><div class="acts" style="justify-content:center">${extBtn(r)}</div>`)});
  v.src=plan.src;st.appendChild(v);PL.vid=v}
 function saveProg(force,ended){const v=PL.vid,r=PL.rec;if(!v||PL.ctx.draft||PL.ctx.live)return;const d=v.duration||0;if(!d||!isFinite(d))return;const n=Date.now();if(!force&&n-PL.last<5000)return;PL.last=n;S.me.prog[r.id]={t:ended?d:v.currentTime,d,pct:ended?1:v.currentTime/d,ts:n};saveMe()}
-function closePlayerMedia(){clearInterval(PL.cd);if(PL.vid){saveProg(true);PL.vid.pause();PL.vid.removeAttribute('src');PL.vid.load();PL.vid=null}PL.clean.forEach(f=>{try{f()}catch(e){}});PL.clean=[];const st=$('#stage');if(st)st.innerHTML=''}
+function closePlayerMedia(){clearInterval(PL.cd);{const f=$('#stage iframe');if(f&&f._d)try{ytProg(f,true)}catch(e){}}if(PL.vid){saveProg(true);PL.vid.pause();PL.vid.removeAttribute('src');PL.vid.load();PL.vid=null}PL.clean.forEach(f=>{try{f()}catch(e){}});PL.clean=[];const st=$('#stage');if(st)st.innerHTML=''}
 function closePlayer(toDetails){wtFlush();closePlayerMedia();PL.go=null;$('#player').classList.remove('open');$('#player').innerHTML='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  document.body.style.overflow=S.sheet?'hidden':'';const r=PL.rec;
  if(toDetails&&r&&!PL.ctx.draft&&!PL.ctx.live&&byId(r.id))openTitle(r.id);if(S.base==='my'||S.base==='home')rerender();else if(S.base==='live'){const y=window.scrollY;renderView(false);window.scrollTo(0,y)}}
@@ -4407,7 +4491,7 @@ function slotHTML(slot,label,hint,kind,cur){const v=cur!==undefined?imgSrc(cur):
 function artAdmHTML(){const t=S.adm.artTab||'sections';
  const tabs=[['sections','Section logos & backgrounds'],['nav','Top bar logos'],['welcome','Announcer & Geno AI'],['categories','Category images'],['shows','Show & channel logos']];
  let b='';
- if(t==='sections')b=Object.entries(ERA_PAGES).map(([k,e])=>`<div class="artsec"><h3>${esc(e.title)}</h3><div class="slots">${slotHTML('era.'+k+'.logo','Logo','Shown on the section hero and its Explore the Eras tile. PNG or SVG with transparency works best.','logo')}${slotHTML('era.'+k+'.bg','Page background','Fills the page behind this section, darkened so text stays readable.','bg')}${slotHTML('era.'+k+'.hero','Hero image','Replaces the generated art in the section’s big banner.','')}${slotHTML('era.'+k+'.tile','Section tile image','Used on the Explore the Eras tile on Home.','')}</div></div>`).join('');
+ if(t==='sections')b=Object.entries(ERA_PAGES).map(([k,e])=>`<div class="artsec"><h3>${esc(e.title)}</h3><div class="slots">${slotHTML('era.'+k+'.logo','Logo','Shown on the section hero and its Explore the Eras tile. PNG or SVG with transparency works best.','logo')}${slotHTML('era.'+k+'.bg','Page background','Fills the page behind this section, darkened so text stays readable.','bg')}${slotHTML('era.'+k+'.hero','Hero image','Replaces the generated art in the section’s big banner.','')}${slotHTML('era.'+k+'.tile','Section tile image','Used on the Explore the Eras tile on Home.','')}</div></div>`).join('')+`<div class="artsec"><h3>Monday Night War · War Room</h3><div class="slots">${slotHTML('mnw.badge','Center badge','Replaces the drawn badge above the date in the War Room. A PNG with a transparent background works best.','logo')}${slotHTML('mnw.bg','Background','Fills the War Room behind the logos and screens; texture shows through.','bg')}</div></div>`;
  else if(t==='nav')b=`<p class="small muted" style="margin-top:0">Logos in the top bar and the Eras and Companies menus sit greyed out until someone hovers over or taps them, and the current page\u2019s logo stays lit. Sections use their section logo automatically; add one here only to use a different logo in the bar. Anything without a logo shows its name. Wide, transparent PNG or SVG logos look best.</p><div class="artsec"><h3>Network logo</h3><div class="slots">${slotHTML('brand.logo','The Wrestling Network','Replaces the name in the top bar','logo')}</div></div><div class="artsec"><h3>Top bar</h3><div class="slots">${[...NAV,['admin','Admin'],...[...WWE_ERAS,...CO_ERAS].map(k=>[k,ERA_PAGES[k].title])].map(([k,l])=>{const where=WWE_ERAS.includes(k)?'Eras menu':CO_ERAS.includes(k)?'Companies menu':'Top bar';return slotHTML('nav.'+k+'.logo',l,ERA_PAGES[k]?where+(artImg('era.'+k+'.logo')?' \u00B7 using the section logo now':' \u00B7 no section logo yet'):MENUS[k]?'The '+MENUS[k].label+' button in the top bar':'Shown in the top bar','logo')}).join('')}</div></div>`;
  else if(t==='welcome'){const N=S.cfg.net||{};b=`<p class="small muted" style="margin-top:0">Geno AI is the announcer as a help chat: viewers tap the round button in the corner to ask for picks, something new or a specific match. New viewers get a short guided tour from the announcer: where to watch, how to search and how to get the most from the network. When a viewer comes back, the announcer greets them by name with their top three picks, based on what they\u2019ve watched and their profile. It shows once per visit, and viewers can switch it off for themselves.</p><div class="artsec"><h3>Announcer</h3><div class="slots">${slotHTML('announcer.photo','Announcer image','A cut-out PNG with a transparent background looks best. It stands large beside the dialogue box, like a character in a story game.','logo')}</div><div class="fg" style="margin-top:12px"><div class="f"><label for="wb-side">Announcer stands on the</label><select id="wb-side" class="inp" data-on="wbside"><option value="left" ${N.annSide!=='right'?'selected':''}>Left (text on the right)</option><option value="right" ${N.annSide==='right'?'selected':''}>Right (text on the left)</option></select></div><div class="f"><label for="wb-name">Name on the plate</label><input id="wb-name" class="inp" data-on="wbname" maxlength="40" value="${esc(N.announcer||'')}" placeholder="Backstage"></div><div class="f"><span class="lab">Message</span><label class="chk"><input type="checkbox" data-on="wbon" ${N.welcome!==false?'checked':''}> Show the welcome back message</label><label class="chk"><input type="checkbox" data-on="touron" ${N.tour!==false?'checked':''}> Give new viewers the guided tour</label><label class="chk"><input type="checkbox" data-on="genoon" ${N.geno!==false?'checked':''}> Show the Geno AI chat button</label><label class="chk"><input type="checkbox" data-on="genoai" ${N.genoAi!==false?'checked':''}> Let Geno use Claude for open questions (otherwise instant picks only)</label></div></div><div class="acts"><button class="btn red" data-act="wbpreview">Preview welcome back</button><button class="btn line" data-act="tourstart">Preview the tour</button></div></div>`}
  else if(t==='categories'){const grp={};for(const[id,v]of Object.entries(L.series)){(grp[v[1]]=grp[v[1]]||[]).push([id,v[0]])}
@@ -4795,7 +4879,8 @@ function mergeMe(m){if(!m||typeof m!=='object')return;const M=S.me,u=(a,b)=>uniq
  if(m.wt&&typeof m.wt==='object'){const W=M.wt=M.wt||{};for(const[mk,o]of Object.entries(m.wt)){if(!o||typeof o!=='object')continue;const T=W[mk]=W[mk]||{};for(const[id,v]of Object.entries(o))if(typeof v==='number'&&v>(T[id]||0))T[id]=v}}
  const pr=m.prog&&typeof m.prog==='object'?{...m.prog}:{};for(const[k,v]of Object.entries(M.prog)){if(!pr[k]||(v.ts||0)>(pr[k].ts||0))pr[k]=v}M.prog=pr;
  const seen=new Set();M.hist=[...(Array.isArray(m.hist)?m.hist:[]),...M.hist].filter(x=>x&&typeof x.id==='string').sort((a,b)=>(b.ts||0)-(a.ts||0)).filter(x=>{const k=x.id+'|'+x.ts;if(seen.has(k))return false;seen.add(k);return true}).slice(0,250);
- if(m.prefs&&typeof m.prefs==='object')M.prefs={...M.prefs,...m.prefs};if(m.profile&&typeof m.profile==='object'&&(m.profile.at||0)>((M.profile||{}).at||0))M.profile=m.profile;if(!M.yr&&m.yr&&typeof m.yr==='object')M.yr=m.yr}
+ if(m.prefs&&typeof m.prefs==='object')M.prefs={...M.prefs,...m.prefs};if(m.profile&&typeof m.profile==='object'&&(m.profile.at||0)>((M.profile||{}).at||0))M.profile=m.profile;if(!M.yr&&m.yr&&typeof m.yr==='object')M.yr=m.yr;
+ if(m.mnw&&typeof m.mnw==='object'){const W=M.mnw=M.mnw||{};for(const[k,v]of Object.entries(m.mnw))if(v&&typeof v==='object'&&(!W[k]||(v.ts||0)>(W[k].ts||0)))W[k]=v}}
 function loadLocalOverlays(){for(const k of KINDS){const v=Local.get('ov.'+k,{});S.ov[k]=v&&typeof v==='object'?v:{}}S.cfg.home=Local.get('cfg.home',null);S.cfg.channels=Local.get('cfg.channels',null);S.cfg.net=Local.get('cfg.net',null);const a=Local.get('art',{});S.art=a&&typeof a==='object'?a:{}}
 function localMode(canEdit){S.mode='local';S.db=null;loadLocalOverlays();S.canEdit=canEdit;rebuild();setFoot();renderNav();rerender()}
 function subscribe(db){
@@ -4913,6 +4998,129 @@ ACT.pairgo=async()=>{const el=$('#pairin'),code=pairClean(el&&el.value),say=m=>{
   await ref.set({box:{epk:await pubJwk(eph.publicKey),iv:b64e(iv),ct:b64e(ct)}},{merge:true});
   say('Done! Your TV is signing in now. You can put your phone down.');S.pairCode=''}
  catch(e){say(/permission/.test((e&&e.code)||'')?'TV sign-in isn’t switched on in Firebase yet. The site owner needs to publish the new rules.':'That didn’t work ('+((e&&e.code)||'error')+'). Try again.')}};
+
+/* ===================== THE WAR ROOM =====================
+   One Monday of the Monday Night War on one screen, on every device: the RAW logo plate on the left, Nitro on the
+   right, the date badge in the middle, both shows in their own framed screens, the ratings underneath and the clock
+   of the night between them. The show you're watching plays inside its frame with the network's real player (so
+   history, progress, watch time and Wrapped all count); press the other screen to switch, and each show picks up
+   where you left it. Rate each show out of 10 and the higher score wins your night. */
+const WAR={on:false,m:'',side:'raw',pos:{},logged:{},f:{z:'scr',s:'raw'},rv:null,clk:0,kb:false,deep:false,ps:''};
+const warStart=(s,m)=>s==='raw'?21*60:(m>='1996-05-27'?20*60:21*60);
+const warRec=(m,s)=>{const r=weekPick(m,s);return r&&visible(r)?r:null};
+const warPlayable=r=>!!r&&hasSource(r);
+const warOther=s=>s==='raw'?'nitro':'raw';
+const warSid=(m,s)=>s==='raw'?(m>='1997-03-10'&&m<='2001-09'?'raw-is-war':'raw'):'nitro';
+const warLogo=(m,s)=>{const sid=warSid(m,s);return showLogo(sid,{promo:s==='raw'?'WWF':'WCW',date:m,show:sid})};
+const warName=(m,s)=>s==='raw'?(warSid(m,s)==='raw-is-war'?'RAW IS WAR':'RAW'):'NITRO';
+const warMy=m=>((S.me.mnw||{})[m])||{};
+const warWin=m=>{const y=warMy(m);return y.raw&&y.nitro?(y.raw>y.nitro?'raw':y.nitro>y.raw?'nitro':'draw'):''};
+const warHas=m=>warPlayable(warRec(m,'raw'))||warPlayable(warRec(m,'nitro'));
+function warDateHTML(m){const d=new Date(m+'T12:00:00Z'),n=d.getUTCDate(),suf=n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th';
+ return`${d.toLocaleDateString('en-US',{month:'long',timeZone:'UTC'}).toUpperCase()} ${n}<sup>${suf}</sup> ${d.getUTCFullYear()}`}
+const warFmtT=sec=>{sec=Math.max(0,Math.floor(sec||0));const h=Math.floor(sec/3600),mi=Math.floor(sec%3600/60),s_=sec%60;return(h?h+':'+String(mi).padStart(2,'0'):mi)+':'+String(s_).padStart(2,'0')};
+function warClock(s,sec){let t=(warStart(s,WAR.m)*60+Math.floor(sec||0))%86400;let h=Math.floor(t/3600);const mi=Math.floor(t%3600/60),s_=t%60,ap=h>=12?'PM':'AM';h=h%12||12;return`${h}:${String(mi).padStart(2,'0')}:${String(s_).padStart(2,'0')} ${ap}`}
+function warCur(){if(!$('#player.open')||!PL.rec||!PL.ctx||!PL.ctx.war)return null;if(PL.vid)return PL.vid.currentTime||0;const f=$('#stage iframe');return f&&typeof f._t==='number'?f._t:null}
+function warPlace(r){if(!r)return 0;if(WAR.pos[r.id]!=null)return WAR.pos[r.id];const p=S.me.prog[r.id];return p&&p.t>10&&p.pct<.97?p.t:0}
+/* which show to start: one you're part-way through, else whichever went on the air first that night */
+function warPick(m){const r=warRec(m,'raw'),n=warRec(m,'nitro'),pr=warPlayable(r),pn=warPlayable(n),mid=x=>{const p=x&&S.me.prog[x.id];return!!(p&&p.pct>.02&&p.pct<.97)};
+ if(pr&&mid(r)&&!(pn&&mid(n)&&(S.me.prog[n.id].ts||0)>(S.me.prog[r.id].ts||0)))return'raw';if(pn&&mid(n))return'nitro';
+ if(pn&&!isDone(n.id)&&warStart('nitro',m)<warStart('raw',m))return'nitro';if(pr&&!isDone(r.id))return'raw';if(pn&&!isDone(n.id))return'nitro';return''}
+function warHTML(){const m=WAR.m,my=warMy(m),badge=artImg('mnw.badge'),bg=artImg('mnw.bg'),playing=!!$('#player.open')&&PL.ctx&&PL.ctx.war,F=WAR.f,win=warWin(m);
+ const P=(x,y,w,h)=>`left:calc(var(--k)*${x});top:calc(var(--k)*${y});width:calc(var(--k)*${w});height:calc(var(--k)*${h})`;
+ const side=s=>{const r=warRec(m,s),lg=warLogo(m,s),act=playing&&WAR.side===s,ok=warPlayable(r),tr=r&&r.ratings&&r.ratings.value,ur=my[s],pos=warPlace(r),nm=warName(m,s),
+  ad=r?epDate(r):'',oth=ad&&ad!==m?new Date(ad+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}).toUpperCase():'',x=s==='raw'?37:655,ed=F.z==='rate'&&F.s===s&&WAR.rv!=null;
+  const plate=`<div class="wm-plate" style="${P(s==='raw'?130:864,92,286,144)}"><div class="wm-plate-in">${lg?`<img src="${esc(lg)}" alt="${esc(nm)}">`:`<b class="wm-name ${s}${nm.length>6?' long':''}">${esc(nm)}</b>`}</div></div>`;
+  const status=act?'<i class="live"></i>NOW WATCHING':!ok?'':isDone(r.id)?'WATCHED':pos>10?'PAUSED AT '+warFmtT(pos):'NOT STARTED';
+  const tag=`<div class="wm-tag${s==='nitro'?' r':''}" style="${P(s==='raw'?x+4:x+24,252,560,26)}">${status}${oth?` · AIRED ${oth}`:''}</div>`;
+  const ov=ok?(act?'':`<span class="wm-ov"><b>${pos>10&&!isDone(r.id)?'❚❚ '+warFmtT(pos):'▶'}</b><small>${TVM.on&&!TVA.ptr?'Press OK to switch':'Tap to switch'} to ${esc(nm)}</small></span>`)
+   :`<span class="wm-static"></span><span class="wm-ov"><b>${r?'NO VIDEO YET':'NO '+(s==='raw'?'RAW':'NITRO')+' THIS WEEK'}</b>${r?`<small>${esc(r.title)}</small>`:''}</span>`;
+  const frame=`<div class="wm-frame${act?' act':''}${ok?'':' none'}${F.z==='scr'&&F.s===s?' fo':''}" style="${P(x,282,588,331)}" data-wact="scr" data-s="${s}" role="button" aria-label="${esc((act?'Now watching ':'Switch to ')+nm)}"><div class="wm-scr" id="wms-${s}">${ok?`<span class="wm-poster" style='background-image:${bgFor(r,'wide')}'></span>`:''}${ov}</div></div>`;
+  const val=ed?WAR.rv:ur,rate=`<div class="wm-rate${ed?' edit':''}${F.z==='rate'&&F.s===s?' fo':''}" style="${P(x+79,622,430,92)}" data-wact="rate" data-s="${s}" role="button" aria-label="Rate ${esc(nm)}"><b>${ed?'◀ ':''}RATING: ${val?(+val).toFixed(1):'—'}${ed?' ▶':''}</b><small${win===s?' class="win"':''}>${ed?'Left and right to score · OK to save':win===s?'★ Your winner':win==='draw'&&ur?'A draw':ur?'Your score out of 10':'Rate it out of 10'}${tr&&!ed?` · TV rating ${esc(tr)}`:''}</small></div>`;
+  return plate+tag+frame+rate};
+ const t=warCur(),clk=WAR.side&&(t!=null||warRec(m,WAR.side))?warClock(WAR.side,t!=null?t:warPlace(warRec(m,WAR.side))):'';
+ const other=warName(m,warOther(WAR.side));
+ return`<div class="wm-stage"${bg?` style='--wbg:url("${esc(bg)}")'`:''}>
+ <button class="wm-btn wm-back" data-wact="back" aria-label="Leave the War Room">‹</button><button class="wm-btn wm-full" data-wact="full" aria-label="Full screen">⛶</button>
+ ${side('raw')}${side('nitro')}
+ <div class="wm-badge" style="${P(432,0,416,300)}">${badge?`<img class="wm-badge-img" src="${esc(badge)}" alt="The Monday Night War">`:`<div class="wm-shield"><div class="wm-shield-in"><span class="wm-b1">THE MONDAY NIGHT</span><span class="wm-b2">WAR</span></div></div>`}
+  <div class="wm-date${F.z==='date'?' fo':''}"><button class="wm-wk" data-wact="wk" data-d="-1" aria-label="Previous Monday">‹</button><span>${warDateHTML(m)}</span><button class="wm-wk" data-wact="wk" data-d="1" aria-label="Next Monday">›</button></div></div>
+ <div class="wm-clock" id="wmclock" style="${P(500,648,280,44)}">${clk}</div></div>
+ <div class="wm-ctl"><p>Tap a screen to switch shows · tap a rating to score it</p><button class="red" data-wact="switch">⇄ Switch to ${esc(other)}</button>
+ <div class="wm-row"><button data-wact="rate" data-s="raw">Rate ${esc(warName(m,'raw'))}</button><button data-wact="rate" data-s="nitro">Rate NITRO</button></div>
+ <div class="wm-row"><button data-wact="wk" data-d="-1">‹ Previous Monday</button><button data-wact="wk" data-d="1">Next Monday ›</button></div><button data-wact="back">Leave the War Room</button></div>`}
+function warRender(){const el=$('#war');if(!el||!WAR.on)return;el.classList.toggle('kb',WAR.kb);el.innerHTML=warHTML();warFit();setTimeout(lgAll,0)}
+function warFit(){const el=$('#war'),st=el&&el.querySelector('.wm-stage');if(!st)return;const W=innerWidth,H=innerHeight,tall=W<900&&H-W*9/16>220;el.classList.toggle('tall',tall);
+ const w=Math.floor(Math.min(W,(tall?H-230:H)*16/9));st.style.width=w+'px';st.style.height=Math.floor(w*9/16)+'px';st.style.setProperty('--k',(w/1280)+'px');warPlaceStage()}
+function warPlaceStage(){const s=$('#wms-'+WAR.side),p=$('#player');if(!s||!p)return;const r=s.getBoundingClientRect();
+ p.style.setProperty('--wx',r.left+'px');p.style.setProperty('--wy',r.top+'px');p.style.setProperty('--ww',r.width+'px');p.style.setProperty('--wh',r.height+'px')}
+window.addEventListener('resize',()=>{if(WAR.on)warFit()});
+function warOpen(m,auto){if(!m)return;if(!MNW_MONS.includes(m)){const w=wkMon(m);if(MNW_MONS.includes(w))m=w}
+ const fresh=!WAR.on||WAR.m!==m;WAR.m=m;WAR.on=true;if(fresh){WAR.pos={};WAR.logged={};WAR.rv=null}
+ let el=$('#war');if(!el){el=document.createElement('div');el.id='war';el.setAttribute('role','dialog');el.setAttribute('aria-label','The Monday Night War');document.body.appendChild(el)}
+ if(!$('#wmpop')){const p=document.createElement('div');p.id='wmpop';p.hidden=true;p.setAttribute('role','dialog');document.body.appendChild(p)}
+ el.classList.add('open');document.documentElement.classList.add('warmode');document.body.style.overflow='hidden';
+ const s=warPick(m);WAR.side=s||(warPlayable(warRec(m,'raw'))?'raw':'nitro');WAR.f={z:'scr',s:WAR.side};warRender();
+ clearInterval(WAR.clk);WAR.clk=setInterval(warTick,500);
+ if(auto&&s)warPlay(s);
+ if(!Local.get('war-hint','')){Local.set('war-hint','1');setTimeout(()=>toast(TVM.on&&!TVA.ptr?'Left and right pick a screen, OK switches shows, down rates the show, up changes the week.':'Tap a screen to switch shows, and tap a rating to score it.'),900)}}
+function warClose(){if(!WAR.on)return;WAR.on=false;clearInterval(WAR.clk);warPop(false);
+ if($('#player.open')&&PL.ctx&&PL.ctx.war){const c=warCur();if(c!=null&&PL.rec)WAR.pos[PL.rec.id]=c;closePlayer(false);TVA.lastPlayed=''}
+ document.documentElement.classList.remove('warmode');const el=$('#war');if(el){el.classList.remove('open');el.innerHTML=''}document.body.style.overflow=S.sheet?'hidden':''}
+function warLeave(){if(/^#war-/.test(location.hash)){if(WAR.deep){WAR.deep=false;location.replace('#'+(TVM.on?'timeline':'mnw'))}else history.back()}else warClose()}
+function warRoute(h){const m=(String(h||'').match(/^war-(\d{4}-\d{2}-\d{2})$/)||[])[1];if(m){if(!(WAR.on&&WAR.m===m)){WAR.deep=!WAR.on;warOpen(m,false)}return true}if(WAR.on)warClose();return false}
+function warPlay(s){const r=warRec(WAR.m,s);if(!warPlayable(r))return false;const cur=warCur();if(cur!=null&&PL.rec)WAR.pos[PL.rec.id]=cur;
+ WAR.side=s;WAR.f={z:'scr',s};const off=warPlace(r);
+ openPlayer(r,{war:true,queue:[r.id],offset:off>5?off:0,restart:off<=5&&isDone(r.id),noLog:!!WAR.logged[r.id]});WAR.logged[r.id]=true;warRender();return true}
+function warWeek(d){let i=MNW_MONS.indexOf(WAR.m);if(i<0)return;do{i+=d}while(i>=0&&i<MNW_MONS.length&&!warHas(MNW_MONS[i]));if(i<0||i>=MNW_MONS.length){toast(d>0?'That’s the last Monday with a show to watch.':'That’s the first Monday with a show to watch.');return}
+ const was=!!($('#player.open')&&PL.ctx&&PL.ctx.war);if(was){const c=warCur();if(c!=null&&PL.rec)WAR.pos[PL.rec.id]=c;closePlayer(false)}
+ const m=MNW_MONS[i];WAR.m=m;WAR.pos={};WAR.logged={};WAR.rv=null;location.replace('#war-'+m);const s=warPick(m);WAR.side=s||(warPlayable(warRec(m,'raw'))?'raw':'nitro');WAR.f={z:WAR.f.z==='date'?'date':'scr',s:WAR.side};warRender();if(was&&s)warPlay(s)}
+function warTick(){if(!WAR.on)return;const c=$('#wmclock'),t=warCur();if(c&&WAR.side){const r=warRec(WAR.m,WAR.side);c.textContent=t!=null?warClock(WAR.side,t):r?warClock(WAR.side,warPlace(r)):''}if(t!=null&&PL.rec)WAR.pos[PL.rec.id]=t;warPlaceStage()}
+function warEnded(){const r=PL.rec,ef=$('#stage iframe');if(ef)ef._ended=true;if(r){WAR.pos[r.id]=0;const p=S.me.prog[r.id]||{};S.me.prog[r.id]={...p,pct:1,t:p.d||p.t||0,ts:Date.now()};saveMe()}
+ const o=warOther(WAR.side),orr=warRec(WAR.m,o);
+ if(warPlayable(orr)&&!isDone(orr.id)){toast(`${warName(WAR.m,WAR.side)} is over. Switching to ${warName(WAR.m,o)}.`);setTimeout(()=>{if(WAR.on)warPlay(o)},2500);return}
+ const my=warMy(WAR.m),un=['raw','nitro'].find(s=>warPlayable(warRec(WAR.m,s))&&!my[s]);warRender();
+ if(un){toast('That’s the night. Rate the shows to crown your winner.');if(TVM.on&&!TVA.ptr){WAR.kb=true;WAR.f={z:'rate',s:un};WAR.rv=5;warRender()}else warPop(un)}}
+function warSaveRate(s,v){const m=WAR.m,M=S.me.mnw=S.me.mnw||{},o={...(M[m]||{})};if(v==null)delete o[s];else o[s]=Math.max(1,Math.min(10,Math.round(v*2)/2));o.ts=Date.now();M[m]=o;saveMe();
+ const w=warWin(m);if(v!=null&&w)toast(w==='draw'?'A draw on '+fmtDate(m)+'.':'Your winner on '+fmtDate(m)+': '+warName(m,w)+'.');warRender();if(tvOn())tvDirty()}
+function warPop(s){const p=$('#wmpop');if(!p)return;if(!s){p.hidden=true;p.innerHTML='';WAR.ps='';return}const my=warMy(WAR.m),v=my[s]||5;WAR.ps=s;
+ p.innerHTML=`<h4>Rate ${esc(warName(WAR.m,s))}</h4><p>${esc(fmtDate(WAR.m))} · out of 10</p><div class="val" id="wmval">${v.toFixed(1)}</div><input type="range" min="1" max="10" step="0.5" value="${v}" id="wmrng" aria-label="Your rating out of 10"><div class="wm-row"><button data-wact="popx">Cancel</button>${my[s]?'<button data-wact="popclear">Clear</button>':''}<button class="red" data-wact="popsave">Save</button></div>`;
+ p.hidden=false;const r=$('#wmrng');r.addEventListener('input',()=>{$('#wmval').textContent=(+r.value).toFixed(1)});setTimeout(()=>{try{r.focus()}catch(e){}},30)}
+/* the remote, a keyboard, a pointer and touch */
+function warKey(dir,ok,back,mk){WAR.kb=true;const F=WAR.f,my=warMy(WAR.m);
+ if(F.z==='rate'&&WAR.rv!=null){if(dir==='l'||dir==='r'){WAR.rv=Math.max(1,Math.min(10,WAR.rv+(dir==='r'?.5:-.5)));warRender();return true}
+  if(ok){const v=WAR.rv;WAR.rv=null;F.z='scr';warSaveRate(F.s,v);return true}if(back||dir==='u'){WAR.rv=null;F.z='scr';warRender();return true}return true}
+ if(mk==='pp'){if($('#player.open'))tvToggle();else warPlay(F.s);return true}
+ if(mk==='rw'||mk==='ff'){if($('#player.open'))tvSeek(mk==='rw'?-10:30);return true}
+ if(back){warLeave();return true}
+ if(F.z==='date'){if(dir==='l'||dir==='r'){warWeek(dir==='r'?1:-1);return true}if(dir==='d'){F.z='scr';warRender()}return true}
+ if(dir==='l'||dir==='r'){F.s=dir==='l'?'raw':'nitro';warRender();return true}
+ if(dir==='u'){F.z='date';warRender();return true}
+ if(dir==='d'){if(warRec(WAR.m,F.s)){F.z='rate';WAR.rv=my[F.s]||5;warRender()}return true}
+ if(ok){if(F.s!==WAR.side||!($('#player.open')&&PL.ctx&&PL.ctx.war)){if(!warPlay(F.s))toast('There’s nothing to play on that screen.')}else tvToggle();return true}
+ return false}
+window.addEventListener('keydown',e=>{if(!WAR.on||$('#modal.open'))return;const k=e.key,kc=e.keyCode,t=e.target,pop=$('#wmpop');
+ if(pop&&!pop.hidden){if(k==='Escape'||kc===10009||kc===461){warPop(false);e.preventDefault();e.stopImmediatePropagation()}else if(k==='Enter'&&WAR.ps&&!(t&&t.tagName==='BUTTON')){const r=$('#wmrng');warSaveRate(WAR.ps,r?+r.value:5);warPop(false);e.preventDefault();e.stopImmediatePropagation()}return}
+ if(t&&t.matches&&t.matches('input,textarea,select'))return;
+ const dir={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[k]||({37:'l',39:'r',38:'u',40:'d'})[kc]||'',ok=k==='Enter'||k==='Select'||kc===13||kc===23,
+  back=k==='Escape'||k==='GoBack'||k==='BrowserBack'||kc===10009||kc===461||(kc===8&&!(t&&t.isContentEditable)),mk=tvMediaKey(k,kc)||(k===' '?'pp':'');
+ if(!(dir||ok||back||mk))return;if(warKey(dir,ok,back,mk)){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('click',e=>{if(!WAR.on)return;const b=e.target.closest&&e.target.closest('#war [data-wact],#wmpop [data-wact]');if(!b)return;e.preventDefault();WAR.kb=false;const a=b.dataset.wact,s=b.dataset.s;
+ if(a==='scr'){WAR.f={z:'scr',s};if(s!==WAR.side||!($('#player.open')&&PL.ctx&&PL.ctx.war)){if(!warPlay(s))toast('There’s nothing to play on that screen.')}else tvToggle()}
+ else if(a==='rate'){if(!warRec(WAR.m,s)){toast('There’s no '+warName(WAR.m,s)+' this week to rate.');return}warPop(s)}
+ else if(a==='switch'){const o=warOther(WAR.side);if(!warPlay(o))toast('There’s no '+warName(WAR.m,o)+' to switch to this week.')}
+ else if(a==='back')warLeave();else if(a==='full'){if($('#player.open'))ACT.pfull();else toast('Start a show first.')}
+ else if(a==='wk')warWeek(+b.dataset.d);
+ else if(a==='popsave'){const r=$('#wmrng');warSaveRate(WAR.ps,r?+r.value:5);warPop(false)}else if(a==='popclear'){warSaveRate(WAR.ps,null);warPop(false)}else if(a==='popx')warPop(false)});
+ACT.war=el=>{const m=el.dataset.m;if(!m)return;WAR.deep=false;warOpen(m,true);location.hash='war-'+m};
+/* YouTube now remembers where you stopped (it used to for video files only), so Resume and the War Room's
+   switching both pick up at the right spot */
+let ytPT=0;
+function ytProg(ifr,force){const r=PL.rec;if(!r||!PL.ctx||PL.ctx.draft||PL.ctx.live||PL.part||(r.parts||[]).length||!byId(r.id))return;const st=$('#stage');if(!st||!st.contains(ifr)||!ifr._d)return;
+ const n=Date.now();if(!force&&n-ytPT<8000)return;const t=ifr._ended?ifr._d:Math.min(ifr._t||0,ifr._d);if(!force&&t<5)return;ytPT=n;const pct=t/ifr._d;S.me.prog[r.id]={...(S.me.prog[r.id]||{}),t,d:ifr._d,pct:pct>=.97?1:pct,ts:n};saveMe()}
+function ytResumeAt(){const r=PL.rec;if(!r||!PL.ctx||PL.ctx.restart||PL.ctx.draft||PL.ctx.live||PL.part||(r.parts||[]).length)return 0;const p=S.me.prog[r.id];return p&&p.d&&p.t>10&&p.pct<.97?Math.max(0,p.t-3):0}
+/* ---------- TV: Monday Night War weeks as cards ---------- */
+const tvWk=m=>({t:'wk',m});
 
 window.addEventListener('hashchange',route);
 tvInit();route();setFoot();tryConnect(0);
