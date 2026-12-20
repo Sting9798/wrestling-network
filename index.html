@@ -4464,13 +4464,15 @@ const NUMP='(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|tw
 const BJUNK=/\[[^\]]*\]|\((?:[^)]*\b(?:rip|1080p?|720p?|480p?|x26[45]|hevc|hdtv|web-?dl|dvd|full ?screen|widescreen)\b[^)]*)\)|\b(?:dvd-?rip|web-?rip|web-?dl|bd-?rip|br-?rip|hdtv|pdtv|x26[45]|h\.?26[45]|hevc|aac|ac3|1080p|720p|480p|576p|60fps|30fps|remastered hd)\b/ig;
 function epInfo(raw){
  let t=String(raw||'').replace(/\.(mp4|m4v|webm|mkv|avi|mov|mpe?g|wmv|flv|ogv|ts|vob)$/i,'').replace(/_+/g,' ').replace(BJUNK,' ').replace(/\s+/g,' ').trim();
+ t=t.replace(/\bS\s*(\d{1,2})\s+E\s+(\d{1,3})\b/gi,'S$1E$2').replace(/\bS\s+(\d{1,2})\s*E(\d{1,3})\b/gi,'S$1E$2');
  const o={s:0,e:0,d:0,c:0,p:0,n:0,base:'',ep:'',cand:'',candRest:'',rest:'',has:false,clean:t};if(!t)return o;
  const hits=[],hit=(m,f,k)=>{if(!m)return false;hits.push([m.index,m.index+m[0].length,k||'']);f(m);return true};
  const I=s=>new RegExp(s,'i');
  hit(t.match(/\bS(\d{1,2})\s*[.\- ]?\s*E(?:p(?:isode)?)?\s*(\d{1,3})\b/i),m=>{o.s=+m[1];o.e=+m[2]})
   ||hit(t.match(/\b(\d{1,2})x(\d{2,3})\b/),m=>{o.s=+m[1];o.e=+m[2]});
  if(!o.s)hit(t.match(I(`\\b(?:season|series|ssn)\\s*#?\\s*${NUMP}\\b`)),m=>{o.s=numOf(m[1])})||hit(t.match(I(`\\b${NUMP.replace('(\\d{1,3}|','(\\d{1,2}(?:st|nd|rd|th)|')}\\s+season\\b`)),m=>{o.s=numOf(m[1].replace(/\D+$/,''))||numOf(m[1])});
- if(!o.e)hit(t.match(I(`\\b(?:episode|epi|ep)\\.?\\s*#?\\s*${NUMP}\\b`)),m=>{o.e=numOf(m[1])});
+ if(!o.e)hit(t.match(I(`\\b(?:episode|epi|ep)\\.?\\s*#?\\s*${NUMP}\\b`)),m=>{o.e=numOf(m[1])})||hit(t.match(/(?:^|[\s\-_(\[.,])E\s?(\d{1,3})(?=$|[\s\-_)\].,:|])/i),m=>{o.e=+m[1]})||hit(t.match(/(?:^|\s)#\s?(\d{1,3})\b/),m=>{o.e=+m[1]});
+ if(!o.s)hit(t.match(/(?:^|[\s\-_(\[.,])S(\d{1,2})(?=$|[\s\-_)\].,:|])/i),m=>{o.s=+m[1]});
  hit(t.match(I(`\\b(?:disc|disk|dvd|blu-?ray)\\s*#?\\s*${NUMP}\\b`)),m=>{o.d=numOf(m[1])})||hit(t.match(/(?:^|[\s\-(\[])D(\d)(?=$|[\s\-)\]]|C\d)/),m=>{o.d=+m[1]});
  hit(t.match(I(`\\b(?:chapter|chap|ch)\\.?\\s*#?\\s*${NUMP}\\b`)),m=>{o.c=numOf(m[1])})||hit(t.match(/\b(?:track|title)\s*(t?)(\d{1,3})\b/i),m=>{o.c=+m[2]+(m[1]?1:0)});
  hit(t.match(/\b(?:part|pt\.?)\s*(\d{1,2})\b(?:\s*(?:of|\/)\s*\d{1,2}\b)?|\((\d{1,2})\s*(?:of|\/)\s*\d{1,2}\)/i),m=>{o.p=+(m[1]||m[2])},'p');
@@ -4484,10 +4486,15 @@ function epInfo(raw){
  return o}
 const gKey=s=>nrm(String(s||'')).replace(/^(?:the )?(?:wwe|wwf|wcw|ecw|tna|nwa|aew|roh)(?: network)?\s+/,'').replace(/\b(?:the|a|an|and|of|presents?|collection|complete|dvd|set|box|series)\b/g,' ').replace(/\s+/g,' ').trim();
 const gName=s=>{let t=String(s||'').replace(/_+/g,' ').replace(/\s+/g,' ').trim().replace(/^[\s\-–—:|,.]+|[\s\-–—:|,.(\[]+$/g,'');if(t&&(t===t.toLowerCase()||t===t.toUpperCase()))t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());return t.replace(/\b(Wwf|Wwe|Wcw|Ecw|Nwo|Nxt|Tna|Roh|Aew|Dvd|Ppv|Tv)\b/g,x=>x.toUpperCase())};
+const MKW=/^(?:s\d{1,2}|e\d{1,3}|ep\.?\d*|eps|episode|season|ssn|part|pt\.?|disc|disk|dvd|ch\.?|chapter|#\d*|\d{1,2}x\d{2,3}|s\d{1,2}e\d{1,3})$/i;
+/* a series or set name without the episode bits that crept in: "Slam City 0 E1 WWE Slam City" -> "Slam City" */
+function gTidy(nm){let w=String(nm||'').replace(/_+/g,' ').split(/\s+/).filter(Boolean);
+ for(let i=1;i<w.length;i++){const x=w[i].replace(/[^\w#.]/g,''),nx=(w[i+1]||'').replace(/[^\w#.]/g,'');if(MKW.test(x)||(/^\d{1,3}$/.test(x)&&(MKW.test(nx)||/^0\d*$/.test(x)))){if(gKey(w.slice(0,i).join(' '))){w=w.slice(0,i);break}}}
+ while(w.length>1&&/^0\d*$/.test(w[w.length-1].replace(/\W/g,'')))w.pop();return gName(w.join(' '))}
 const noPre=(x,nm)=>{const a=nrm(x),b=nrm(nm);if(b&&a.startsWith(b)){const w=b.split(' ').length;return String(x).split(/\s+/).slice(w).join(' ').replace(/^[\s\-–—:|,.]+/,'').trim()}return x};
 /* Sort each video of the batch into a series or set. Runs once after matching; your edits to the groups are kept. */
 function bulkGroups(Y){const rows=Y.rows,G=new Map(),loose=new Map(),items=new Map();
- const grp=(key,name,kind,i)=>{if(!key)return;let g=G.get(key);if(!g){g={key,names:new Map(),kind:'',rows:[],inc:true,type:'',into:'',ex:''};G.set(key,g)}g.rows.push(i);g.names.set(name,(g.names.get(name)||0)+1);if(kind==='set')g.kind='set';rows[i].gk=key};
+ const grp=(key,name,kind,i)=>{name=gTidy(name);key=key&&!String(key).startsWith('ia:')?gKey(name)||key:key;if(!key)return;let g=G.get(key);if(!g){g={key,names:new Map(),kind:'',rows:[],inc:true,type:'',into:'',ex:''};G.set(key,g)}g.rows.push(i);g.names.set(name,(g.names.get(name)||0)+1);if(kind==='set')g.kind='set';rows[i].gk=key};
  rows.forEach((r,i)=>{r.gk='';r.ei=null;if(r.tidy||r.move)return;if(r.m.g&&r.m.g.show&&r.m.g.date)return;
   const v=r.v,e=epInfo(v.title),item=v.prov==='archive'&&v.aid&&v.aid.includes('/')?v.aid.split('/')[0]:'';let setT=v.set||'';
   if(!setT&&item&&!e.base&&!e.cand)setT=iaHint(item);r.ei=e;
@@ -4497,8 +4504,14 @@ function bulkGroups(Y){const rows=Y.rows,G=new Map(),loose=new Map(),items=new M
   if(item)(items.get(item)||items.set(item,[]).get(item)).push(i)});
  for(const[k,is]of loose){if(is.length<2&&!G.has(k))continue;for(const i of is){const e=rows[i].ei;e.ep=e.candRest;grp(k,gName(e.cand),'',i)}}
  for(const[it,is]of items){if(is.length<2)continue;const nm=gName(iaHint(it));for(const i of is){rows[i].ei.ep=rows[i].ei.rest;grp(gKey(nm)||'ia:'+it,nm,'set',i)}}
+ /* like names: titles that start the same way belong together. First the words before a number ("WWE Slam City 01 ..."), then shared opening words */
+ const left=()=>rows.map((r,i)=>i).filter(i=>{const r=rows[i];return r.ei&&!r.gk&&!/\bvs?\.?\s/i.test(r.v.title+' ')&&!(r.m.r&&r.m.score>=.7)});
+ const byNum=new Map();for(const i of left()){const e=rows[i].ei,w=e.clean.split(/\s+/);const k=w.findIndex((x,j)=>j>0&&/^\(?#?\d{1,3}\)?[.:)\-]?$/.test(x)&&!/^(19|20)\d\d$/.test(x));if(k<1)continue;const pre=w.slice(0,k).join(' '),key=gKey(gTidy(pre));if(!key)continue;(byNum.get(key)||byNum.set(key,[]).get(key)).push([i,pre,+w[k].replace(/\D/g,''),w.slice(k+1).join(' ')])}
+ for(const[key,arr]of byNum){if(arr.length<2&&!G.has(key))continue;for(const[i,pre,n,rest]of arr){const e=rows[i].ei;if(!e.e&&!e.c)e.n=e.n||n;e.ep=rest.replace(/^[\s\-–—:|,.]+/,'').trim();grp(key,pre,'',i)}}
+ for(let k=4;k>=2;k--){const P=new Map();for(const i of left()){const w=rows[i].ei.clean.replace(/[\-–—:|,]+/g,' ').split(/\s+/).filter(Boolean);let off=/^(wwe|wwf|wcw|ecw|tna)$/i.test(w[0]||'')?1:0;if(w.length<off+k+1)continue;const pre=w.slice(0,off+k).join(' '),key=gKey(pre);if(!key||key.split(' ').length<k)continue;(P.get(key)||P.set(key,[]).get(key)).push([i,pre,w.slice(off+k).join(' ')])}
+  for(const[key,arr]of P){if(arr.length<(k>=3?2:3)&&!G.has(key))continue;for(const[i,pre,rest]of arr){rows[i].ei.ep=rest;grp(key,pre,'',i)}}}
  const out=[];for(const g of G.values()){const ex=CAT.cols.find(c=>gKey(c.title)===g.key);
-  if(g.rows.length<2&&!ex&&!(rows[g.rows[0]].ei&&(rows[g.rows[0]].ei.s||rows[g.rows[0]].ei.e))){rows[g.rows[0]].gk='';continue}
+  if(g.rows.length<2&&!ex){rows[g.rows[0]].gk='';continue}
   g.name=[...g.names.entries()].sort((a,b)=>b[1]-a[1]||/^(wwe|wwf|wcw|ecw)\b/i.test(b[0])-/^(wwe|wwf|wcw|ecw)\b/i.test(a[0])||b[0].length-a[0].length)[0][0];delete g.names;
   if(!g.kind)g.kind=g.rows.some(i=>rows[i].ei.d)?'set':'series';if(ex){g.ex=ex.id;g.name=ex.title}
   for(const i of g.rows){const r=rows[i];if(r.linked){r.sel=false;continue}if(!(r.m.r&&r.m.score>=.95&&r.target===r.m.r.id))r.target='__new';r.sel=true;r.dupe=false}
@@ -4506,7 +4519,7 @@ function bulkGroups(Y){const rows=Y.rows,G=new Map(),loose=new Map(),items=new M
  Y.groups=out.sort((a,b)=>b.rows.length-a.rows.length);return out}
 const bOrd=e=>e?[(e.s||e.d||e.e||e.c||e.n)?0:1,e.s||0,e.d||0,e.e||0,e.c||e.n||0,e.p||0]:[1,0,0,0,0,0];
 const bCmp=(a,b)=>{for(let k=0;k<a.length;k++)if(a[k]!==b[k])return a[k]-b[k];return 0};
-function bTitle(g,e,fb){const nm=(g.name||'').trim()||'Untitled',ep=(e&&e.ep||'').replace(/\s+/g,' ').trim();if(!e)return fb;
+function bTitle(g,e,fb){const nm=(g.name||'').trim()||'Untitled';let ep=(e&&e.ep||'').replace(/\s+/g,' ').trim();if(!e)return fb;{const a=gKey(ep),b=gKey(nm);if(a&&(a===b||b.includes(a)))ep=''}
  if(g.kind==='set'){if(ep&&!/^(disc|disk|dvd)\b/i.test(ep))return/\bvs?\.?\s/i.test(ep+' ')?ep.replace(/\bvs?\.?(?=\s)/ig,'vs.'):nm+' · '+ep;return nm+(e.d?' · Disc '+e.d:'')+((e.c||e.n)?' · Chapter '+(e.c||e.n):'')+(e.p?' · Part '+e.p:'')}
  if(g.kind==='series'){const n=e.e||e.n,se=n?(e.s?`Season ${e.s}, Episode ${n}`:`Episode ${n}`):e.s?`Season ${e.s}`:'';return[nm,se,ep].filter(Boolean).join(' · ')}
  return ep?nm+' · '+ep:fb}
@@ -4516,10 +4529,13 @@ const gFind=(Y,k)=>(Y.groups||[]).find(g=>g.key===k);
 function gEff(Y,g){let x=g,n=0;while(x&&x.into&&x.into.startsWith('g:')&&n++<20){const y=gFind(Y,x.into.slice(2));if(!y||y===g)break;x=y}
  const col=x.into&&x.into.startsWith('c:')?CAT.colById.get(x.into.slice(2)):x.ex?CAT.colById.get(x.ex):null;
  return{fin:x,name:col&&x.into?col.title:x.name,kind:x.kind,type:g.type||x.type,col:col?col.id:'',inc:g.inc&&x.inc,art:g.art||x.art||'',thumbAll:g.art?g.thumbAll!==false:x.art?x.thumbAll!==false:false}}
+/* the Attach to column, redrawn in place when a group changes */
+function bTgRefresh(){const Y=S.adm.yt;if(!Y||!Y.rows)return;document.querySelectorAll('.yt-tg[data-tg]').forEach(el=>{const r=Y.rows[+el.dataset.tg];if(r&&r.gk)el.innerHTML=ytTarget(r)})}
 function bGroupsHTML(){const Y=S.adm.yt,GS=Y.groups||[];if(!GS.length)return'';const R_=Y.rows,cols=[...CAT.cols].sort((a,b)=>a.title.localeCompare(b.title));
  const sum=g=>{const es=g.rows.map(i=>R_[i].ei).filter(Boolean),ss=uniq(es.map(e=>e.s).filter(Boolean)),ds=uniq(es.map(e=>e.d).filter(Boolean)),n=g.rows.filter(i=>R_[i].sel||R_[i].linked).length;
   return[`${n} video${n===1?'':'s'}`,ss.length>1?ss.length+' seasons':ss.length?'Season '+ss[0]:'',ds.length>1?ds.length+' discs':ds.length?'Disc '+ds[0]:''].filter(Boolean).join(' · ')};
- return`<div class="artsec bsec" style="box-shadow:inset 3px 0 0 var(--acc)"><h3>Series and sets in this batch</h3><p class="small muted" style="margin-top:0">The network found ${GS.length} series or set${GS.length===1?'':'s'} in these videos. Each one becomes a collection in episode or disc order, and new titles are named from the season, episode, disc and chapter in each video\u2019s name. Check the names, then press Bring in.</p>
+ return`<div class="artsec bsec" style="box-shadow:inset 3px 0 0 var(--acc)"><h3>Series and sets in this batch</h3><p class="small muted" style="margin-top:0">The network found ${GS.length} series or set${GS.length===1?'':'s'} in these videos. Each one becomes a collection in episode or disc order, and new titles are named from the season, episode, disc and chapter in each video\u2019s name. Check the names, then press Bring in. Untick Build to bring a group\u2019s videos in without a collection.</p>
+ <p class="small" style="margin:0 0 10px"><b id="bgn">${GS.filter(g=>g.inc).length}</b> of ${GS.length} will be built. <button type="button" class="linkbtn" data-act="bgall" data-v="1">Build all</button> \u00B7 <button type="button" class="linkbtn" data-act="bgall" data-v="0">Build none</button></p>
  <div class="bgrid">${GS.map(g=>{const E=gEff(Y,g),fin=E.fin,merged=fin!==g,ord=[...g.rows].filter(i=>R_[i].sel||R_[i].linked).sort((a,b)=>bCmp(bOrd(R_[a].ei),bOrd(R_[b].ei))||a-b);
   return`<div class="bg${g.inc?'':' off'}"><div class="bg-h"><label class="chk" style="margin:0"><input type="checkbox" data-on="bginc" data-k="${esc(g.key)}" ${g.inc?'checked':''}> <b>Build</b></label><span class="pill ${g.kind==='set'?'warn':'info'}">${g.kind==='set'?'DVD set':g.kind==='series'?'Series':'Collection'}</span><span class="small muted">${esc(sum(g))}</span>${g.ex&&!g.into?'<span class="pill ok">Adds to your existing collection</span>':''}</div>
   <div class="bg-f"><input class="inp" data-on="bgname" data-k="${esc(g.key)}" value="${esc(g.name)}" aria-label="Collection name" placeholder="Collection name">
@@ -4644,7 +4660,7 @@ function ytHTML(){const Y=S.adm.yt,steps=`<div class="steps">${['Paste playlist'
  else if(Y.step===2){const R_=Y.rows,c=f=>R_.filter(f).length,sel=R_.filter(r=>r.sel&&r.target!=='__skip'),O=Y.opt;
   b=`<div class="stats" style="margin-bottom:12px"><div class="stat"><b>${c(r=>r.m.r&&r.m.score>=.95&&!r.linked)}</b><span>exact matches</span></div><div class="stat"><b>${c(r=>r.m.r&&r.m.score>=.7&&r.m.score<.95&&!r.linked)}</b><span>likely matches</span></div><div class="stat"><b>${c(r=>r.m.r&&r.m.score<.7&&!r.linked)}</b><span>need a check</span></div><div class="stat"><b>${c(r=>!r.m.r&&r.m.create&&!r.linked)}</b><span>new records</span></div><div class="stat"><b>${c(r=>r.linked)}</b><span>already in the network</span></div></div>
   ${bGroupsHTML()}<p class="small muted">Tick the videos to bring in. Use the search box on a row to attach it to a different title, or the menu to create a new record or skip it. Several videos attached to the same title become its parts, in part order.</p>
-  <div class="scroll"><table class="tbl stack"><thead><tr><th><input type="checkbox" data-on="ytall" aria-label="Select all" ${sel.length&&sel.length===R_.filter(r=>!r.linked).length?'checked':''}></th><th>#</th><th>Video</th><th>Attach to</th><th>Action</th></tr></thead><tbody>${R_.map((r,i)=>`<tr class="${r.sel?'sel':''}"><td data-l="Include"><input type="checkbox" data-on="ytsel" data-i="${i}" ${r.sel?'checked':''} aria-label="Include ${esc(r.v.title)}"></td><td data-l="#" class="num">${r.v.index||i+1}</td><td data-l="Video" style="min-width:200px">${r.v.prov==='archive'?'<span class="ytth ia" aria-hidden="true">Archive</span>':r.v.prov==='rumble'?'<span class="ytth rb" aria-hidden="true">Rumble</span>':S.ytImg!=='blocked'?`<span class="ytth" style='background-image:url("https://i.ytimg.com/vi/${esc(r.v.id)}/mqdefault.jpg")'></span>`:''}<b>${esc(r.v.title||'(untitled)')}</b><br><span class="small muted">${r.v.dur?esc(r.v.dur)+' · ':''}${esc(r.v.prov==='rumble'?'Rumble '+r.v.rid:r.v.prov==='archive'?'Internet Archive \u00B7 '+iaDec(r.v.aid):r.v.id)}</span></td><td data-l="Attach to" style="min-width:240px">${ytTarget(r)}<div class="picker" style="margin-top:6px"><input class="inp" placeholder="Search to attach elsewhere…" data-on="ytpick" data-i="${i}" style="min-height:36px;font-size:14px" autocomplete="off" aria-label="Attach to a different title"><div class="res"></div></div></td><td data-l="Action"><select class="inp" data-on="ytact" data-i="${i}" style="min-height:36px;font-size:14px;width:auto" aria-label="Action"><option value="match" ${r.target!=='__new'&&r.target!=='__skip'?'selected':''} ${r.m.r||(r.target!=='__new'&&r.target!=='__skip')?'':'disabled'}>Attach</option><option value="new" ${r.target==='__new'?'selected':''}>Create new record</option><option value="skip" ${r.target==='__skip'?'selected':''}>Skip</option></select></td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="tbl stack"><thead><tr><th><input type="checkbox" data-on="ytall" aria-label="Select all" ${sel.length&&sel.length===R_.filter(r=>!r.linked).length?'checked':''}></th><th>#</th><th>Video</th><th>Attach to</th><th>Action</th></tr></thead><tbody>${R_.map((r,i)=>`<tr class="${r.sel?'sel':''}"><td data-l="Include"><input type="checkbox" data-on="ytsel" data-i="${i}" ${r.sel?'checked':''} aria-label="Include ${esc(r.v.title)}"></td><td data-l="#" class="num">${r.v.index||i+1}</td><td data-l="Video" style="min-width:200px">${r.v.prov==='archive'?'<span class="ytth ia" aria-hidden="true">Archive</span>':r.v.prov==='rumble'?'<span class="ytth rb" aria-hidden="true">Rumble</span>':S.ytImg!=='blocked'?`<span class="ytth" style='background-image:url("https://i.ytimg.com/vi/${esc(r.v.id)}/mqdefault.jpg")'></span>`:''}<b>${esc(r.v.title||'(untitled)')}</b><br><span class="small muted">${r.v.dur?esc(r.v.dur)+' · ':''}${esc(r.v.prov==='rumble'?'Rumble '+r.v.rid:r.v.prov==='archive'?'Internet Archive \u00B7 '+iaDec(r.v.aid):r.v.id)}</span></td><td data-l="Attach to" style="min-width:240px"><div class="yt-tg" data-tg="${i}">${ytTarget(r)}</div><div class="picker" style="margin-top:6px"><input class="inp" placeholder="Search to attach elsewhere…" data-on="ytpick" data-i="${i}" style="min-height:36px;font-size:14px" autocomplete="off" aria-label="Attach to a different title"><div class="res"></div></div></td><td data-l="Action"><select class="inp" data-on="ytact" data-i="${i}" style="min-height:36px;font-size:14px;width:auto" aria-label="Action"><option value="match" ${r.target!=='__new'&&r.target!=='__skip'?'selected':''} ${r.m.r||(r.target!=='__new'&&r.target!=='__skip')?'':'disabled'}>Attach</option><option value="new" ${r.target==='__new'?'selected':''}>Create new record</option><option value="skip" ${r.target==='__skip'?'selected':''}>Skip</option></select></td></tr>`).join('')}</tbody></table></div>
   <div class="artsec" style="margin-top:14px"><h3>Options</h3><div class="fg"><div class="f"><span class="lab">Titles that already have a video</span><label class="chk"><input type="radio" name="ytmode" value="fill" data-on="ytmode" ${O.mode==='fill'?'checked':''}> Leave their video alone</label><label class="chk"><input type="radio" name="ytmode" value="replace" data-on="ytmode" ${O.mode==='replace'?'checked':''}> Replace it with the playlist video</label></div>
   <div class="f"><span class="lab">Collection</span><label class="chk"><input type="checkbox" data-on="ytcol" ${O.col?'checked':''}> ${(Y.groups||[]).length?'Also build one collection, in playlist order, from the videos that aren\u2019t in a series or set':'Build a collection in playlist order'}</label><input class="inp" data-on="ytcolname" value="${esc(O.colName)}" placeholder="Collection name" aria-label="Collection name"></div>
   <div class="f"><label for="ytpromo">Promotion for new records</label><select id="ytpromo" class="inp" data-on="ytopt" data-k="promo"><option value="">Read from each title</option>${PROMOS.map(x=>opt(x,x,O.promo)).join('')}</select></div>
@@ -4748,6 +4764,7 @@ const ACT={
  icopen:el=>{const I=icS();if(el.dataset.col){I.src='col';I.col=el.dataset.col}else if(el.dataset.imp){I.src='imp';I.imp=el.dataset.imp}I.n=60;I.sel.clear();I.drop=null;goAdmin('images')},
  bgurl:async el=>{const g=gFind(S.adm.yt,el.dataset.k),inp=[...document.querySelectorAll('[data-bgurl]')].find(i=>i.dataset.bgurl===el.dataset.k);if(!g)return;el.disabled=true;el.textContent='Checking\u2026';const u=await imgCheck(inp&&inp.value);el.disabled=false;el.textContent='Use';if(!u)return;g.art=u;if(g.thumbAll==null)g.thumbAll=true;renderAdm()},
  bgclr:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.art='';renderAdm()}},
+ bgall:el=>{(S.adm.yt.groups||[]).forEach(g=>{g.inc=el.dataset.v==='1'});renderAdm()},
  open:el=>openTitle(el.dataset.id),star:el=>openStar(el.dataset.id),col:el=>openCol(el.dataset.id),close:()=>closeSheet(),
  play:el=>{const r=byId(el.dataset.id);if(!r)return;const ctx={restart:!!el.dataset.restart};
   if(el.dataset.chan){const ch=CAT.chans.find(c=>c.id===el.dataset.chan),n=Date.now(),sc=ch?schedule(ch,n,n+12*36e5):[];ctx.queue=uniq(sc.filter(p=>hasSource(p.rec)).map(p=>p.rec.id));if(sc[0]&&sc[0].rec.id===r.id)ctx.offset=(n-sc[0].start)/1000}
@@ -4936,8 +4953,8 @@ const IN={
  icwhich:el=>{if(el.checked){icS().which=el.value;renderAdm()}},
  icdsel:el=>{const d=(icS().drop||[])[+el.dataset.i];if(d){d.skip=!el.checked;renderAdm()}},
  bgthumb:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.thumbAll=el.checked}},
- bginc:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.inc=el.checked;renderAdm()}},
- bgname:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g)g.name=el.value},
+ bginc:el=>{const Y=S.adm.yt,g=gFind(Y,el.dataset.k);if(!g)return;g.inc=el.checked;const c=el.closest('.bg');if(c)c.classList.toggle('off',!g.inc);bTgRefresh();const n=$('#bgn');if(n)n.textContent=(Y.groups||[]).filter(x=>x.inc).length},
+ bgname:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.name=el.value;clearTimeout(bTgRefresh.t);bTgRefresh.t=setTimeout(bTgRefresh,250)}},
  bgkind:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.kind=el.value;renderAdm()}},
  bgtype:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.type=el.value;renderAdm()}},
  bginto:el=>{const g=gFind(S.adm.yt,el.dataset.k);if(g){g.into=el.value;renderAdm()}},
