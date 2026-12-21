@@ -3349,7 +3349,7 @@ function tvMount(force){tvStop();const st=$('#tvstage');if(!st)return;const ch=c
    loaded:ifr=>{TV.ifr=ifr;setNoFrames(false);tvMsg('');TV.state='embedded';const tb={kind:'tv',prov:plan.p,vid:rec.providerId||'',title:String(rec.title||'').slice(0,80),v:ytSess,variant:YTV[ytSess].n},tl=new Set(),tlog=(o,x={})=>{if(!tl.has(o)){tl.add(o);diagLog({...tb,outcome:o,...x})}};
     if(plan.p==='youtube'&&YTV[ytSess].api){const tw=setTimeout(()=>{if(!ifr._api&&TV.ifr===ifr){tlog('silent');if(ytNextVariant()){toast('Trying another way to load YouTube\u2026');tvMount(true)}}},7000);TV.clean.push(()=>clearTimeout(tw))}
     if(plan.p==='youtube')TV.clean.push(ytListen(ifr,v=>{if(v===1){ytWorked();tlog('playing')}TV.state=v===1?'playing':v===2?'paused':v===0?'ended':TV.state;tvMetaUpdate()},c=>{tlog('error',{err:c});if((c===152||c===153||c===5)&&ytNextVariant()){toast('Trying another way to load YouTube\u2026');tvMount(true);return}TV.state='';const[t,d]=ytErr(c);tvMsg(`<span class="pill bad">YouTube error ${c}</span><h3>${esc(t)}</h3><p>${esc(d)}${c===152||c===153?' '+esc(inAppTip()):''}</p><div class="acts" style="justify-content:center">${extBtn(rec)}<button class="btn line" data-act="tvplay">Try again</button></div>`);tvMetaUpdate()}));tvMetaUpdate()},
-   timeout:()=>{TV.state='';diagLog({kind:'tv',outcome:'timeout',prov:plan.p,vid:rec.providerId||'',title:String(rec.title||'').slice(0,80)});if(ENV.touch||ENV.inApp){setNoFrames(true);frameProbe();tvMsg(noFrameBox(rec,plan.p==='youtube'?offset:0,'tvforce'));tvMetaUpdate();return}tvMsg(`<span class="pill bad">No response</span><h3>The player didn’t load</h3><p>Nothing is playing.</p><div class="acts" style="justify-content:center">${extWatchBtn(rec,plan.p==='youtube'?offset:0)}<button class="btn line" data-act="tvplay">Try again</button></div>`);tvMetaUpdate()}});
+   timeout:()=>{TV.state='';diagLog({kind:'tv',outcome:'timeout',prov:plan.p,vid:rec.providerId||'',title:String(rec.title||'').slice(0,80)});if((ENV.touch||ENV.inApp)&&!onTVish()){setNoFrames(true);frameProbe();tvMsg(noFrameBox(rec,plan.p==='youtube'?offset:0,'tvforce'));tvMetaUpdate();return}tvMsg(`<span class="pill bad">No response</span><h3>The player didn’t load</h3><p>Nothing is playing.</p><div class="acts" style="justify-content:center">${extWatchBtn(rec,plan.p==='youtube'?offset:0)}<button class="btn line" data-act="tvplay">Try again</button></div>`);tvMetaUpdate()}});
   TV.clean.push(f.clean)}
  else{TV.plan=null}
  tvMetaUpdate()}
@@ -3606,7 +3606,7 @@ function frameInto(box,plan,o,cb){let host='';try{host=new URL(plan.src).host}ca
  const onV=e=>{const b=String(e.blockedURI||''),dir=String(e.effectiveDirective||e.violatedDirective||'');if(/frame|child|default/.test(dir)&&(!b||b.includes(host)||plan.src.startsWith(b))){blocked=true;finish()}};
  const finish=()=>{if(done)return;done=true;document.removeEventListener('securitypolicyviolation',onV);clearTimeout(to);if(blocked){ifr.remove();S.blocked[host]=true;cb.blocked()}else{ifr.style.opacity='1';cb.loaded(ifr)}};
  document.addEventListener('securitypolicyviolation',onV);
- const to=setTimeout(()=>{if(done)return;done=true;document.removeEventListener('securitypolicyviolation',onV);ifr.remove();cb.timeout()},ENV.touch?10000:15000);
+ const to=setTimeout(()=>{if(done)return;done=true;document.removeEventListener('securitypolicyviolation',onV);ifr.remove();cb.timeout()},onTVish()?25000:ENV.touch?10000:15000);
  ifr.src=embedSrc(plan,o);ifr.title=o.title||'Video player';ifr.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';ifr.allowFullscreen=true;ifr.referrerPolicy='strict-origin-when-cross-origin';ifr.style.opacity='0';
  ifr.addEventListener('load',()=>setTimeout(finish,S.host==='web'?120:plan.p==='youtube'?450:1200));box.appendChild(ifr);
  return{ifr,host,clean:()=>{document.removeEventListener('securitypolicyviolation',onV);clearTimeout(to);YTL.delete(ifr)}}}
@@ -4013,7 +4013,8 @@ function mountPlan(plan){const r=PL.cur||PL.rec,st=$('#stage');st.innerHTML='';P
 
 /* ---------- devices that refuse players from other sites (e.g. the Claude iPhone app) ---------- */
 const NET_URL='https://claude.ai/artifact/CLWyEuZwR2PQeAsKZzkQfW';
-const noFrames=()=>{try{const t=+localStorage.getItem('rsn-noframes');return!!t&&Date.now()-t<3*864e5}catch(e){return false}};
+const onTVish=()=>!!(TVM.on||ENV.tvUA);
+const noFrames=()=>{if(onTVish())return false;try{const t=+localStorage.getItem('rsn-noframes');return!!t&&Date.now()-t<3*864e5}catch(e){return false}};
 const setNoFrames=v=>{try{if(v)localStorage.setItem('rsn-noframes',String(Date.now()));else localStorage.removeItem('rsn-noframes')}catch(e){}};
 const hms=x=>{x=Math.floor(x||0);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),q=x%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(q).padStart(2,'0')};
 function extTimed(r,sec){let u=externalUrl(r);if(!u)return'';sec=Math.floor(sec||0);if(sec>5&&/youtube\.com\/watch/.test(u)){try{const x=new URL(u);x.searchParams.set('t',sec+'s');u=x.href}catch(e){}}return u}
@@ -4051,7 +4052,7 @@ function mountEmbed(plan){const r=PL.cur||PL.rec,st=$('#stage');let host='';try{
    if(plan.p==='youtube'&&YTV[D.v]&&!YTV[D.v].api){log('loaded-basic');pstat('basic');return}
    if(plan.p==='youtube'){PL.clean.push(ytListen(ifr,v=>{D.api=true;D.state=v;if(v===1){pstat('playing');autoCompat('works');ytWorked();log('playing')}else if(v===2)pstat('paused');else if(v===3)pstat('buffering');else if(v===0){pstat('ended');playerEnded()}else if(v===5||v===-1){pstat('tap');log('ready')}},c=>{D.err=c;D.api=true;log('error');if((c===152||c===153||c===5)&&fallback('error '+c))return;pstat('failed');msgBox(ytErrBox(c,r,'pretry'));if(c===101||c===150)autoCompat('external');else if(c===100)autoCompat('failed')}));
     const w1=setTimeout(()=>{D.api=D.api||!!ifr._api;if(!D.err&&D.state!==1&&D.state!==3&&D.state!==2)pstat('tap')},3500),w2=setTimeout(()=>{D.api=D.api||!!ifr._api;if(!D.api&&!D.err){log('silent');if(fallback('no answer'))return;pstat('noapi')}},7000);PL.clean.push(()=>{clearTimeout(w1);clearTimeout(w2)})}},
-  timeout:()=>{D.timeout=true;log('timeout');const cspHit=CSPLOG.some(x=>x.t>=D.t0);if(!cspHit&&(ENV.touch||ENV.inApp)){setNoFrames(true);frameProbe();const dir=plan.direct||safeUrl(r.playUrl);if(dir){toast('The YouTube player can\u2019t load here, so the backup video file is playing instead.');return mountVideo({kind:'video',src:dir,p:'direct',backup:true})}pstat('noframes');msgBox(noFrameBox(r,PL.ctx.offset||0,'pretry'));return}pstat('failed');msgBox(`<span class="pill bad">No response</span><h3>The player didn’t load</h3><p>The ${esc(prov)} player didn’t respond. Nothing is playing.</p><div class="acts" style="justify-content:center">${extWatchBtn(r,PL.ctx.offset||0)}<button class="btn line" data-act="pretry">Try again</button></div>`)}});
+  timeout:()=>{D.timeout=true;log('timeout');const cspHit=CSPLOG.some(x=>x.t>=D.t0);if(!cspHit&&(ENV.touch||ENV.inApp)&&!onTVish()){setNoFrames(true);frameProbe();const dir=plan.direct||safeUrl(r.playUrl);if(dir){toast('The YouTube player can\u2019t load here, so the backup video file is playing instead.');return mountVideo({kind:'video',src:dir,p:'direct',backup:true})}pstat('noframes');msgBox(noFrameBox(r,PL.ctx.offset||0,'pretry'));return}pstat('failed');msgBox(`<span class="pill bad">No response</span><h3>The player didn’t load</h3><p>The ${esc(prov)} player didn’t respond. Nothing is playing.</p><div class="acts" style="justify-content:center">${extWatchBtn(r,PL.ctx.offset||0)}<button class="btn line" data-act="pretry">Try again</button></div>`)}});
  PL.clean.push(f.clean)}
 function countdown(label,go,rec){let n=15;PL.go=go;clearInterval(PL.cd);const st=$('#stage');if(!st){go();return}const old=$('#upnext');if(old)old.remove();
  const el=document.createElement('div');el.id='upnext';el.className='upnext';el.setAttribute('role','status');
@@ -5800,12 +5801,12 @@ function ldDone(){LD.on=false;clearInterval(LD.iv);clearTimeout(LD.gateMax);wind
 function ldAfter(f){if(LD.on)LD.after.push(f);else f()}
 function ldSndToggle(){const on=!sndOn();Local.set('snd',on);$$('#twnld [data-ld=snd]').forEach(b=>{b.setAttribute('aria-pressed',String(on));if(b.classList.contains('ld-sndt'))b.innerHTML=ldSpk(on)+`<span>${on?'Sound on':'Sound off'}</span>`;else b.textContent=on?'Sound on':'Sound off'});
  if(on){if(LD.phase==='run')sndInit()}else sndMute()}
-function ldClick(e){const b=e.target.closest&&e.target.closest('[data-ld]');if(b){e.stopPropagation();if(b.dataset.ld==='enter')ldEnter();else ldSndToggle();return}
+function ldClick(e){S.gest=true;const b=e.target.closest&&e.target.closest('[data-ld]');if(b){e.stopPropagation();if(b.dataset.ld==='enter')ldEnter();else ldSndToggle();return}
  if(LD.phase==='gate'){ldEnter();return}if(LD.phase==='run'&&!LD.exiting&&(LD.skipShown||(!LD.tv&&performance.now()-LD.goAt>600)))ldExit(true)}
 function ldKey(e){if(!LD.on)return;const k=e.key,kc=e.keyCode,ok=k==='Enter'||kc===13||kc===23,back=k==='Escape'||k==='GoBack'||k==='BrowserBack'||kc===10009||kc===461||(LD.tv&&(k==='Backspace'||kc===8||kc===4)),
   dir={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[k]||({37:-1,38:-1,39:1,40:1}[kc]||0);
  if(!LD.tv&&e.target&&e.target.closest&&e.target.closest('#twnld [data-ld]')&&(ok||k===' '))return;
- if(!(ok||back||dir||k===' '))return;e.preventDefault();e.stopImmediatePropagation();
+ if(!(ok||back||dir||k===' '))return;if(ok||k===' ')S.gest=true;e.preventDefault();e.stopImmediatePropagation();
  if(LD.phase==='gate'){const bs=$$('#twnld .ld-gb .ld-btn');if(dir&&bs.length){LD.fi=(LD.fi+(dir>0?1:bs.length-1))%bs.length;bs.forEach((b,i)=>b.classList.toggle('f',i===LD.fi));bs[LD.fi].focus({preventScroll:true});return}
   if(ok||k===' '){if(LD.fi===1)ldSndToggle();else ldEnter()}return}
  if(LD.phase==='run'&&!LD.exiting&&(ok||back||k===' ')&&(LD.skipShown||!LD.tv))ldExit(true)}
@@ -5821,10 +5822,14 @@ function ldShrink(src,o){return new Promise(res=>{const same=/^(blob:|data:image
    for(let y=0;y<c.height;y++)for(let z=0;z<c.width;z++)if(d[(y*c.width+z)*4+3]>8){if(z<x0)x0=z;if(z>x1)x1=z;if(y<y0)y0=y;if(y>y1)y1=y}
    if(x1>=x0&&y1>=y0){sx=Math.max(0,(x0-3)/k);sy=Math.max(0,(y0-3)/k);sw=Math.min(im.naturalWidth-sx,(x1-x0+7)/k);sh=Math.min(im.naturalHeight-sy,(y1-y0+7)/k)}}
   const s=Math.min(1,o.maxW/sw,o.maxH/sh),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*s));c.height=Math.max(1,Math.round(sh*s));c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);c.toBlob(b=>res(b&&b.size?b:null),o.fmt,o.q)}catch(e){res(null)}};im.src=src})}
-async function ldMakeSmall(n){if(LD.making||LD.on)return;if(!S.artSeen){if(n<4)setTimeout(()=>ldMakeSmall(n+1),8000);return}LD.making=true;let again=false;
- try{for(const[key,sl,o]of LD_JOBS){const v=S.art[sl];if(!v||(LDSM[key]&&LDSRC[key]===ldSig(v)))continue;const src=artImg(sl);if(!src){again=true;continue}
+const ldBusy=()=>!!(document.querySelector('#player.open')||document.querySelector('#livetv .tv.on')||document.querySelector('#tvapp iframe, #stage iframe, #stage video'));
+const ldIdle=()=>new Promise(r=>{if(window.requestIdleCallback)requestIdleCallback(()=>r(),{timeout:4000});else setTimeout(r,400)});
+/* the picture for a slot only if it is already on this device: on the website a picture not yet downloaded is skipped */
+function ldHave(sl){const v=S.art[sl]||'';if(S.host==='web'&&v.startsWith('asset:')){const c=WIMG.get(v.slice(6));return typeof c==='string'?c:''}return artImg(sl)}
+async function ldMakeSmall(n){if(LD.making||LD.on)return;if(ldBusy()){if(n<20)setTimeout(()=>ldMakeSmall(n+1),20000);return}if(!S.artSeen){if(n<4)setTimeout(()=>ldMakeSmall(n+1),8000);return}LD.making=true;let again=false;
+ try{for(const[key,sl,o]of LD_JOBS){const v=S.art[sl];if(!v||(LDSM[key]&&LDSRC[key]===ldSig(v)))continue;await ldIdle();if(ldBusy()){again=true;break}const src=ldHave(sl);if(!src){again=true;continue}
   const b=await ldShrink(src,o);if(b)await ldCachePut(key,sl,b);await new Promise(r=>setTimeout(r,150))}}catch(e){}
- LD.making=false;try{renderBrand()}catch(e){}if(again&&n<4)setTimeout(()=>ldMakeSmall(n+1),12000)}
+ LD.making=false;try{renderBrand()}catch(e){}if(again&&n<20)setTimeout(()=>ldMakeSmall(n+1),30000)}
 /* ---------- the sting: built in code (Web Audio), so there is nothing to download, and timed to the picture ---------- */
 const SND={ac:null,bus:null,rv:null,nb:null};
 function sndOn(){return Local.get('snd',true)!==false}
@@ -5865,7 +5870,7 @@ function sndBed(t){if(!sndLive())return null;const x=sndX(),ac=x.ac;t=x.T(t);con
 function sndExit(t,lead,skip){if(!sndLive())return;const x=sndX();if(lead>.2)x.swell(t-lead,lead,.45);x.boom(t,skip?.6:.8);x.crash(t,.25,1.6);x.crackle(t,1.4);x.sweep(t+.05,1600,40,.28,.12)}
 
 window.addEventListener('hashchange',route);
-tvInit();route();setFoot();tryConnect(0);ldStart();
+tvInit();if(onTVish())setNoFrames(false);route();setFoot();tryConnect(0);ldStart();
 setInterval(tick,60000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#wb.open')){if($('#wb.tourmode'))tourEnd();else wbClose()}});
 document.addEventListener('click',e=>{const w=$('#wb.open');if(w&&e.target===w&&!w.classList.contains('tourmode'))wbClose()});
