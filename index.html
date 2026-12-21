@@ -1177,6 +1177,21 @@ html.tvapp:not(.tvptr) .player:has(#upnext) .p-next{opacity:0;visibility:hidden}
 .rembar.on{transform:translate(-50%,0)}
 .rb-t{display:flex;flex-direction:column;min-width:0}.rb-t small{color:#aaa;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.rb-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .rb-a{display:flex;gap:6px}
+.tkbar{position:fixed;left:0;right:0;bottom:0;z-index:71;display:flex;align-items:stretch;height:44px;background:linear-gradient(180deg,#141418,#060608);border-top:2px solid #e3141b;box-shadow:0 -10px 30px #0009;transform:translateY(110%);transition:transform .45s ease;font:700 15px/44px var(--uf);color:#fff;pointer-events:none}
+.tkbar.on{transform:none;pointer-events:auto}
+.tk-lab{flex:none;display:flex;align-items:center;padding:0 16px;background:linear-gradient(180deg,#e3141b,#9c0c11);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.1em;font-size:13px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:26px}
+.tk-win{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tk-run{display:flex;width:max-content;animation:tkrun 30s linear infinite}
+.tk-seg{display:inline-flex;align-items:center;white-space:nowrap;padding-right:48px}
+.tk-seg span{text-transform:uppercase;letter-spacing:.04em}
+.tk-seg i{font-style:normal;color:#e3141b;margin:0 18px;font-size:11px}
+@keyframes tkrun{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--tkw,1000px)))}}
+.geno-btn{transition:transform .45s ease}html.tkon .geno-btn{transform:translateY(-52px)}
+.tk-l2{display:none}@media(max-width:640px){.tk-l1{display:none}.tk-l2{display:inline}.tkbar{font-size:14px}}
+.tk-x{flex:none;width:44px;background:none;border:0;border-left:1px solid #ffffff1a;color:#bbb;font-size:22px;cursor:pointer}.tk-x:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){.tk-run{animation:none}.tk-seg+.tk-seg{display:none}.tk-win{overflow:hidden;text-overflow:ellipsis}}
+html.tvapp .tkbar{height:calc(var(--u,1px)*64);font-size:calc(var(--u,1px)*24);line-height:calc(var(--u,1px)*64);border-top-width:3px}
+html.tvapp .tk-lab{font-size:calc(var(--u,1px)*18)}html.tvapp .tk-x{display:none}
 /* ===================== THE WAR ROOM ===================== */
 #war{position:fixed;inset:0;z-index:94;background:#050505;display:none;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:#fff;-webkit-user-select:none;user-select:none}
 #war.open{display:flex}
@@ -1839,10 +1854,10 @@ te('2001-03-23','WWF','news','The WWF buys WCW','The WWF acquires WCW’s name a
 te('2001-03-26','WCW','event','The final Nitro','A simulcast with RAW ends the Monday Night War; Sting and Flair close the show.',['sting','ric-flair'],['nitro-2001-03-26','raw-is-war-2001-03-26','m-sting-flair-final'],true,['mnw','wcw','attitude']);
 te('2001-04','ECW','news','ECW files for bankruptcy','Extreme Championship Wrestling closes its doors.',[],[],true,['ecw']);
 te('2001-04-01','WWF','event','WrestleMania X-Seven','Austin vs. The Rock II at the Astrodome.',['stone-cold','the-rock'],['wrestlemania-x-seven','m-rock-austin-17'],true,['attitude']);
-te('2002-03-25','WWF','news','The first brand draft','RAW and SmackDown get separate rosters.',[],['raw-2002-03-25'],true,['attitude','ruthless']);
-te('2002-05-06','WWE','news','WWF becomes WWE','The company changes its name.',[],[],true,['attitude','ruthless']);
-te('2002-06-27','WWE','debut','John Cena debuts','Cena answers Kurt Angle’s open challenge.',['john-cena'],['smackdown-2002-06-27'],true,['ruthless']);
-te('2002-08-25','WWE','storyline','Shawn Michaels returns','HBK’s comeback street fight with Triple H.',['shawn-michaels','triple-h'],['summerslam-2002'],false,['ruthless']);
+te('2002-03-25','WWF','news','The first brand draft','RAW and SmackDown get separate rosters.',[],['raw-2002-03-25'],true,['attitude']);
+te('2002-05-06','WWE','news','WWF becomes WWE','The company changes its name.',[],[],true,['attitude']);
+te('2002-06-27','WWE','debut','John Cena debuts','Cena answers Kurt Angle’s open challenge.',['john-cena'],['smackdown-2002-06-27'],true,['attitude']);
+te('2002-08-25','WWE','storyline','Shawn Michaels returns','HBK’s comeback street fight with Triple H.',['shawn-michaels','triple-h'],['summerslam-2002'],false,['attitude']);
 te('2005-06-12','ECW','event','One Night Stand','WWE stages an ECW reunion.',['tommy-dreamer','sandman','rvd'],['one-night-stand-2005'],true,['ruthless','ecw']);
 te('2006-06-11','ECW','title','RVD wins the WWE Championship','Rob Van Dam beats John Cena at One Night Stand.',['rvd','john-cena'],['one-night-stand-2006','m-rvd-cena'],true,['ruthless','ecw']);
 te('2008-03-30','WWE','match','Flair’s farewell','Ric Flair’s career-threatening match with Shawn Michaels.',['ric-flair','shawn-michaels'],['wrestlemania-xxiv','m-flair-hbk'],true,['ruthless']);
@@ -2138,7 +2153,8 @@ const PROMOS=['WWF','WWE','WCW','ECW','NWA','AWA','AEW','TNA','Other'];
 const PROVIDERS={archive:'Internet Archive',rumble:'Rumble',youtube:'YouTube',upload:'Uploaded file',direct:'Direct video file',file:'Local file'};
 const COMPAT={none:['No video linked',''],untested:['Not tested yet','info'],works:['Playback verified','ok'],blocked:['Embed blocked here · opens on provider','warn'],external:['External playback only','warn'],failed:['Playback failed','bad']};
 function vEra(r){
- if(r.theme&&THEMES[r.theme])return r.theme;
+ const y02=String(r.date||r.year||'').startsWith('2002');
+ if(r.theme&&THEMES[r.theme]&&!(r.theme==='ruthless'&&y02))return r.theme;
  const p=r.promo,d=dkey(r)||'',y=+d.slice(0,4)||0;
  if(p==='ECW')return'ecw';
  if(p==='TNA')return'tna';
@@ -2148,7 +2164,7 @@ function vEra(r){
  return'current';
 }
 function hEras(r){
- if(r.era&&HERAS[r.era])return[r.era];
+ if(r.era&&HERAS[r.era]&&!(r.era==='ruthless'&&String(r.date||r.year||'').startsWith('2002')))return[r.era];
  const d=r.date||(r.year?r.year+'-06-30':'');if(!d)return[];
  const out=[],p=r.promo;
  if(p==='WCW'||p==='NWA')out.push('wcw');else if(p==='ECW')out.push('ecw');
@@ -2478,7 +2494,7 @@ const VIEWS={};
 const viewEra=v=>v==='home'&&ERA_PAGES[prof().homeLook]&&prof().homeLook!=='current'?prof().homeLook:({golden:'golden',newgen:'newgen',attitude:'attitude',ruthless:'ruthless',wcw:'wcw',ecw:'ecw',tna:'tna',vault:'vault'}[v]||(v==='timeline'?(L.timelineEras.find(e=>e.id===S.tl.era)||{}).theme||'mnw':'current'));
 function eraBg(v){const eb=$('#erabg');if(!eb)return;const im=['current','golden','newgen','attitude','ruthless','wcw','ecw','tna','vault','timeline'].includes(v)?artImg('era.'+viewEra(v)+'.bg'):'';if(im){eb.style.backgroundImage=`url("${im}")`;eb.classList.add('on')}else eb.classList.remove('on')}
 function renderView(top){if(tvOn()){tvDirty();return}const v=VIEWS[S.base]?S.base:'home';tvStop();document.body.classList.toggle('compact',prof().layout==='compact');document.body.dataset.era=viewEra(v);eraBg(v);$('#app').innerHTML=VIEWS[v]();renderNav();afterRender(v);if(top)window.scrollTo(0,0)}
-function route(){if(S.epOpen)closeEras();
+function route(){setTimeout(tkTick,0);if(S.epOpen)closeEras();
  if(warRoute(decodeURIComponent((location.hash||'').slice(1))))return;
  if(TVM.on&&tvRoute(decodeURIComponent((location.hash||'').slice(1))||'home'))return;
  const h=decodeURIComponent((location.hash||'').slice(1))||'home';let m;
@@ -2944,7 +2960,7 @@ function ybyHTML(k,list){const L_=list.filter(r=>ybyType(r)&&visible(r)&&(r.year
 function ybyDate(r){if(r.date&&r.date.length===10){const d=new Date(r.date+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}const sd=sortDate(r);return sd?new Date(sd+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}):''}
 
 const inWWE=(y1,y2)=>r=>{const y=r.year||+String(dkey(r)||'').slice(0,4);return(r.promo==='WWF'||r.promo==='WWE')&&y>=y1&&y<=y2};
-function wweEraPage(k,y1,y2){const P=pub(),L_=P.filter(r=>inWWE(y1,y2)(r)&&!r.theme||r.theme===k),e=ERA_PAGES[k];
+function wweEraPage(k,y1,y2){const P=pub(),L_=P.filter(r=>inWWE(y1,y2)(r)&&!r.theme||r.theme===k&&vEra(r)===k),e=ERA_PAGES[k];
  const shows={};for(const r of L_)if(r.type==='episode'&&r.show)(shows[r.show]=shows[r.show]||[]).push(r);
  const sc={};for(const r of L_)for(const id of r.stars||[])sc[id]=(sc[id]||0)+1;const stars=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,16).map(([id])=>CAT.starById.get(id)).filter(Boolean);
  const moments=CAT.tl.filter(m=>(e.tl||[]).some(t=>entEras(m).includes(t))&&m.major);
@@ -2971,8 +2987,9 @@ VIEWS.current=()=>{const P=pub(),cur=P.filter(r=>(r.year>=2008&&(r.promo==='WWE'
  +row('Modern Classics',P.filter(r=>r.type==='match'&&r.year>=2008&&(r.promo==='WWE'||r.promo==='WWF')).sort(desc).map(T))};
 VIEWS.attitude=()=>{const P=pub(),inA=r=>r.year>=1997&&r.year<=2002&&(r.promo==='WWF'||r.promo==='WWE');
  return eraHero('attitude')+`<p class="era-intro">${esc(ERA_PAGES.attitude.tag)}</p>`+ybyHTML('attitude',P.filter(inA))
- +row('RAW IS WAR',P.filter(r=>r.show==='raw-is-war').sort(asc).map(T),{empty:noEps('RAW IS WAR episodes'),moreCol:'raw-1998'})
+ +row('RAW IS WAR',P.filter(r=>(r.show==='raw-is-war'||r.show==='raw')&&inA(r)).sort(asc).map(T),{empty:noEps('RAW IS WAR episodes'),moreCol:'raw-1998',sub:'RAW IS WAR and RAW, 1997 to 2002'})
  +row('SmackDown 1999–2002',P.filter(r=>r.show==='smackdown'&&r.year<=2002).sort(asc).map(T),{empty:noEps('early SmackDown episodes')})
+ +row('Pay-Per-Views',P.filter(r=>(r.type==='ppv'||r.type==='ple')&&inA(r)).sort(asc).map(T),{sub:'Every WWF and WWE pay-per-view from 1997 to 2002',empty:noEps('Attitude Era pay-per-views')})
  +row('WrestleMania XIV to X8',P.filter(r=>r.series==='wrestlemania'&&r.year>=1998&&r.year<=2002).sort(asc).map(TW))+rtwmRow(1997,2002)
  +row('Royal Rumble, SummerSlam & Survivor Series',P.filter(r=>['royal-rumble','summerslam','survivor-series'].includes(r.series)&&inA(r)).sort(asc).map(T))
  +row('King of the Ring & In Your House',P.filter(r=>['king-of-the-ring','badd-blood','no-way-out'].includes(r.series)&&r.year>=1996&&r.year<=2002).sort(asc).map(T))
@@ -3159,6 +3176,28 @@ function guideHTML(){const ch=CAT.chans[0];if(!ch)return'';const now=Date.now(),
  <div class="g-bloc"><span class="g-bn">${esc(B.name)}</span><span class="g-bb">${esc(P.fell?'Nothing for this bloc is linked yet, so the channel is running the Network Mix.':B.blurb)}</span></div>
  <div class="g-week">${week.map(d=>`<button data-act="gday" data-to="${d}" class="${d===ds?'on':''}"><b>${esc(new Date(d).toLocaleDateString('en-US',{weekday:'short'}))}</b><span>${esc(BLOCS[cfg[DAYK[new Date(d).getDay()]]].name)}</span></button>`).join('')}</div><span class="g-tri" aria-hidden="true"></span></div>
  <div class="g-list">${(()=>{const k=ds===today&&!S.gEarly?list.findIndex(p=>p.end>now):0,hid=Math.max(0,k);return(hid?`<button class="g-early" data-act="gearly">Show earlier today (${hid} program${hid===1?'':'s'})</button>`:'')+list.slice(hid).map(rowH).join('')})()||'<p class="muted" style="padding:20px">Nothing is scheduled. Add videos to the library to fill the channel.</p>'}</div></section>`}
+/* ===================== HOME TICKER =====================
+   A news-style crawl about the live channel, on the Home screen only (computer, phone and TV). It shows for 40 seconds,
+   goes away for 5 minutes, then comes back for 40 to 60 seconds, and so on. */
+const TK={next:0,until:0,t:0,first:true};try{const o=JSON.parse(sessionStorage.getItem('twn-tk')||'null');if(o&&o.next)Object.assign(TK,o,{first:false})}catch(e){}
+const tkSave=()=>{try{sessionStorage.setItem('twn-tk',JSON.stringify({next:TK.next,until:TK.until}))}catch(e){}};
+const tkHome=()=>tvOn()?TVA.key==='home'&&!$('#player.open'):S.base==='home'&&!$('#player').classList.contains('open');
+function tkText(){const ch=CAT.chans[0];if(!ch)return[];const now=Date.now(),b=BLOCS[blocOf(now)],live=ch.live.on&&ch.live.url,sc=live?[]:schedule(ch,now,now+8*36e5),cur=sc[0],nx=sc.slice(1,4),tm=BLOCS[blocOf(dayShift(now,1))];
+ return[live?`LIVE NOW: ${ch.live.title||'Live stream'}`:`Today on The Wrestling Network: ${b.name}`,live?'':b.blurb,cur?`On now: ${cur.rec.title}`:'',...nx.map(p=>`${fmtTime(p.start)}: ${p.rec.title}`),`Tomorrow: ${tm.name}`].filter(Boolean)}
+function tkShow(on){let el=$('#tkbar');document.documentElement.classList.toggle('tkon',!!on);if(!on){if(el)el.classList.remove('on');return}const parts=tkText();if(!parts.length)return;
+ if(!el){el=document.createElement('div');el.id='tkbar';el.className='tkbar';el.setAttribute('role','region');el.setAttribute('aria-label','Today on The Wrestling Network');document.body.appendChild(el)}
+ const line=parts.map(x=>`<span>${esc(x)}</span>`).join('<i aria-hidden="true">\u25C6</i>');
+ el.innerHTML=`<a class="tk-lab" href="#live" data-act="tkgo"><b class="tk-l1">${CAT.chans[0]&&CAT.chans[0].live.on&&CAT.chans[0].live.url?'Live':'On the network'}</b><b class="tk-l2">${CAT.chans[0]&&CAT.chans[0].live.on&&CAT.chans[0].live.url?'Live':'TWN'}</b></a><div class="tk-win"><div class="tk-run"><span class="tk-seg">${line}</span><span class="tk-seg" aria-hidden="true">${line}</span></div></div><button class="tk-x" data-act="tkx" aria-label="Hide for now">\u00D7</button>`;
+ const tb=$('#tabbar'),h=tb&&getComputedStyle(tb).display!=='none'?tb.offsetHeight:0;el.style.bottom=h+'px';
+ const run=el.querySelector('.tk-run'),seg=el.querySelector('.tk-seg'),w=seg.scrollWidth;run.style.setProperty('--tkw',w+'px');run.style.animationDuration=Math.max(18,w/(tvOn()?110:80))+'s';
+ requestAnimationFrame(()=>el.classList.add('on'))}
+function tkTick(){clearTimeout(TK.t);const now=Date.now();if(!TK.next){TK.next=now+3000}
+ if(!tkHome()){tkShow(false);TK.t=setTimeout(tkTick,4000);return}
+ if(now<TK.until){if(!$('#tkbar.on'))tkShow(true)}
+ else if(now>=TK.next){const dur=TK.first?40000:40000+Math.round(Math.random()*20000);TK.first=false;TK.until=now+dur;TK.next=TK.until+5*60000;tkSave();tkShow(true)}
+ else tkShow(false);
+ TK.t=setTimeout(tkTick,Math.max(800,Math.min(now<TK.until?TK.until-now:TK.next-now,15000)))}
+
 function guideRefresh(){const g=$('#guide');if(g)g.outerHTML=guideHTML()}
 
 const nowOn=ch=>{const n=Date.now();return schedule(ch,n,n+1)[0]||null};
@@ -3707,7 +3746,7 @@ function tvItemHTML(it,r,c,row){const k=row.k,a=`class="tva-it k-${k}${it.t==='e
  return`<div ${a}></div>`}
 function tvRowHTML(row,i){return`<section class="tva-row k-${row.k}${row.t?'':' nt'}" data-row="${i}">${row.t?`<h3>${esc(row.t)}</h3>`:''}<div class="tva-trk"><button class="tva-pad l" data-pad="-1" tabindex="-1" aria-label="Scroll left">${tvIco('l')}</button><div class="tva-track">${row.items.map((it,c)=>tvItemHTML(it,i,c,row)).join('')}</div><button class="tva-pad r" data-pad="1" tabindex="-1" aria-label="Scroll right">${tvIco('r')}</button></div></section>`}
 function tvRail(){const lg=artImg('brand.logo');return`<nav class="tva-rail" aria-label="Menu"><div class="tva-brand">${lg?`<img src="${esc(lg)}" alt="The Wrestling Network">`:'<b>TWN</b>'}</div>${TV_NAV.map(([k,l],i)=>`<div class="tva-ni${TVA.scr&&TVA.scr.nav===k?' on':''}" data-ri="${i}" role="link">${tvIco(k)}<span>${esc(l)}</span></div>`).join('')}</nav>`}
-function tvRender(){const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)return;
+function tvRender(){setTimeout(tkTick,0);const sc=TVA.scr,host=$('#tvapp');if(!sc||!host)return;
  host.innerHTML=`<div class="tva hero-${sc.hero||'none'}">${tvRail()}<main class="tva-main">${sc.hero?`<section class="tva-hero" id="tvhero">${sc.heroHTML||''}</section>`:`<header class="tva-head"><h1>${esc(sc.title||'')}</h1>${sc.sub?`<p>${esc(sc.sub)}</p>`:''}</header>`}
  ${sc.html||''}<div class="tva-rows" id="tvrows">${sc.rows.map(tvRowHTML).join('')}${!sc.rows.length?`<p class="tva-empty">${esc(sc.empty||'Nothing here yet.')}</p>`:''}</div></main>${tvHelloHTML()}</div>`;
  if(TVA.r>=sc.rows.length)TVA.r=Math.max(0,sc.rows.length-1);
@@ -4950,6 +4989,8 @@ const ACT={
  tune:el=>{S.chan=el.dataset.id;if(S.base!=='live')location.hash='live';else renderView(false)},
  chan:el=>{S.chan=el.dataset.id;const y=window.scrollY;renderView(false);window.scrollTo(0,y)},
 gearly:()=>{S.gEarly=true;guideRefresh()},
+tkgo:()=>{tkShow(false)},
+tkx:()=>{TK.until=0;TK.next=Date.now()+5*60000;tkSave();tkShow(false)},
 gday:el=>{const today=dayStartOf(Date.now()),cur=S.gday&&S.gday>0?S.gday:today;S.gday=el.dataset.to?+el.dataset.to:+el.dataset.d===0?today:dayShift(cur,+el.dataset.d);guideRefresh();const g=$('#guide');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView({block:'start'})},
 remind:el=>{const on=remToggle(el.dataset.id,el.dataset.t);toast(on?'Reminder set. You\u2019ll see a notice when it starts, as long as the network is open on this device.':'Reminder removed.');guideRefresh()},
 remgo:el=>{const b=$('#rembar');if(b)b.classList.remove('on');const r=byId(el.dataset.id);if(r&&hasSource(r))openPlayer(r,{restart:true});else if(r)location.hash='t-'+r.id},
