@@ -1135,6 +1135,48 @@ html.tvapp:not(.tvptr) .player:has(#upnext) .p-next{opacity:0;visibility:hidden}
 .bk-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}
 .bk-f .inp{min-height:38px;font-size:14px}
 .tbl td.cs,.tbl th.cs{width:34px;text-align:center}.tbl td.cs input,.tbl th.cs input{width:18px;height:18px;cursor:pointer}
+.guide{margin-top:26px;background:#000;border:1px solid #2a2a2a;border-radius:4px}
+.g-head{position:relative;padding:22px 24px 26px;border-bottom:1px solid #2a2a2a}
+.g-head h2{margin:0 0 18px;font:800 26px/1.1 var(--uf);letter-spacing:.02em;text-transform:uppercase}
+.g-bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.g-date{font:700 18px/1.2 var(--uf);text-transform:uppercase;letter-spacing:.03em}
+.g-nav{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
+.g-nav button,.g-jump span{background:none;border:0;color:#fff;font:800 17px/1 var(--uf);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;padding:6px 0}
+.g-nav button:hover,.g-nav button[aria-current],.g-jump:hover span{color:#ff3b3f}
+.g-jump{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.g-jump input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.g-bloc{margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.g-bn{font:800 15px/1.2 var(--uf);text-transform:uppercase;letter-spacing:.08em;color:#ff3b3f}
+.g-bb{font-size:14px;color:#c9c9cf}
+.g-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.g-week button{background:#141414;border:1px solid #2a2a2a;border-radius:4px;color:#fff;padding:8px 6px;text-align:left;cursor:pointer;min-width:0}
+.g-week button b{display:block;font:800 13px/1 var(--uf);text-transform:uppercase;letter-spacing:.06em}
+.g-week button span{display:block;font-size:11px;line-height:1.25;color:#a9a9b2;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-week button.on{border-color:#e3141b;background:#2a0c0d}
+.g-tri{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);border:13px solid transparent;border-bottom-color:#e3141b;border-top:0}
+.g-row{display:grid;grid-template-columns:96px minmax(180px,330px) minmax(0,1fr) auto;gap:0 22px;align-items:stretch;border-bottom:1px solid #2a2a2a;padding:0 18px 0 0;min-height:150px}
+.g-row.past{opacity:.62}
+.g-time{background:linear-gradient(180deg,#d4121a,#8e0b10);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 18px/1.15 var(--uf);text-align:center}
+.g-time b{font-size:22px}
+.g-row.now .g-time{background:linear-gradient(180deg,#ff2a31,#b80d13);box-shadow:inset 0 0 0 3px #fff3}
+.g-th{margin:14px 0;border:2px solid #9b9b9b;background:#111 center/cover no-repeat;aspect-ratio:16/9;cursor:pointer;position:relative;padding:0;border-radius:2px;align-self:center;width:100%}
+.g-th .flag{position:absolute;left:8px;top:8px}
+.g-info{padding:18px 0;min-width:0;align-self:center}
+.g-info h3{margin:0 0 4px;font:600 17px/1.25 var(--uf);text-transform:uppercase;letter-spacing:.02em}
+.g-info h4{margin:0 0 6px;font:600 15px/1.3 var(--uf);color:#e5e5ea}
+.g-ad{display:block;font:700 17px/1.3 var(--uf);margin:2px 0 6px}
+.g-info p{margin:0 0 6px;font-size:13px;line-height:1.55;color:#e8e8ec;font-weight:600}
+.g-meta{font-size:12px;color:#9a9aa3}
+.g-acts{display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:stretch;padding:14px 0}
+.g-acts .btn{white-space:nowrap}
+.g-early{display:block;width:100%;background:#0d0d0f;border:0;border-bottom:1px solid #2a2a2a;color:#cfcfd6;font:700 14px/1 var(--uf);letter-spacing:.06em;text-transform:uppercase;padding:14px;cursor:pointer}.g-early:hover{color:#fff;background:#151518}
+.btn.gray{background:#6f6f6f;color:#fff;border-color:#8a8a8a}.btn.gray:hover{background:#858585}
+.btn.line.on{border-color:#3ecf6e;color:#9ef0b9}
+@media(max-width:900px){.g-row{grid-template-columns:70px minmax(0,1fr);grid-template-areas:"t th" "t in" "t ac";padding:0 12px 12px 0;gap:0 14px}.g-time{grid-area:t;font-size:15px}.g-time b{font-size:18px}.g-th{grid-area:th;margin:12px 0 0;max-width:420px}.g-info{grid-area:in;padding:10px 0 0}.g-acts{grid-area:ac;flex-direction:row;flex-wrap:wrap;padding:8px 0 0}.g-week{grid-template-columns:repeat(4,minmax(0,1fr))}.g-head{padding:18px 14px 24px}}
+.rembar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:99;display:flex;gap:12px;align-items:center;background:#101014;border:1px solid #e3141b;border-radius:12px;padding:12px 14px;box-shadow:0 18px 50px #000c;transition:transform .3s;max-width:calc(100vw - 24px)}
+.rembar.on{transform:translate(-50%,0)}
+.rb-t{display:flex;flex-direction:column;min-width:0}.rb-t small{color:#aaa;font-size:11px;text-transform:uppercase;letter-spacing:.08em}.rb-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.rb-a{display:flex;gap:6px}
 /* ===================== THE WAR ROOM ===================== */
 #war{position:fixed;inset:0;z-index:94;background:#050505;display:none;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;color:#fff;-webkit-user-select:none;user-select:none}
 #war.open{display:flex}
@@ -1720,8 +1762,8 @@ const TERAS=[
  {id:'golden',name:'Golden Era',from:1984,to:1992,theme:'vault',promos:['WWF'],blurb:'Hulkamania, the first WrestleManias and wrestling on network TV.'},
  {id:'newgen',name:'New Generation',from:1993,to:1997,theme:'vault',promos:['WWF'],blurb:'RAW arrives and a new crop of stars takes over.'},
  {id:'mnw',name:'Monday Night War',from:1995,to:2001,theme:'mnw',promos:['WWF','WCW','ECW'],blurb:'RAW vs. Nitro, week by week, from September 1995 to March 2001.',start:'1995-09-04',end:'2001-03-26'},
- {id:'attitude',name:'Attitude Era',from:1997,to:2002,theme:'attitude',promos:['WWF'],blurb:'Austin, Rock, DX and the boom period.'},
- {id:'ruthless',name:'Ruthless Aggression',from:2002,to:2008,theme:'current',promos:['WWE','ECW'],blurb:'The brand split and a new generation led by Cena.'},
+ {id:'attitude',name:'Attitude Era',from:1997,to:2002,theme:'attitude',promos:['WWF','WWE'],blurb:'Austin, Rock, DX and the boom period.'},
+ {id:'ruthless',name:'Ruthless Aggression',from:2003,to:2008,theme:'current',promos:['WWE','ECW'],blurb:'The brand split and a new generation led by Cena.'},
  {id:'pg',name:'PG Era',from:2008,to:2014,theme:'current',promos:['WWE'],blurb:'NXT begins, CM Punk speaks and the Network takes shape.'},
  {id:'reality',name:'Reality Era',from:2014,to:2016,theme:'current',promos:['WWE'],blurb:'Streaming, Yes!, and a heist at WrestleMania.'},
  {id:'modern',name:'Modern WWE',from:2016,to:2026,theme:'current',promos:['WWE'],blurb:'The women’s revolution, the Bloodline and the Netflix move.'},
@@ -1876,7 +1918,7 @@ collections.forEach(c=>{if(['every-wrestlemania','complete-mnw','austin-greatest
 
 /* ---------- live channels ---------- */
 const channels=[
- {id:'main',name:'The Wrestling Network',short:'TWN',num:1,desc:'The flagship channel: a rotating mix from every era.',rule:{mix:true}},
+ {id:'main',name:'The Wrestling Network',short:'TWN',num:1,desc:'One channel around the clock, with a themed bloc every day of the week.',rule:{mix:true}},
  {id:'wwe',name:'WWE',short:'WWE',num:2,desc:'WWF and WWE around the clock: RAW, SmackDown, pay-per-views and classics.',rule:{promos:['WWF','WWE']}},
  {id:'wcw',name:'WCW',short:'WCW',num:3,desc:'WCW and NWA, Starrcade to the final Nitro.',rule:{promos:['WCW','NWA']}},
  {id:'tna',name:'TNA',short:'TNA',num:4,desc:'TNA and Impact, from the weekly pay-per-views on.',rule:{promos:['TNA']}}
@@ -2111,7 +2153,7 @@ function hEras(r){
  const out=[],p=r.promo;
  if(p==='WCW'||p==='NWA')out.push('wcw');else if(p==='ECW')out.push('ecw');
  else if(p==='TNA')out.push('tna');
- else if(p==='WWF'||p==='WWE'){out.push(d<'1984'?'territory':d<'1993'?'golden':d<'1997-09'?'newgen':d<'2002-04'?'attitude':d<'2008-07'?'ruthless':d<'2014-06'?'pg':d<'2016-07'?'reality':'modern')}
+ else if(p==='WWF'||p==='WWE'){out.push(d<'1984'?'territory':d<'1993'?'golden':d<'1997-09'?'newgen':d<'2003'?'attitude':d<'2008-07'?'ruthless':d<'2014-06'?'pg':d<'2016-07'?'reality':'modern')}
  if(inMNW(d)&&p!=='AEW'&&p!=='TNA')out.push('mnw');
  return out;
 }
@@ -2158,7 +2200,7 @@ function normContent(o){const r={...o};
  for(const k of['title','description','promo','date','type','category','show','event','series','edition','thumb','hero','provider','sourceUrl','embedUrl','playUrl','providerId','playlistId','compat','venue','era','theme','parent','importedAt','storyFrom','storyTo','approx','srcTitle','vcat'])r[k]=str(r[k],k==='description'?6000:k==='thumb'||k==='hero'?400000:1000);
  for(const k of['stars','titles','tags','feats','collections'])r[k]=arr(r[k]);
  r.parts=Array.isArray(r.parts)?r.parts.filter(x=>x&&typeof x==='object').slice(0,40).map(x=>({title:str(x.title,300),provider:str(x.provider,20),sourceUrl:str(x.sourceUrl,1000),embedUrl:str(x.embedUrl,1000),playUrl:str(x.playUrl,1000),providerId:str(x.providerId,200)})):[];
- r.year=+r.year||(+String(r.date).slice(0,4))||null;r.runtime=+r.runtime||null;
+ r.year=+r.year||(+String(r.date).slice(0,4))||null;r.runtime=+r.runtime||null;if(!r.date&&r.series==='royal-rumble'&&r.year&&typeof RR_DATES!=='undefined'&&RR_DATES[r.year])r.date=r.year+'-'+RR_DATES[r.year];
  r.published=r.published!==false;r.featured=!!r.featured;if(!TYPES[r.type])r.type='episode';
  if(r.ratings&&typeof r.ratings!=='object')r.ratings=null;
  if(!r.compat)r.compat=hasSource(r)?'untested':'none';
@@ -2176,15 +2218,35 @@ let rbT=0;function rebuildSoon(){if(rbT)return;rbT=setTimeout(()=>{rbT=0;rebuild
 const COLL=(()=>{try{return new Intl.Collator()}catch(e){return{compare:(a,b)=>a.localeCompare(b)}}})();
 const sortBy=(list,key)=>list.map(r=>[key(r),r]).sort((a,b)=>COLL.compare(a[0],b[0])).map(x=>x[1]);
 let BASE_C=null,TOKC=null;
+/* ===================== ROAD TO WRESTLEMANIA =====================
+   One automatic collection a year: the Royal Rumble, everything WWF/WWE aired after it, and WrestleMania, in the order
+   it aired. Built from the catalog every time it changes, so new imports join the right road by themselves. */
+const RR_DATES={1988:'01-24',1989:'01-15',1990:'01-21',1991:'01-19',1992:'01-19',1993:'01-24',1994:'01-22',1995:'01-22',1996:'01-21',1997:'01-19',1998:'01-18',1999:'01-24',2000:'01-23',2001:'01-21',2002:'01-20',2003:'01-19',2004:'01-25',2005:'01-30',2006:'01-29',2007:'01-28',2008:'01-27',2009:'01-25',2010:'01-31',2011:'01-30',2012:'01-29',2013:'01-27',2014:'01-26',2015:'01-25',2016:'01-24',2017:'01-29',2018:'01-28',2019:'01-27',2020:'01-26',2021:'01-31',2022:'01-29',2023:'01-28',2024:'01-27',2025:'02-01',2026:'01-31'};
+const RTWM_T=new Set(['episode','ppv','ple','special','live']);
+function rtwmBuild(content){const wm=new Map(),rr=new Map();
+ for(const r of content){if(r.promo!=='WWF'&&r.promo!=='WWE')continue;const y=+(r.date||'').slice(0,4)||r.year;if(!y)continue;
+  if(r.series==='wrestlemania'&&r.date){const w=wm.get(y);if(!w||r.date>w.end)wm.set(y,{end:r.date,rec:w&&w.rec.date<r.date?w.rec:r,ids:[...(w?w.ids:[]),r.id]});else w.ids.push(r.id)}
+  else if(r.series==='royal-rumble'&&(r.date||RR_DATES[y]))rr.set(y,{start:r.date||y+'-'+RR_DATES[y],id:r.id})}
+ const out=[],byY=new Map();for(const[y,w]of wm){const start=(rr.get(y)||{}).start||(RR_DATES[y]?y+'-'+RR_DATES[y]:'');if(start&&start<w.end)byY.set(y,{y,start,end:w.end,w,rr:rr.get(y),items:[]})}
+ if(!byY.size)return out;
+ for(const r of content){if(r.promo!=='WWF'&&r.promo!=='WWE')continue;const d=r.date;if(!d)continue;const R=byY.get(+d.slice(0,4));if(!R||d<R.start||d>R.end)continue;
+  if(r.series==='royal-rumble'||r.series==='wrestlemania'||(RTWM_T.has(r.type)&&!r.setCol))R.items.push(r)}
+ for(const R of byY.values()){if(R.rr&&!R.items.some(r=>r.id===R.rr.id)){const x=content.find(r=>r.id===R.rr.id);if(x)R.items.push(x)}
+  const ids=uniq(R.items.sort((a,b)=>(a.series==='royal-rumble'?0:1)-(b.series==='royal-rumble'?0:1)||dkey(a).localeCompare(dkey(b))||(a.series==='wrestlemania')-(b.series==='wrestlemania')||(a.id<b.id?-1:1)).map(r=>r.id));
+  const wt=String(R.w.rec.title||'WrestleMania').replace(/\s*[-–·:,]?\s*(?:night|part)\s*(?:1|2|one|two)\b.*$/i,'').trim();
+  out.push({id:'rtwm-'+R.y,title:'Road to '+wt,description:`The ${R.y} Royal Rumble, everything WWF and WWE aired after it, and ${wt}, in the order it aired.`,items:ids,kind:'road',auto:true,era:vEra(R.w.rec),published:true,featured:false,tags:['road-to-wrestlemania'],artwork:'',year:R.y,factory:true})}
+ return out.sort((a,b)=>a.year-b.year)}
+const rtwmList=(y1,y2)=>(CAT.auto||[]).filter(c=>c.kind==='road'&&c.year>=y1&&c.year<=y2&&colItems(c).length);
+const rtwmRow=(y1,y2,t)=>row(t||'Road to WrestleMania',rtwmList(y1,y2).map(c=>colTile(c)),{sub:'From the Royal Rumble to WrestleMania, in the order it aired'});
 function rebuild(){
  if(!BASE_C)BASE_C=L.content.map(normContent);schedCache=new Map();TOKC=null;setTimeout(probeYT,0);
  const content=sortBy(merge(BASE_C,S.ov.content,normContent),dkey);
  CAT.content=content;CAT.byId=new Map(content.map(r=>[r.id,r]));
  CAT.stars=sortBy(merge(L.superstars,S.ov.superstars,normStar),s=>s.name.replace(/^the |"[^"]+" /i,''));CAT.starById=new Map(CAT.stars.map(s=>[s.id,s]));
- CAT.cols=merge(L.collections,S.ov.collections,normCol);CAT.colById=new Map(CAT.cols.map(c=>[c.id,c]));
+ CAT.cols=merge(L.collections,S.ov.collections,normCol);CAT.auto=rtwmBuild(content);CAT.colById=new Map([...CAT.auto,...CAT.cols].map(c=>[c.id,c]));
  CAT.tl=merge(L.timeline,S.ov.timeline,normTl).sort((a,b)=>a.date.localeCompare(b.date));
  const cc=S.cfg.channels&&typeof S.cfg.channels.chans==='object'?S.cfg.channels.chans:{};
- CAT.chans=L.channels.map(c=>{const o=cc[c.id]&&typeof cc[c.id]==='object'?cc[c.id]:{};const live=o.live&&typeof o.live==='object'?{url:str(o.live.url,600),title:str(o.live.title,200),on:!!o.live.on}:{url:'',title:'',on:false};return{...c,collection:str(o.collection,120),live}});
+ CAT.chans=L.channels.filter(c=>c.id==='main').map(c=>{const o=cc[c.id]&&typeof cc[c.id]==='object'?cc[c.id]:{};const live=o.live&&typeof o.live==='object'?{url:str(o.live.url,600),title:str(o.live.title,200),on:!!o.live.on}:{url:'',title:'',on:false};return{...c,collection:str(o.collection,120),live}});
  const h=S.cfg.home;CAT.home=h&&Array.isArray(h.hero)&&Array.isArray(h.rows)?{hero:arr(h.hero),rows:h.rows.filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,on:x.on!==false})),mode:['onthisday','random','curated'].includes(h.mode)?h.mode:'onthisday'}:{...L.home,rows:L.home.rows.map(x=>({...x})),mode:'onthisday'};
  for(const r of L.home.rows)if(!CAT.home.rows.some(x=>x.id===r.id))CAT.home.rows.push({...r});
 }
@@ -2830,7 +2892,7 @@ function continueList(){return Object.entries(S.me.prog).filter(([id,p])=>byId(i
 function onThisWeek(){const t=today(),md=t.getMonth()*31+t.getDate();return CAT.tl.filter(e=>e.date.length===10).map(e=>({e,d:Math.abs((+e.date.slice(5,7)-1)*31+(+e.date.slice(8,10))-md)})).filter(x=>x.d<=4).sort((a,b)=>a.d-b.d).map(x=>x.e)}
 function homeRow(id){const P=pub();
  switch(id){
- case'live':{const any=CAT.chans.some(c=>c.live.on&&c.live.url);return row('Live Now',CAT.chans.map(chanTile),{sub:any?'Live streams and scheduled replays':'Scheduled replays from the library: no live stream is on right now',more:'live',moreLabel:'TV guide'})}
+ case'live':{const any=CAT.chans.some(c=>c.live.on&&c.live.url),n=Date.now();return row('Live Now',[...CAT.chans.map(chanTile),...upcoming(8).map(progTile)],{sub:any?'A live stream is on':'Today is '+BLOCS[blocOf(n)].name+' on The Wrestling Network',more:'live',moreLabel:'Full schedule'})}
  case'yearup':{const st=yearState();if(!st)return'';const{q,i}=yearNext(st);if(i<0)return'';const done=q.filter(r=>isDone(r.id)).length;
   return row(`Up Next in ${st.y}`,q.slice(i,i+16).map(r=>tile(r)),{sub:`Keep watching ${st.y} in broadcast order: ${done} of ${q.length} watched, ${famLabel(st.promos)}`,extra:`<span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm red" data-act="playyear" data-y="${st.y}">${ico.play} Keep watching ${st.y}</button><a class="btn sm line" href="#my">Change year</a></span>`})}
  case'foryou':{const L_=forYou(24);if(L_.length<3)return'';const P_=prof(),bits=[...(P_.promos||[]).map(x=>(FAMS.find(f=>f[0]===x)||[,x])[1]),...(P_.eras||[]).map(k=>(ERA_PAGES[k]||{}).title).filter(Boolean)].slice(0,3);
@@ -2887,7 +2949,7 @@ function wweEraPage(k,y1,y2){const P=pub(),L_=P.filter(r=>inWWE(y1,y2)(r)&&!r.th
  const sc={};for(const r of L_)for(const id of r.stars||[])sc[id]=(sc[id]||0)+1;const stars=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,16).map(([id])=>CAT.starById.get(id)).filter(Boolean);
  const moments=CAT.tl.filter(m=>(e.tl||[]).some(t=>entEras(m).includes(t))&&m.major);
  return eraHero(k)+`<p class="era-intro">${esc(e.tag)}</p>`+ybyHTML(k,L_)
- +row('Pay-Per-Views',L_.filter(r=>r.type==='ppv'||r.type==='ple').sort(asc).map(T),{empty:noEps(e.title+' pay-per-views')})
+ +row('Pay-Per-Views',L_.filter(r=>r.type==='ppv'||r.type==='ple').sort(asc).map(T),{empty:noEps(e.title+' pay-per-views')})+rtwmRow(y1,y2)
  +Object.entries(shows).sort((a,b)=>b[1].length-a[1].length).map(([id,list])=>row((CAT.showById.get(id)||{}).name||id,list.sort(asc).map(T))).join('')
  +row('Greatest Matches',L_.filter(r=>r.type==='match').sort((a,b)=>(b.featured-a.featured)||asc(a,b)).map(T))
  +row('Championship Moments',L_.filter(r=>(r.titles||[]).length).sort(asc).map(T))
@@ -2901,7 +2963,7 @@ VIEWS.current=()=>{const P=pub(),cur=P.filter(r=>(r.year>=2008&&(r.promo==='WWE'
  return eraHero('current')+`<p class="era-intro">${esc(ERA_PAGES.current.tag)}</p>`+ybyHTML('current',P.filter(r=>(r.year||0)>=2008&&(r.promo==='WWE'||r.promo==='WWF')))
  +row('This Week',P.filter(r=>r.type==='live').map(TW),{sub:'RAW, SmackDown and NXT'})
  +row('Premium Live Events',cur.filter(r=>r.type==='ple'||r.type==='ppv').sort(desc).map(T))
- +row('WrestleMania',P.filter(r=>r.series==='wrestlemania'&&r.year>=2008).sort(desc).map(TW),{moreCol:'every-wrestlemania'})
+ +row('WrestleMania',P.filter(r=>r.series==='wrestlemania'&&r.year>=2008).sort(desc).map(TW),{moreCol:'every-wrestlemania'})+rtwmRow(2008,2100)
  +row('Weekly TV',P.filter(r=>['raw','smackdown','nxt'].includes(r.show)&&r.year>=2008).sort(desc).map(T),{empty:noEps('recent RAW, SmackDown or NXT episodes')})
  +row('WWE Originals',[...bCols('series').map(c=>colTile(c)),...P.filter(r=>r.type==='original'&&!inSet(r)).sort(desc).map(T)])
  +row('Superstar Documentaries',P.filter(r=>r.type==='doc'&&r.year>=2008&&(r.promo==='WWE'||r.promo==='WWF')).sort(desc).map(T))
@@ -2911,7 +2973,7 @@ VIEWS.attitude=()=>{const P=pub(),inA=r=>r.year>=1997&&r.year<=2002&&(r.promo===
  return eraHero('attitude')+`<p class="era-intro">${esc(ERA_PAGES.attitude.tag)}</p>`+ybyHTML('attitude',P.filter(inA))
  +row('RAW IS WAR',P.filter(r=>r.show==='raw-is-war').sort(asc).map(T),{empty:noEps('RAW IS WAR episodes'),moreCol:'raw-1998'})
  +row('SmackDown 1999–2002',P.filter(r=>r.show==='smackdown'&&r.year<=2002).sort(asc).map(T),{empty:noEps('early SmackDown episodes')})
- +row('WrestleMania XIV to X8',P.filter(r=>r.series==='wrestlemania'&&r.year>=1998&&r.year<=2002).sort(asc).map(TW))
+ +row('WrestleMania XIV to X8',P.filter(r=>r.series==='wrestlemania'&&r.year>=1998&&r.year<=2002).sort(asc).map(TW))+rtwmRow(1997,2002)
  +row('Royal Rumble, SummerSlam & Survivor Series',P.filter(r=>['royal-rumble','summerslam','survivor-series'].includes(r.series)&&inA(r)).sort(asc).map(T))
  +row('King of the Ring & In Your House',P.filter(r=>['king-of-the-ring','badd-blood','no-way-out'].includes(r.series)&&r.year>=1996&&r.year<=2002).sort(asc).map(T))
  +starRow(P,'stone-cold','Stone Cold Steve Austin',r=>r.year>=1996&&r.year<=2003)
@@ -3029,13 +3091,76 @@ function chanPool(ch){
  const playable=items.filter(hasSource),list=(playable.length?playable:items).slice();
  if(r.mix&&!ch.collection)list.sort((a,b)=>hashStr(ch.id+a.id)-hashStr(ch.id+b.id));else if(!ch.collection)list.sort(asc);
  const out={list,preview:!playable.length};schedCache.set(key,out);return out}
-function schedule(ch,from,to){
+function schedule(ch,from,to){if(ch&&ch.id==='main')return chanSched(ch,from,to);
  const pool=chanPool(ch),Ls=pool.list;if(!Ls.length)return[];
  const durs=Ls.map(durOf),cyc=durs.reduce((a,b)=>a+b,0);
  let t=ANCHOR+Math.floor((from-ANCHOR)/cyc)*cyc,i=0;
  while(t+durs[i]<=from){t+=durs[i];i=(i+1)%Ls.length}
  const out=[];let g=0;while(t<to&&g++<400){out.push({rec:Ls[i],start:t,end:t+durs[i],preview:pool.preview,ch});t+=durs[i];i=(i+1)%Ls.length}
  return out}
+/* ===================== ONE CHANNEL, DAY BLOCS AND THE GUIDE =====================
+   The network runs a single channel. Each day of the week carries a bloc (Monday Night War Monday, Talk Tuesday,
+   WrestleMania Wednesday and so on, set in Admin > Live channels). A day's schedule starts at local midnight; each time a
+   bloc comes round again it picks up where the last one left off. Everyone sees the same schedule for their own day. */
+const DAYK=['sun','mon','tue','wed','thu','fri','sat'],DAYN={sun:'Sunday',mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday'};
+const BLOC_DEF={mon:'mnw',tue:'talk',wed:'wm',thu:'mix',fri:'mix',sat:'mix',sun:'mix'};
+const TALK_RE=/\b(podcasts?|talk(ing)? (smack|show)|interviews?|after the bell|bring it to the table|table for 3|chasing glory|legends with jbl|broken skull|stone cold podcast|steve austin show|the bump|chris jericho|culture shock|drew & a|sit[- ]?down|roundtable|q ?& ?a|unfiltered|holy foley)\b/i;
+const MNW_SHOW={nitro:0,'raw-is-war':1,raw:1};
+const BLOCS={
+ mix:{name:'Network Mix',blurb:'A rotating mix from every era of the library.',ord:'hash',f:()=>true},
+ mnw:{name:'Monday Night War Monday',blurb:'RAW and Nitro from the Monday Night War, picking up each week where the last Monday left off.',ord:'date',f:x=>x.show in MNW_SHOW&&!!x.date&&inMNW(x.date)},
+ talk:{name:'Talk Tuesday',blurb:'Podcasts, interviews and talk shows.',ord:'series',f:x=>x.type==='interview'||TALK_RE.test(x.title+' '+((CAT.colById.get(x.setCol)||{}).title||''))},
+ wm:{name:'WrestleMania Wednesday',blurb:'WrestleMania after WrestleMania, with WrestleMania Rewind and the stories around the show.',ord:'date',f:x=>x.type!=='match'&&(x.series==='wrestlemania'||/\bwrestle ?mania\b|\bwm rewind\b/i.test(x.title))},
+ ppv:{name:'Pay-Per-View Sunday',blurb:'Pay-per-views and Premium Live Events, in the order they happened.',ord:'date',f:x=>x.type==='ppv'||x.type==='ple'},
+ attitude:{name:'Attitude Era Night',blurb:'RAW IS WAR, SmackDown and the pay-per-views of 1997 to 2002.',ord:'date',f:x=>vEra(x)==='attitude'&&x.type!=='match'},
+ originals:{name:'Network Originals',blurb:'Original series, season by season.',ord:'series',f:x=>x.type==='original'||inSet(x)},
+ docs:{name:'Documentary Night',blurb:'Documentaries and The Story Of.',ord:'hash',f:x=>x.type==='doc'||x.type==='story'},
+ wcw:{name:'WCW Saturday Night',blurb:'WCW from Starrcade to the final Nitro.',ord:'date',f:x=>x.promo==='WCW'||x.promo==='NWA'}};
+const blocsCfg=()=>{const c=(S.cfg.channels&&S.cfg.channels.blocs)||{},o={};for(const k of DAYK)o[k]=BLOCS[c[k]]?c[k]:BLOC_DEF[k];return o};
+const dayStartOf=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const dayShift=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);d.setHours(0,0,0,0);return d.getTime()};
+const blocOf=t=>blocsCfg()[DAYK[new Date(t).getDay()]];
+function blocPool(id){const key='bloc|'+id;if(schedCache.has(key))return schedCache.get(key);const B=BLOCS[id]||BLOCS.mix;
+ let items=pub().filter(x=>x.type!=='live'&&B.f(x)),playable=items.filter(hasSource);
+ if(!playable.length&&id!=='mix'){const m=blocPool('mix');schedCache.set(key,{...m,fell:true});return schedCache.get(key)}
+ const list=(playable.length?playable:items).slice();
+ if(B.ord==='date')list.sort((a,b)=>dkey(a).localeCompare(dkey(b))||((MNW_SHOW[a.show]??2)-(MNW_SHOW[b.show]??2))||(a.id<b.id?-1:1));
+ else if(B.ord==='series'){const sk=x=>{const c=x.setCol&&CAT.colById.get(x.setCol);return(c?c.title:x.title.split(' · ')[0]).toLowerCase()};list.sort((a,b)=>sk(a).localeCompare(sk(b))||(a.season||0)-(b.season||0)||(a.episode||0)-(b.episode||0)||dkey(a).localeCompare(dkey(b))||a.title.localeCompare(b.title,undefined,{numeric:true}))}
+ else list.sort((a,b)=>hashStr(id+a.id)-hashStr(id+b.id));
+ const out={id,list,preview:!playable.length,fell:false};schedCache.set(key,out);return out}
+const DAY_A=new Date(2026,0,4).getTime();
+function daySched(ch,ds){const key='day|'+ds;if(schedCache.has(key))return schedCache.get(key);const b=blocOf(ds),P=blocPool(b),L_=P.list;if(!L_.length){schedCache.set(key,[]);return[]}
+ const durs=L_.map(durOf),cyc=durs.reduce((a,c)=>a+c,0),cfg=blocsCfg(),days=DAYK.filter(k=>cfg[k]===b),dn=Math.round((ds-DAY_A)/864e5),wk=Math.floor(dn/7),occ=wk*days.length+Math.max(0,days.indexOf(DAYK[new Date(ds).getDay()]));
+ let p=((occ*864e5)%cyc+cyc)%cyc,i=0;while(p>=durs[i]){p-=durs[i];i=(i+1)%L_.length}
+ const de=dayShift(ds,1),out=[];let t=ds,g=0;while(t<de&&g++<240){out.push({rec:L_[i],start:t,end:Math.min(t+durs[i],de),full:t+durs[i],preview:P.preview,ch,bloc:b});t+=durs[i];i=(i+1)%L_.length}
+ schedCache.set(key,out);return out}
+function chanSched(ch,from,to){const out=[];for(let d=dayStartOf(from),n=0;d<to&&n<40;d=dayShift(d,1),n++)for(const p of daySched(ch,d))if(p.end>from&&p.start<to)out.push(p);return out}
+const tzAbbr=()=>{try{return(new Intl.DateTimeFormat('en-US',{timeZoneName:'short'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName')||{}).value||''}catch(e){return''}};
+const ordD=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+const gDate=t=>{const d=new Date(t);return`${d.toLocaleDateString('en-US',{weekday:'long'})}, ${d.toLocaleDateString('en-US',{month:'long'})} ${ordD(d.getDate())} ${d.getFullYear()}`};
+const isoDay=t=>{const d=new Date(t);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+/* reminders: kept on this device; a banner (and a notification, if allowed) appears when the program starts */
+const REM=()=>Local.get('rem',{});
+const remKey=p=>p.rec.id+'@'+p.start;
+function remToggle(id,start){const R=REM(),k=id+'@'+start;if(R[k])delete R[k];else{const r=byId(id);R[k]={t:+start,id,title:r?r.title:''};try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}Local.set('rem',R);return!!R[k]}
+function remCheck(){const R=REM(),now=Date.now();let ch=false;for(const[k,v]of Object.entries(R)){if(v.t<now-20*6e4){delete R[k];ch=true;continue}if(v.t<=now+30000&&!v.shown){v.shown=1;ch=true;remShow(v)}}if(ch)Local.set('rem',R)}
+function remShow(v){const r=byId(v.id);let el=$('#rembar');if(!el){el=document.createElement('div');el.id='rembar';el.className='rembar';el.setAttribute('role','status');document.body.appendChild(el)}
+ el.innerHTML=`<span class="flag live">Starting now</span><span class="rb-t"><small>On The Wrestling Network</small><b>${esc(v.title||(r&&r.title)||'')}</b></span><span class="rb-a"><button class="btn red sm" data-act="remgo" data-id="${esc(v.id)}">Watch</button><button class="btn line sm" data-act="remx">Dismiss</button></span>`;el.classList.add('on');
+ try{if(window.Notification&&Notification.permission==='granted')new Notification('Starting now on The Wrestling Network',{body:v.title||''})}catch(e){}}
+function guideHTML(){const ch=CAT.chans[0];if(!ch)return'';const now=Date.now(),today=dayStartOf(now),ds=S.gday&&S.gday>0?S.gday:today,list=chanSched(ch,ds,dayShift(ds,1)).filter(p=>p.start>=ds),b=blocOf(ds),B=BLOCS[b],P=blocPool(b),tz=tzAbbr(),R=REM(),cfg=blocsCfg();
+ const week=[0,1,2,3,4,5,6].map(n=>dayShift(today,n));
+ const gT=r=>{if(r.show){const sh=CAT.showById.get(r.show);return[sh?sh.name:r.title.split(' \u00B7 ')[0],'']}const sp=setSplit(r);if(sp)return sp;const i=r.title.indexOf(' \u00B7 ');return i>0?[r.title.slice(0,i),r.title.slice(i+3)]:[r.title,'']};
+ const rowH=p=>{const r=p.rec,t=(([a,b])=>({small:b?a:'',big:b||a}))(gT(r)),on=p.start<=now&&p.end>now,past=p.end<=now,has=hasSource(r)&&!p.preview,[hm,ap]=fmtTime(p.start).split(' '),rem=!!R[remKey(p)],ad=r.date?new Date(r.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'numeric',day:'numeric',year:'2-digit',timeZone:'UTC'}):r.year||'';
+  return`<div class="g-row${on?' now':''}${past?' past':''}" data-gstart="${p.start}"><div class="g-time"><b>${esc(hm)}</b><span>${esc(ap||'')}</span><span>${esc(tz)}</span></div>
+  <button class="g-th" data-act="open" data-id="${esc(r.id)}" style='background-image:${bgFor(r,'wide')}' aria-label="Details for ${esc(r.title)}">${on?'<span class="flag live">On now</span>':''}</button>
+  <div class="g-info"><h3>${esc(t.small||t.big)}</h3>${t.small?`<h4>${esc(t.big)}</h4>`:''}${ad?`<b class="g-ad">${esc(ad)}</b>`:''}${r.description?`<p>${esc(r.description.length>220?r.description.slice(0,217).trim()+'\u2026':r.description)}</p>`:''}<span class="g-meta">${esc([fmtTime(p.start)+' \u2013 '+fmtTime(p.end),TYPES[r.type],r.promo].filter(Boolean).join(' \u00B7 '))}</span></div>
+  <div class="g-acts">${has?(on?`<button class="btn red" data-act="play" data-id="${esc(r.id)}" data-restart="1">Watch from beginning</button>`:`<button class="btn red" data-act="play" data-id="${esc(r.id)}">Watch now</button>`):`<button class="btn line" data-act="open" data-id="${esc(r.id)}">Details</button>`}${p.start>now?`<button class="btn ${rem?'line on':'gray'}" data-act="remind" data-id="${esc(r.id)}" data-t="${p.start}" aria-pressed="${rem}">${rem?'\u2713 Reminder set':'Remind me'}</button>`:''}</div></div>`};
+ return`<section class="guide" id="guide" aria-label="Schedule"><div class="g-head"><h2>${ds===today?'Today\u2019s Schedule':'Schedule'}</h2><div class="g-bar"><b class="g-date">${esc(gDate(ds))}</b><nav class="g-nav" aria-label="Choose a day"><button data-act="gday" data-d="-1">Previous day</button><button data-act="gday" data-d="0" ${ds===today?'aria-current="date"':''}>Today</button><button data-act="gday" data-d="1">Next day</button><label class="g-jump"><span>Jump to date</span><input type="date" value="${isoDay(ds)}" data-on="gjump" aria-label="Jump to date"></label></nav></div>
+ <div class="g-bloc"><span class="g-bn">${esc(B.name)}</span><span class="g-bb">${esc(P.fell?'Nothing for this bloc is linked yet, so the channel is running the Network Mix.':B.blurb)}</span></div>
+ <div class="g-week">${week.map(d=>`<button data-act="gday" data-to="${d}" class="${d===ds?'on':''}"><b>${esc(new Date(d).toLocaleDateString('en-US',{weekday:'short'}))}</b><span>${esc(BLOCS[cfg[DAYK[new Date(d).getDay()]]].name)}</span></button>`).join('')}</div><span class="g-tri" aria-hidden="true"></span></div>
+ <div class="g-list">${(()=>{const k=ds===today&&!S.gEarly?list.findIndex(p=>p.end>now):0,hid=Math.max(0,k);return(hid?`<button class="g-early" data-act="gearly">Show earlier today (${hid} program${hid===1?'':'s'})</button>`:'')+list.slice(hid).map(rowH).join('')})()||'<p class="muted" style="padding:20px">Nothing is scheduled. Add videos to the library to fill the channel.</p>'}</div></section>`}
+function guideRefresh(){const g=$('#guide');if(g)g.outerHTML=guideHTML()}
+
 const nowOn=ch=>{const n=Date.now();return schedule(ch,n,n+1)[0]||null};
 function upcoming(n){const now=Date.now();return CAT.chans.flatMap(c=>c.live.on&&c.live.url?[]:schedule(c,now,now+8*36e5).filter(p=>p.start>now)).sort((a,b)=>a.start-b.start).slice(0,n)}
 function chanTile(ch){const live=ch.live.on&&ch.live.url,n=live?null:nowOn(ch),r=n&&n.rec;
@@ -3044,10 +3169,10 @@ function progTile(p){const r=p.rec,t=tparts(r);return`<button class="tile e-${vE
 const curChan=()=>CAT.chans.find(c=>c.id===S.chan)||CAT.chans[0];
 VIEWS.live=()=>{const ch=curChan(),live=ch.live.on&&ch.live.url,now=Date.now(),cur=live?null:schedule(ch,now,now+1)[0],r=cur&&cur.rec;
  const anyLive=CAT.chans.some(c=>c.live.on&&c.live.url),auto=S.me.prefs.livePlay!==false;
- return`<div class="page-h"><div class="grow"><h1>Live</h1><p>${anyLive?'A live stream is on now. Other channels are running scheduled replays from the library.':'No live stream is on right now. Every channel is running scheduled replays from the library, clearly marked as replays.'}</p></div><label class="chk"><input type="checkbox" data-on="liveplay" ${auto?'checked':''}> Autoplay the channel</label></div>
+ const bl=BLOCS[blocOf(now)];return`<div class="page-h"><div class="grow"><h1>Live</h1><p>${anyLive?'A live stream is on now.':`Today\u2019s bloc: <b>${esc(bl.name)}</b>. One channel, around the clock: scheduled replays from the library, clearly marked as replays. The full schedule is below.`}</p></div><label class="chk"><input type="checkbox" data-on="liveplay" ${auto?'checked':''}> Autoplay the channel</label></div>
  <div class="livewrap"><div id="livetv"><div class="tv e-${r?vEra(r):'current'}"><div class="art" style='background-image:${r?bgFor(r,'wide','hero'):art('ch-'+ch.id,'current')}'></div><span class="bug">${chanLogo(ch)?`<img src="${chanLogo(ch)}" alt="${esc(ch.short)}">`:esc(ch.short)}</span>
  <div class="copy">${live?'<span class="flag live">Live</span>':`<span class="flag">${cur&&cur.preview?'Guide preview · no video linked':'Scheduled replay'}</span>`}<h2>${esc(live?(ch.live.title||'Live stream'):r?r.title:'Nothing scheduled')}</h2></div><div class="tv-stage" id="tvstage"></div></div><div class="tv-meta" id="tvmeta">${tvMetaHTML()}</div></div>
- <section class="lineup-sec"><div class="row-h" style="margin:0 0 10px"><h2>Channel Lineup</h2><small>Times in your local time zone</small></div><div class="chlist" id="livelist">${liveListHTML()}</div></section></div>`};
+ </div>${guideHTML()}`};
 function liveThumb(c,a){const lv=c.live.on&&c.live.url;if(lv){const lp=parseLink(c.live.url);if(lp&&lp.provider==='youtube'&&lp.providerId&&S.ytImg!=='blocked')return`url("https://i.ytimg.com/vi/${lp.providerId}/hqdefault.jpg")`;return art('ch-'+c.id,'current')}return a?bgFor(a.rec,'wide'):art('ch-'+c.id,'current')}
 function liveListHTML(){const ch=curChan(),now=Date.now();return CAT.chans.map(c=>{const lv=c.live.on&&c.live.url,s2=schedule(c,now,now+12*36e5),a=lv?null:s2[0],b=lv?s2[0]:s2[1],lg=chanLogo(c),pct=a?Math.min(1,(now-a.start)/(a.end-a.start)):0;
  return`<button class="ch ${c.id===ch.id?'on':''}" data-act="chan" data-id="${esc(c.id)}" aria-pressed="${c.id===ch.id}" aria-label="${esc(c.name)}: ${esc(lv?(c.live.title||'Live stream'):a?a.rec.title:'Nothing scheduled')}">
@@ -3097,7 +3222,7 @@ function tvMount(force){tvStop();const st=$('#tvstage');if(!st)return;const ch=c
  else{TV.plan=null}
  tvMetaUpdate()}
 function tvBlocked(rec,plan){TV.state='';TV.blocked=true;const prov=PROVIDERS[plan.p]||'provider';tvMsg(`<span class="pill warn">Embedded playback blocked</span><h3>The ${esc(prov)} player can’t run here</h3><p>This page’s environment refused players from other sites, so nothing is playing. Watch it on ${esc(prov)} instead.</p><div class="acts" style="justify-content:center">${extBtn(rec)}<button class="btn line" data-act="tvretry">Try again</button></div>`);tvMetaUpdate()}
-function liveSoft(){const l=$('#livelist');if(l)l.innerHTML=liveListHTML();tvMetaUpdate()}
+function liveSoft(){const g=$('#guide');if(g&&!g.contains(document.activeElement)&&(!S.gday||S.gday===dayStartOf(Date.now())))guideRefresh();tvMetaUpdate()}
 function liveRefresh(full){if(S.base!=='live')return;if(full||TV.key!==tvKey(curChan())){const y=window.scrollY;renderView(false);window.scrollTo(0,y)}else liveSoft()}
 function epg(){
  const now=Date.now(),ws=Math.floor(now/SLOT)*SLOT-SLOT,we=ws+6*36e5,ppm=4,W=(we-ws)/6e4*ppm;
@@ -3252,7 +3377,7 @@ function runSearch(){const box=$('#results');if(!box)return;const f=S.search,q=f
  const C=CAT.content.filter(r=>visible(r)&&(!f.year||r.year===+f.year)&&(!f.era||hEras(r).includes(f.era))&&(!f.promo||r.promo===f.promo)&&(!f.type||r.type===f.type)&&(!f.star||r.stars.includes(f.star))&&(!f.champ||r.titles.includes(f.champ))&&(!f.avail||hasSource(r)))
   .map(r=>({r,s:toks.length?score([[r.title.toLowerCase(),5],[(r.event||'').toLowerCase(),3],[showName(r.show).toLowerCase(),3],[(L.series[r.series]||[''])[0].toLowerCase(),3],[r.promo.toLowerCase(),2],[String(r.year||''),2],[r.titles.join(' ').toLowerCase(),2],[r.stars.map(id=>(CAT.starById.get(id)||{name:id}).name).join(' ').toLowerCase(),2],[(r.description+' '+r.feats.join(' ')+' '+r.venue+' '+(TYPES[r.type]||'')).toLowerCase(),1]]):1})).filter(x=>x.s).sort((a,b)=>b.s-a.s||asc(a.r,b.r)).map(x=>x.r);
  const St=anyF&&!f.star?[]:CAT.stars.filter(s=>(!toks.length||score([[s.name.toLowerCase(),5],[s.promos.join(' ').toLowerCase(),2],[s.titles.map(t=>t.title).join(' ').toLowerCase(),2],[s.bio.toLowerCase(),1]]))&&(!f.star||s.id===f.star)&&(!f.promo||s.promos.includes(f.promo)));
- const Co=anyF?[]:CAT.cols.filter(c=>c.published&&colItems(c).length&&score([[c.title.toLowerCase(),5],[c.description.toLowerCase(),1]]));
+ const Co=anyF?[]:[...CAT.cols,...(CAT.auto||[])].filter(c=>c.published&&colItems(c).length&&score([[c.title.toLowerCase(),5],[c.description.toLowerCase(),1]]));
  const Sh=anyF?[]:L.shows.filter(s=>score([[s.name.toLowerCase(),5],[s.promo.toLowerCase(),2],[s.desc.toLowerCase(),1]]));
  const Tl=CAT.tl.filter(e=>(!f.year||e.date.startsWith(String(f.year)))&&(!f.star||e.people.includes(f.star))&&(!f.promo||e.promo===f.promo)&&(!f.champ||e.type==='title')&&(!toks.length||score([[e.title.toLowerCase(),4],[e.desc.toLowerCase(),1],[e.promo.toLowerCase(),2]])));
  const grp=(t,items,fn,max=24)=>items.length?`<h2 class="res-h">${esc(t)} <span class="muted small">${items.length}</span></h2><div class="hits">${items.slice(0,max).map(fn).join('')}</div>`:'';
@@ -3275,7 +3400,7 @@ function openStar(id,direct){const s=CAT.starById.get(id);if(!s)return;if(!direc
 function compatPill(r){const c=hasSource(r)?(r.compat&&r.compat!=='none'?r.compat:'untested'):'none';const[l,k]=COMPAT[c]||COMPAT.untested;return`<span class="pill ${k}">${esc(l)}</span>`}
 function titleHTML(r){
  const t=tparts(r),p=hasSource(r)?providerOf(r):'',ext=externalUrl(r),pr=S.me.prog[r.id],P=pub();
- const cols=CAT.cols.filter(c=>c.published&&c.items.includes(r.id)),stars=r.stars.map(id=>CAT.starById.get(id)).filter(Boolean);
+ const cols=[...(CAT.auto||[]),...CAT.cols].filter(c=>c.published&&c.items.includes(r.id)),stars=r.stars.map(id=>CAT.starById.get(id)).filter(Boolean);
  const resume=pr&&pr.t>30&&pr.pct<.97;
  const kv=[['Type',TYPES[r.type]],['Promotion',r.promo],['Era',hEras(r).map(e=>HERAS[e]).join(', ')],['Show',(CAT.showById.get(r.show)||{}).name],['Event',r.type==='match'?r.event:''],['Broadcast',r.date?fmtDate(r.date):r.year],['Venue',r.venue],['Runtime',fmtRun(r.runtime)],['Championships',r.titles.join(', ')],['Category',r.category]].filter(x=>x[1]);
  const parent=r.parent&&byId(r.parent);
@@ -3298,7 +3423,7 @@ function colHTML(c){const items=colItems(c),avail=items.filter(hasSource),cont=i
  <div class="dhero"><div class="art" style='background-image:${a?`url("${a}"),`:''}${art('col-'+c.id,th)}'></div><div class="copy"><span class="plate">Collection</span><h2 class="ttl-x">${esc(c.title)}</h2><div class="small muted" style="font:500 13.5px/1.4 var(--uf);letter-spacing:.06em;text-transform:uppercase">${items.length} titles · ${avail.length} available to watch${runtime?' · '+fmtRun(runtime):''}</div></div>${a?'':'<span class="artnote">Placeholder art</span>'}</div>
  <div class="dbody"><p class="lede">${esc(c.description)}</p><div class="acts">${avail.length?`<button class="btn red" data-act="playall" data-id="${esc(c.id)}">${ico.play} Play All</button>`:'<span class="pill">No videos linked in this collection yet</span>'}${cont?`<button class="btn line" data-act="playall" data-id="${esc(c.id)}" data-from="${esc(cont.id)}">Continue: ${esc(cont.title)}</button>`:''}${avail[0]?`<button class="btn line" data-act="play" data-id="${esc(avail[0].id)}">Watch first</button>`:''}<button class="btn line" data-act="favcol" data-id="${esc(c.id)}" aria-pressed="${fav}">${fav?ico.check:ico.star} Favorite</button>${S.canEdit?`<button class="btn line" data-act="editcol" data-id="${esc(c.id)}">Edit collection</button><button class="btn line" data-act="icopen" data-col="${esc(c.id)}">Images</button>`:''}</div>
  <ol class="list">${(()=>{const sec=colSec(c),useS=uniq(items.map(sec)).length>1;let last=null,k=0;return items.map((r,i)=>{const p=hasSource(r)?providerOf(r):'',sl=useS?sec(r):'';let h='';if(useS&&sl!==last){h=`<li class="lsec"><h3>${esc(sl||'More')}</h3></li>`;last=sl;k=0}k++;return h+`<li><button class="li" data-act="open" data-id="${esc(r.id)}"><span class="n">${useS?k:i+1}</span><span class="th" style='background-image:${bgFor(r)}'></span><span><b>${esc((setSplit(r)||[0,r.title])[1])}</b><span class="m">${esc([r.date?fmtDate(r.date):r.year,fmtRun(r.runtime),r.promo].filter(Boolean).join(' · '))}</span></span><span class="r">${p?`<span class="pill ok">▶ ${esc(PROVIDERS[p])}</span>`:'<span class="pill">Not linked</span>'}</span></button></li>`}).join('')})()||'<li class="muted" style="padding:14px 0">This collection is empty.</li>'}</ol></div>`}
-function colSec(c){return r=>c.kind==='series'&&r.season?(r.season>=1900?String(r.season):'Season '+r.season):c.kind==='set'&&r.disc?'Disc '+r.disc:''}
+function colSec(c){if(c.kind==='road')return r=>(r=>r.date?new Date(r.date+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}):'')(r.date||!RR_DATES[r.year]?r:{date:r.year+'-'+RR_DATES[r.year]});return r=>c.kind==='series'&&r.season?(r.season>=1900?String(r.season):'Season '+r.season):c.kind==='set'&&r.disc?'Disc '+r.disc:''}
 function starHTML(s){const P=pub(),mine=withStar(P,s.id).sort(asc),fav=S.me.stars.includes(s.id),th=THM(s.era),ph=imgSrc(s.photo);
  const yrs=uniq(mine.map(r=>r.year).filter(Boolean)).sort((a,b)=>a-b),fy=S.starYear&&S.starYear.id===s.id?S.starYear.y:null;
  const rivals=s.rivals.map(id=>CAT.starById.get(id)).filter(Boolean),rcols=CAT.cols.filter(c=>c.published&&c.tags.includes('rivalry')&&colItems(c).some(r=>r.stars.includes(s.id)));
@@ -3469,6 +3594,7 @@ const tvStarIt=s_=>({t:'star',id:s_.id});
 function tvEraRows(k){const P=pub().filter(r=>tvOK(r)&&vEra(r)===k);const hero=(ERA_PAGES[k].hero||[]).map(byId).filter(tvOK);
  const rows=[tvRow('Featured',uniq([...hero,...tvFeat(P)]).slice(0,24).map(tvRec)),tvRow('Pay-per-views',P.filter(r=>r.type==='ppv'||r.type==='ple').sort(asc).map(tvRec),'tile',80)];
  const ys=uniq(P.map(r=>r.year).filter(Boolean)).sort();for(const y of ys)rows.push(tvRow(String(y),P.filter(r=>r.year===y).sort(asc).map(tvRec),'tile',80));
+ const rw=(CAT.auto||[]).filter(c=>c.kind==='road'&&vEra({promo:'WWF',date:c.year+'-06-30'})===k&&c.items.some(id=>tvOK(byId(id))));if(rw.length)rows.splice(2,0,tvRow('Road to WrestleMania',rw.map(c=>({t:'col',id:c.id})),'card'));
  const st=CAT.stars.filter(s_=>s_.era===k).slice(0,60);if(st.length)rows.push(tvRow('Superstars',st.map(tvStarIt),'star',60));return rows}
 const CO_ORDER=['wcw','ecw','tna','vault'];
 /* ---------- Year by Year: the same year runs as the computer version (yearQueue / playYear / your current year) ---------- */
@@ -3488,7 +3614,7 @@ function tvYearScreen(y){const all=tvYears().get(y)||[];if(!all.length)return nu
  started=done>0||!!(st&&st.y===y&&st.last),{i}=yearNext({y,promos:pr,last:st&&st.y===y?st.last:''}),nx=i>=0?q[i]:null,rep=tvYearRep(all),btn=[];
  if(nx)btn.push({t:'fn',label:(started?'Resume: ':'Start: ')+nx.title,icon:'play',fn:()=>tvPlayYear(y)});
  if(q.length&&started)btn.push({t:'fn',label:'Start '+y+' from the beginning',fn:()=>tvPlayYear(y,q[0].id)});
- const rows=[tvRow('',btn,'btn')],fams=FAMS.filter(([k])=>all.some(r=>promoFam(r.promo)===k));
+ const rows=[tvRow('',btn,'btn')],fams=FAMS.filter(([k])=>all.some(r=>promoFam(r.promo)===k)),rwc=CAT.colById.get('rtwm-'+y);if(rwc&&rwc.items.some(id=>tvOK(byId(id))))rows.push(tvRow('Road to WrestleMania',[{t:'col',id:rwc.id}],'card'));
  if(fams.length>1){const on=pr.length?pr:fams.map(f=>f[0]);rows.push(tvRow('Companies in this run',fams.map(([k,l])=>({t:'fn',label:(on.includes(k)?'✓ ':'')+l,fn:()=>tvYearPromo(y,k,fams.map(f=>f[0]))})),'btn'))}
  const byM=new Map(),undated=[];for(const r of q){const mo=r.date&&r.date.length>=7?+r.date.slice(5,7):0;if(mo>=1&&mo<=12){if(!byM.has(mo))byM.set(mo,[]);byM.get(mo).push(r)}else undated.push(r)}
  for(const[mo,L_]of[...byM].sort((a,b)=>a[0]-b[0]))rows.push({...tvRow(TV_MONTHS[mo-1]+' '+y,L_.map(tvRec),'tile',400,true),year:y});
@@ -3522,7 +3648,9 @@ function tvScreen(h){const m=h.match(/^(t|s|c)-(.+)$/);
   return{id:'timeline',nav:'timeline',hero:'follow',rows,empty:'No RAW or Nitro episodes from 1995 to 2001 have videos yet.'}}
  if(h==='superstars'){const rows=[tvRow('Hall of Fame',CAT.stars.filter(s_=>s_.hof).map(tvStarIt),'star',80)];for(const k of [...WWE_ERAS,'wcw','ecw','tna']){const L_=CAT.stars.filter(s_=>s_.era===k);if(L_.length)rows.push(tvRow(ERA_PAGES[k].title,L_.map(tvStarIt),'star',80))}
   return{id:'superstars',nav:'superstars',hero:'follow',rows:rows.filter(r=>r.items.length)}}
- if(h==='live')return{id:'live',nav:'live',hero:'follow',rows:[tvRow('Channels',CAT.chans.map(c=>({t:'chan',id:c.id})),'chan',40)].filter(r=>r.items.length),empty:'No channels yet.'};
+ if(h==='live'){const ch=CAT.chans[0],now=Date.now(),t0=dayStartOf(now),t1=dayShift(t0,1),it=p=>({t:'rec',id:p.rec.id,m:p.start,sub:(p.start<=now&&p.end>now?'On now \u00B7 ':'')+fmtTime(p.start)+' \u00B7 '+BLOCS[p.bloc].name}),rw=[tvRow('The Wrestling Network',CAT.chans.map(c=>({t:'chan',id:c.id})),'chan',40)];
+  if(ch){rw.push(tvRow('Today \u00B7 '+BLOCS[blocOf(now)].name,chanSched(ch,now,t1).map(it),'tile',60));rw.push(tvRow('Tomorrow \u00B7 '+BLOCS[blocOf(t1)].name,chanSched(ch,t1,dayShift(t1,1)).map(it),'tile',60))}
+  return{id:'live',nav:'live',hero:'follow',rows:rw.filter(r=>r.items.length),empty:'No channels yet.'}}
  if(h==='my'){const rows=[tvRow('Continue watching',tvCont().map(tvRec),'tile',40,true),tvRow('Next episodes for you',tvNextUp().map(tvRec),'tile',12,true),tvYearRow(),tvRow('My List',S.me.watch.map(byId).filter(tvOK).map(tvRec),'tile',80),
    tvRow('Recently watched',uniq(S.me.hist.map(x=>x&&x.id)).map(byId).filter(tvOK).slice(0,40).map(tvRec)),tvRow('Superstars you follow',S.me.stars.map(id=>CAT.starById.get(id)).filter(Boolean).map(tvStarIt),'star'),
    tvRow('Your month',[{t:'fn',label:'Your '+monthName(monthKey())+' Wrapped',fn:()=>{S.wrapMk=monthKey();tvGo('wrapped')}},{t:'fn',label:'Your profile',fn:()=>tvGo('profile')}],'btn')];
@@ -3563,7 +3691,7 @@ function tvSearchScreen(){const q=TVA.q.trim().toLowerCase(),tk=q.split(/\s+/).f
 /* ---------- drawing ---------- */
 function tvItemHTML(it,r,c,row){const k=row.k,a=`class="tva-it k-${k}${it.t==='era'?' t-era':''}" data-r="${r}" data-c="${c}"`;
  if(it.t==='rec'){const x=byId(it.id);if(!x)return`<div ${a}></div>`;const p=S.me.prog[x.id],pct=p&&!isDone(x.id)?Math.round((p.pct||0)*100):0,lg=tvLogo(x),full=bgFor(x,'wide'),grad=art(x.id,vEra(x),'wide');
-  return`<div ${a}><span class="tva-img" ${tvBg(grad,full)}></span>${lg?`<img class="tva-lg" src="${esc(lg)}" alt="" loading="lazy">`:''}${row.play?`<span class="tva-pl">${tvIco('play')}</span>`:''}<span class="tva-cap"><b>${esc(tvCap(x).b)}</b><small>${esc(tvCap(x).s)}</small></span>${pct>1?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}${isDone(x.id)?'<span class="tva-done">Watched</span>':''}</div>`}
+  return`<div ${a}><span class="tva-img" ${tvBg(grad,full)}></span>${lg?`<img class="tva-lg" src="${esc(lg)}" alt="" loading="lazy">`:''}${row.play?`<span class="tva-pl">${tvIco('play')}</span>`:''}<span class="tva-cap"><b>${esc(tvCap(x).b)}</b><small>${esc(it.sub||tvCap(x).s)}</small></span>${pct>1?`<span class="tva-bar"><i style="width:${pct}%"></i></span>`:''}${isDone(x.id)?'<span class="tva-done">Watched</span>':''}</div>`}
  if(it.t==='star'){const s_=CAT.starById.get(it.id);if(!s_)return`<div ${a}></div>`;const ph=imgSrc(s_.photo);return`<div ${a}><span class="tva-img" ${tvBg(art('star-'+s_.id,THM(s_.era),'tall'),ph?`url("${ph}")`:'')}></span>${ph?'':`<span class="tva-mono">${esc(initials(s_.name))}</span>`}<span class="tva-cap"><b>${esc(s_.name)}</b></span></div>`}
  if(it.t==='era'){const E=ERA_PAGES[it.k],lg=artImg('era.'+it.k+'.logo'),bg=artImg('era.'+it.k+'.tile')||artImg('era.'+it.k+'.hero');return`<div ${a}><span class="tva-img" ${tvBg(art('era-'+it.k,THM(it.k),'wide'),bg?`url("${bg}")`:'')}></span><span class="tva-shade"></span>${lg?`<img class="tva-lg big" src="${esc(lg)}" alt="${esc(E.title)}">`:`<span class="tva-yr sm">${esc(E.title)}</span>`}<span class="tva-cap"><small>${esc(E.years||'')}</small></span></div>`}
  if(it.t==='col'){const c_=CAT.colById.get(it.id),first=c_&&c_.items.map(byId).find(tvOK);return`<div ${a}><span class="tva-img" ${tvBg(art('col-'+it.id,'current','wide'),first?bgFor(first,'wide'):'')}></span><span class="tva-cap"><b>${esc(c_?c_.title:'')}</b><small>${c_?c_.items.length+' titles':''}</small></span></div>`}
@@ -3932,7 +4060,7 @@ async function loadInsights(){const I=S.adm.ins;if(!I||I.busy)return;I.busy=true
  catch(e){I.err=e&&e.code==='invalid_argument'?'Firebase refused: the database rules need the new “stats” section. Paste the latest rules from firestore.rules in your GitHub repository into Firebase → Firestore Database → Rules, then Publish.':'('+((e&&e.code)||'error')+')'}
  I.busy=false;if(S.adm.tab==='insights')renderAdm()}
 /* ===================== ADMIN ===================== */
-const ADM_TABS=[['overview','Overview'],['insights','Insights'],['content','Content'],['collections','Collections'],['home','Home layout'],['channels','Live channels'],['images','Images'],['art','Artwork & logos'],['timeline','Timeline'],['stars','Superstars'],['import','Media Import Center'],['history','Import history']];
+const ADM_TABS=[['overview','Overview'],['insights','Insights'],['content','Content'],['collections','Collections'],['home','Home layout'],['channels','Live channel'],['images','Images'],['art','Artwork & logos'],['timeline','Timeline'],['stars','Superstars'],['import','Media Import Center'],['history','Import history']];
 const opt=(v,l,cur)=>`<option value="${esc(v)}" ${String(cur??'')===String(v)?'selected':''}>${esc(l)}</option>`;
 const fld=(name,label,val,o={})=>`<div class="f ${o.w||''}"><label for="f-${name}">${esc(label)}</label>${o.area?`<textarea id="f-${name}" name="${name}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} style="${o.h?'min-height:'+o.h+'px':''}">${esc(val)}</textarea>`:`<input id="f-${name}" name="${name}" value="${esc(val??'')}" ${o.type?`type="${o.type}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.req?'required':''} ${o.on?`data-on="${o.on}"`:''} ${o.im?`inputmode="${o.im}"`:''} autocomplete="off">`}${o.help?`<span class="small muted">${o.help}</span>`:''}</div>`;
 const sel=(name,label,opts,cur,o={})=>`<div class="f ${o.w||''}"><label for="f-${name}">${esc(label)}</label><select id="f-${name}" name="${name}" ${o.on?`data-on="${o.on}"`:''}>${opts.map(([v,l])=>opt(v,l,cur)).join('')}</select></div>`;
@@ -4099,13 +4227,14 @@ function homeEdHTML(){const h=S.adm.home;const md=h.mode||'onthisday';return`<di
  <div class="f w3"><span class="lab">Home rows, top to bottom</span><ol class="list">${h.rows.map((r,i)=>`<li style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:default"><label class="chk"><input type="checkbox" data-on="hrow" data-i="${i}" ${r.on?'checked':''}> ${esc(ROWNAMES[r.id]||r.id)}</label><span style="display:flex;gap:4px"><button type="button" class="btn sm line" data-act="hmv" data-i="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" class="btn sm line" data-act="hmv" data-i="${i}" data-d="1" ${i===h.rows.length-1?'disabled':''} aria-label="Move down">↓</button></span></li>`).join('')}</ol></div>
  <div class="acts w3"><button class="btn red" type="submit">Save home layout</button><button type="button" class="btn line" data-act="homereset">Reset to default</button></div></form></div>`}
 /* channels */
-function chanEdHTML(){return`<div class="band"><p class="small muted" style="margin-top:0">Each channel builds its schedule from library videos (preferring ones with a linked source) or from a collection you choose. Add a live stream URL and switch on “Live now” only while a real stream is airing; everything else is labelled as a scheduled replay.</p><form data-form="chan" novalidate>${CAT.chans.map(c=>{const d=parseLink(c.live.url);return`<fieldset style="border:1px solid var(--line);padding:14px;margin:0 0 12px"><legend style="font:800 18px var(--tf);padding:0 6px">${esc(c.num)} · ${esc(c.name)}</legend><div class="fg">
- ${sel('col-'+c.id,'Programming source',[['','Automatic: '+c.desc],...CAT.cols.map(x=>[x.id,'Collection: '+x.title])],c.collection)}
+function chanEdHTML(){const cfg=blocsCfg();return`<div class="band"><p class="small muted" style="margin-top:0">The network runs one channel. Pick a bloc for each day of the week; the schedule starts at midnight in each viewer\u2019s time zone, and each bloc picks up where it left off the week before. Add a live stream URL and switch on \u201CLive now\u201D only while a real stream is airing; everything else is labelled as a scheduled replay.</p><form data-form="chan" novalidate>
+ <fieldset style="border:1px solid var(--line);padding:14px;margin:0 0 12px"><legend style="font:800 18px var(--tf);padding:0 6px">Weekly blocs</legend><div class="fg">${['mon','tue','wed','thu','fri','sat','sun'].map(k=>sel('bloc-'+k,DAYN[k],Object.entries(BLOCS).map(([id,B])=>{const n=blocPool(id);return[id,B.name+' \u00B7 '+(n.fell?'nothing linked yet':n.list.length+' titles')]}),cfg[k])).join('')}</div><p class="small muted" style="margin:8px 0 0">${Object.values(BLOCS).map(B=>`<b>${esc(B.name)}:</b> ${esc(B.blurb)}`).join('<br>')}</p></fieldset>
+ ${CAT.chans.map(c=>{const d=parseLink(c.live.url);return`<fieldset style="border:1px solid var(--line);padding:14px;margin:0 0 12px"><legend style="font:800 18px var(--tf);padding:0 6px">Live stream</legend><div class="fg">
  ${fld('lurl-'+c.id,'Live stream URL or embed code (YouTube, Rumble or Internet Archive)',c.live.url,{w:'w2',on:'liveurl',help:`<span id="ld-${esc(c.id)}">${c.live.url?detectHTML(d):''}</span>`})}
  ${fld('ltitle-'+c.id,'Live program title',c.live.title)}
  <div class="f" style="align-content:end">${chk('lon-'+c.id,'Live now',c.live.on)}</div></div></fieldset>`}).join('')}<div class="acts"><button class="btn red" type="submit">Save channels</button></div></form></div>`}
-async function saveChans(form){const fd=new FormData(form),chans={};for(const c of CAT.chans){const u0=String(fd.get('lurl-'+c.id)||'').trim(),pl=u0?parseLink(u0):null,url=pl&&pl.ok?(pl.sourceUrl||pl.embedUrl):u0;chans[c.id]={collection:String(fd.get('col-'+c.id)||''),live:{url:safeUrl(url),title:String(fd.get('ltitle-'+c.id)||'').trim(),on:fd.get('lon-'+c.id)==='on'&&!!safeUrl(url)}};if(url&&!safeUrl(url))toast('A live URL must start with https://')}
- try{await putCfg('channels',{chans});toast('Channels saved.');renderAdm()}catch(e){}}
+async function saveChans(form){const fd=new FormData(form),chans={},blocs={};for(const k of DAYK){const v=String(fd.get('bloc-'+k)||'');if(BLOCS[v])blocs[k]=v}for(const c of CAT.chans){const u0=String(fd.get('lurl-'+c.id)||'').trim(),pl=u0?parseLink(u0):null,url=pl&&pl.ok?(pl.sourceUrl||pl.embedUrl):u0;chans[c.id]={collection:'',live:{url:safeUrl(url),title:String(fd.get('ltitle-'+c.id)||'').trim(),on:fd.get('lon-'+c.id)==='on'&&!!safeUrl(url)}};if(url&&!safeUrl(url))toast('A live URL must start with https://')}
+ try{await putCfg('channels',{chans,blocs});toast('Channel saved.');renderAdm()}catch(e){}}
 /* timeline */
 function admTl(){const f=S.adm.tlf||'';const list=CAT.tl.filter(e=>!f||inTE(e,L.timelineEras.find(x=>x.id===f)));return`<div class="band"><div class="filters" style="margin:0 0 10px"><select class="inp" data-on="admtlf" aria-label="Era"><option value="">All eras</option>${L.timelineEras.map(e=>opt(e.id,e.name,f)).join('')}</select><button class="btn red sm" data-act="tlnew">${ico.plus} New timeline entry</button></div><div class="artsec" style="margin:0 0 14px;box-shadow:inset 3px 0 0 var(--acc)"><h3>Add a “Story Of” video</h3><p class="small muted">One video that tells a long storyline in an hour or two. It shows across every point of the timeline it covers, so viewers with limited time can catch up.</p><div class="fg"><div class="f w2"><label for="st-link">Video link or embed code</label><input id="st-link" class="inp" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></div><div class="f w2"><label for="st-title">Title</label><input id="st-title" class="inp" placeholder="The Story of the nWo"></div><div class="f"><label for="st-from">Covers from</label><input id="st-from" class="inp" placeholder="1996-05"></div><div class="f"><label for="st-to">Covers to</label><input id="st-to" class="inp" placeholder="1999-01"></div><div class="f"><label for="st-promo">Promotion</label><select id="st-promo" class="inp">${PROMOS.map(x=>opt(x,x,'WCW')).join('')}</select></div><div class="f"><label for="st-run">Runtime (minutes)</label><input id="st-run" class="inp" inputmode="numeric" placeholder="105"></div></div><div class="acts" style="margin-bottom:0"><button class="btn red" data-act="storyadd">Add story video</button></div></div><div class="scroll"><table class="tbl stack"><thead><tr><th>Date</th><th>Entry</th><th>Promotion</th><th>Type</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td data-l="Date" class="num">${esc(e.date)}</td><td data-l="Entry"><b>${esc(e.title)}</b>${e.major?' <span class="pill info">Major</span>':''}</td><td data-l="Promotion">${esc(e.promo)}</td><td data-l="Type">${esc(TLT[e.type]||e.type)}</td><td data-l="Actions"><button class="btn sm line" data-act="tledit" data-id="${esc(e.id)}">Edit</button></td></tr>`).join('')}</tbody></table></div></div>`}
 function tlEdHTML(e){return`<div class="band"><div class="row-h" style="margin:0 0 14px"><h2>${e._new?'New timeline entry':'Edit timeline entry'}</h2></div><form class="fg" data-form="tl" novalidate>
@@ -4820,6 +4949,11 @@ const ACT={
  playall:el=>{const c=CAT.colById.get(el.dataset.id);if(!c)return;const q=colItems(c).filter(hasSource).map(r=>r.id);if(!q.length)return;const st=el.dataset.from&&q.includes(el.dataset.from)?el.dataset.from:q[0];openPlayer(byId(st),{queue:q,col:c.id})},
  tune:el=>{S.chan=el.dataset.id;if(S.base!=='live')location.hash='live';else renderView(false)},
  chan:el=>{S.chan=el.dataset.id;const y=window.scrollY;renderView(false);window.scrollTo(0,y)},
+gearly:()=>{S.gEarly=true;guideRefresh()},
+gday:el=>{const today=dayStartOf(Date.now()),cur=S.gday&&S.gday>0?S.gday:today;S.gday=el.dataset.to?+el.dataset.to:+el.dataset.d===0?today:dayShift(cur,+el.dataset.d);guideRefresh();const g=$('#guide');if(g&&g.getBoundingClientRect().top<0)g.scrollIntoView({block:'start'})},
+remind:el=>{const on=remToggle(el.dataset.id,el.dataset.t);toast(on?'Reminder set. You\u2019ll see a notice when it starts, as long as the network is open on this device.':'Reminder removed.');guideRefresh()},
+remgo:el=>{const b=$('#rembar');if(b)b.classList.remove('on');const r=byId(el.dataset.id);if(r&&hasSource(r))openPlayer(r,{restart:true});else if(r)location.hash='t-'+r.id},
+remx:()=>{const b=$('#rembar');if(b)b.classList.remove('on')},
  playlive:el=>playLive(el.dataset.id),
  wl:el=>{const id=el.dataset.id,on=meToggle('watch',id);$$('[data-act=wl]').filter(b=>b.dataset.id===id).forEach(b=>{b.setAttribute('aria-pressed',on);b.innerHTML=(on?ico.check:ico.plus)+' My List'});tog('watch',id,on,'My List');if(S.base==='my')rerender()},
  favcol:el=>{tog('cols',0,meToggle('cols',el.dataset.id),'favorite collections');refreshSheet();if(S.base==='my')rerender()},
@@ -5025,6 +5159,7 @@ const IN={
  oall:el=>{const k=el.dataset.k,d=S.adm.draft;S.adm.osel={key:k,set:new Set(el.checked&&d?d[k]:[])};refreshPicker(k)},
  srcurl:el=>{const f=el.form;if(!f)return;const d=$('#detect');if(d)d.innerHTML=detectHTML(parseLink(f.elements.sourceUrl.value,f.elements.provider.value))},
  liveurl:el=>{const s=$('#ld-'+el.name.slice(5));if(s)s.innerHTML=el.value?detectHTML(parseLink(el.value)):''},
+ gjump:el=>{const v=el.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return;const[y,m,d]=v.split('-').map(Number);S.gday=new Date(y,m-1,d).getTime();guideRefresh()},
  admf:el=>{S.adm[el.dataset.k]=el.value;S.adm.limit=150;const l=$('#admlist');if(l)l.innerHTML=admRows()},
  csel:el=>{const cs=S.adm.csel||(S.adm.csel=new Set());if(el.checked)cs.add(el.dataset.id);else cs.delete(el.dataset.id);bkRefresh('content')},
  csall:el=>{const cs=S.adm.csel||(S.adm.csel=new Set());admList().forEach(r=>el.checked?cs.add(r.id):cs.delete(r.id));const l=$('#admlist');if(l)l.innerHTML=admRows()},
@@ -5218,7 +5353,7 @@ async function connect(){S.host='claude';const C=window.claude;let db=null,user=
   rerender()}
  else localMode(user?canEdit:false)}
 function tryConnect(n){if(window.claude&&typeof window.claude.use==='function'){connect();return}if(FB_CFG&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)&&location.protocol!=='file:'){warm('https://cdnjs.cloudflare.com');warm('https://firestore.googleapis.com');fbConnect();return}if(n<6)setTimeout(()=>tryConnect(n+1),500);else localMode(true)}
-function tick(){if(tvOn()&&TVA.key==='live'&&!$('#player.open'))tvDirty();if(S.base==='live'&&!$('#player').classList.contains('open'))liveRefresh(false)}
+function tick(){remCheck();if(tvOn()&&TVA.key==='live'&&!$('#player.open'))tvDirty();if(S.base==='live'&&!$('#player').classList.contains('open'))liveRefresh(false)}
 texStyles();rebuild();
 /* ---- QR codes (byte mode, error correction M, versions 1–10): drawn locally so the TV needs no outside library ---- */
 const QR=(()=>{const ECC=[0,10,16,26,18,24,16,18,22,22,26],BLK=[0,1,1,1,2,2,4,4,4,5,5];
